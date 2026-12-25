@@ -20,8 +20,9 @@ work can it sustain within a latency budget? How quickly can someone make
 the next change? A win in one category cannot stand in for another.
 
 These are proposed engineering targets for a pinned reference machine.
-There are no measured Hug 3 results yet. Record the first Rust build even
-when it misses every target. Use it as the baseline for subsequent changes.
+Use the [first Rust measurements and subsequent trials](https://github.com/hugapi/hug/blob/477b39fe/BENCHMARKS.md)
+as development baselines. A shared workstation does not establish release
+performance on a pinned reference machine.
 
 ## First scorecard
 
@@ -49,6 +50,16 @@ browser launch from protocol measurements. Separately report first visible
 form and first keyboard interaction in a real browser. Keep baseline forms
 usable with zero required JavaScript. Report install time in a clean environment
 and first result from an empty directory alongside the protocol timings.
+
+### Measure availability during each edit
+
+Count previous answers, refused connections, resets, unavailable responses
+and unexpected results separately. In the [first Linux handoff trials](https://github.com/hugapi/hug/blob/477b39fe/BENCHMARKS.md#listener-handoff-on-linux),
+all three builds eventually served 100 correct edits. One saw 757 refused
+connections, another saw 650 explicit 503 responses and no refusals.
+Neither was continuously available. Keep the polling interval and request
+method in the report. Only repeat an operation known to be safe in the
+benchmark. Never automatically replay an application write.
 
 ## Throughput that includes Python
 

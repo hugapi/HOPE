@@ -88,6 +88,28 @@ and optional are independent. A required nullable argument needs either
 a value or an explicit null. Reject recursive models and ambiguous unions
 with the field path. Never construct a dataclass to discover its fields.
 
+### What the shipping record taught us
+
+[The nested shipping example](https://github.com/hugapi/hug/blob/477b39fe/docs/records.md)
+uses one address across Python, a labeled form, CLI and JSON. In the first
+implementation, `--parcel.address.zip-code 02139` preserves the leading
+zero of a string. JSON takes `{"parcel":{"address":{"zip_code":"02139"}}}`
+as the corresponding partial shape. Reject duplicate keys at every depth
+and literal dotted JSON keys. Otherwise a request can supply the same
+field twice under different spellings.
+
+Resolve only selected constructor fields. Check that a record can be
+called with all public fields and with defaults omitted. Avoid executing
+default factories during planning. Bound both the depth and total work
+of expanding a type used in many places. Finish validation before
+constructing children or parents. Keep private fields out of input paths.
+
+For nullable fields, `--null-parcel.discount` chooses null explicitly.
+An unselected disabled dropdown placeholder is absent from a form
+submission. If the user cleared the null checkbox and left that placeholder,
+return a field error even when the Python default is None. CLI and JSON
+omission still use the default.
+
 ## Where inference stops
 
 For a missing annotation, accept a supported scalar default as a hint and

@@ -112,6 +112,24 @@ decorated sync and async functions, failing validation, a generator closed
 on disconnect, a startup failure and a reload during a slow write. Count
 startup and cleanup per generation, including failures after partial setup.
 
+### What the first reload trials taught us
+
+Holding a port number is insufficient. Closing and reopening a listener
+left connection refusals even when every edit eventually worked. In the
+[Unix implementation](https://github.com/hugapi/hug/blob/477b39fe/ARCHITECTURE.md#development-worker-handoff)
+the supervisor keeps the listener across edits. A worker receives a
+duplicate before importing application code. It signals readiness after
+building the router and waits for a grant. Recheck the pinned source
+before granting access. Keep control messages separate from application
+stdin, stdout and stderr.
+
+While the worker is unavailable, a bounded temporary responder can answer
+new local requests with HTTP 503. Never pass an accepted connection,
+request body or unfinished operation to a replacement. A 503 generated
+before dispatch can say the operation never ran. A lost response after
+dispatch cannot promise this. Test both cases with a real write counter.
+Windows handoff remains unverified. Its current worker rebinds the port.
+
 ## Distribution is part of the design
 
 Aim for one install with a native `hug` executable and matching extension.
