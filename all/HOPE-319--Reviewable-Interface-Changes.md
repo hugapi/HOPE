@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -38,6 +38,19 @@ Exclude addresses, timestamps, raw credentials and interpreter handles.
 Sort unordered data, preserve meaningful order and ignore line-only moves.
 Report incompatible versions. Mark opaque values unknown. Separate inferred
 possibilities from runtime registrations and flag mismatched evidence.
+
+A provider count cannot identify a policy. A
+[one-for-one replacement](https://github.com/hugapi/hug/blob/0898ef1b/tests/test_review_diff.py)
+changed a real response from 403 to 200 with byte-identical snapshots.
+Mark unchanged nonzero counts as unknown when that is the only evidence.
+Never export private provider identities to resolve this ambiguity.
+Require application-level denial tests. Re-exporting an unchanged
+baseline cannot establish access equivalence.
+
+Whole-application review includes public asset mounts and changes to
+their relative directories. Do not open files named by an untrusted
+snapshot. Review file additions inside an existing mount separately.
+An individual function export must not reveal sibling registrations.
 
 Report additions, removals, renamed flags, changed defaults, narrowed choices,
 removed access requirements and output expansions separately. Never infer a

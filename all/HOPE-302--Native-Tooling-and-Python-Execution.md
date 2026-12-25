@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -128,7 +128,17 @@ new local requests with HTTP 503. Never pass an accepted connection,
 request body or unfinished operation to a replacement. A 503 generated
 before dispatch can say the operation never ran. A lost response after
 dispatch cannot promise this. Test both cases with a real write counter.
-Windows handoff remains unverified. Its current worker rebinds the port.
+On Windows the supervisor grants permission through a per-launch local
+pipe after import and a fresh source check. The worker still rebinds the
+port. The [hosted execution](https://github.com/hugapi/hug/actions/runs/51830813965/job/160238978564)
+verified a second edit during import, failed startup and slow writes.
+A Windows client can still see a connection failure during replacement.
+Keep that distinction visible in availability claims.
+
+In the [worker interruption rehearsal](https://github.com/hugapi/hug/blob/0898ef1b/research/interruptions.md)
+the proxy returned 502 both immediately before and immediately after a
+database commit. Never retry an uncertain write automatically. Reconcile
+against application state. Keep credentials out of failure logs too.
 
 ## Distribution is part of the design
 

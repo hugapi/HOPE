@@ -127,6 +127,28 @@ labels, help, focus and custom controls. The standalone calculator displays
 a result directly. Composed writes use the [redirect and refresh lifecycle](HOPE-310--Reactive-Interfaces.md)
 to keep reloads from repeating completed submissions.
 
+## One identity for a registered form
+
+Apply an explicitly selected identity provider to both methods.
+
+```python
+@hug.ui("/quote", provide={"_actor": identify})
+def quote(weight: float, *, _actor):
+    return rate_for(_actor) * weight
+```
+
+The application verifies the request and returns a stable account name
+or raises `PermissionError`. Check access before rendering on GET.
+On POST check session and token, then resolve identity again before
+showing validation messages or dispatching the action. A caller cannot
+supply `_actor`. A GET under another account invalidates the old token.
+Check the specific operation inside the action as well.
+
+A denied request must never redisplay a protected draft. When access
+fails before dispatch, provide a keyboard link to a fresh GET. Never
+resubmit automatically or promise that an action which started made
+no changes. [Exercise both orders of an account switch](https://github.com/hugapi/hug/blob/0898ef1b/browser_tests/test_form_identity.py).
+
 ## Boundaries and checks
 
 For registered apps, register GET and POST explicitly at the same path. Reject conflicts with

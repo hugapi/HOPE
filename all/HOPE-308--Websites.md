@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -110,6 +110,31 @@ page-local submission handler. GET builds the description and reads declared
 views. Only a validated POST invokes the form action. Reserve component
 routes during app setup and reject collisions with authored routes.
 See the [board example](HOPE-316--The-Fifteen-Minute-Application.md).
+
+## A page per resource
+
+```python
+@hug.page("/books/{book_id}")
+def book(book_id: int, edition: str = "current"):
+    return hug.heading(f"Book {book_id} · {edition}")
+```
+
+At `/books/7?edition=first`, the page receives the integer 7 and the
+string "first". Each segment placeholder names a required public scalar.
+Share this rule with JSON and streaming routes. Reject ambiguous
+patterns, asset conflicts and repeated input across sources before
+dispatch. Keep type conversion consistent with query fields. Report
+path fields separately from query and body fields in OpenAPI.
+
+Carry the concrete address through paging, form actions, redirects and
+error recovery. A form opened on one resource must never silently
+retarget another. Include actor, concrete path and page arguments when
+checking submission scope and returning feedback. Keep concrete URL
+values out of framework diagnostics and metrics. A path identifies a
+resource. It grants no authority to read or edit it.
+
+See the [installed contracts](https://github.com/hugapi/hug/blob/0898ef1b/docs/routes.md)
+and [stale form tests](https://github.com/hugapi/hug/blob/0898ef1b/tests/test_page_paths.py).
 
 ## Routing and rendering contract
 
