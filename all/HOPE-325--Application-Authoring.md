@@ -114,6 +114,15 @@ call as Python execution at runtime. The source preview can describe that
 restricted shape without invoking the function. Do not expand arbitrary
 helpers, actions or queries to discover what they do.
 
+A second placement can need a different opening day while sharing the
+same card reminder. Accept required keyword-only `str` parameters used
+directly as heading or text content. Keep each argument a named string
+literal at its call site. A change to one day must show one placement
+diff. A change to the shared reminder must show every verified audience.
+Preserve the same access checks for both. Treat computed arguments as
+opaque, never substitute application expressions in a preview, and bound
+the size of expanded output even when a parameter is repeated.
+
 ## What requires a decision
 
 [Public Python names](HOPE-317--Public-Data-Contracts.md) make candidates
