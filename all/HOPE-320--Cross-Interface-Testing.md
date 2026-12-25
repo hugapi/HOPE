@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -16,11 +16,33 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 
 `hug test calculate_shipping` runs explicitly authored doctests.
 `hug test calculate_shipping --interfaces` additionally exercises the
-declared disposable test fixture through Python, CLI, HTTP, browser and
-documentation. Require opt-in to executing each fixture, with isolated
+declared disposable test fixture through Python, CLI, HTTP, browser, native
+desktop and documentation. Require opt-in to executing each fixture, with isolated
 resources and reset between adapters. Do not infer permission from a return
 type, a zero-argument signature or a discoverable route. Refuse missing
 fixtures with an explanation. Never send generated requests to a live app.
+
+The [native default](HOPE-326--Native-and-Web-Interfaces.md) applies to
+interactive launches. Fixtures request each renderer independently. For
+example, a case in `file.calculate_shipping.hug.json` can select both
+forms with one expected answer.
+
+```json
+{
+  "native": {"weight": "10", "international": true},
+  "browser": {"weight": "10", "international": true},
+  "expect": 45
+}
+```
+
+Use actual offscreen desktop widgets and the browser's own form controls.
+Check that each renderer gives the user a working path to the erroneous
+field. The browser may focus an error summary and link to the field.
+The desktop may focus the field directly. Match the correction code and
+field separately from the visible message. Require no desktop dependency
+for a fixture without `native`. Check requested optional runtimes before
+running the first example. A functioning offscreen adapter cannot establish
+the quality of spoken feedback or a physical desktop experience.
 
 | Input or action | Independent expectation |
 | --- | --- |
