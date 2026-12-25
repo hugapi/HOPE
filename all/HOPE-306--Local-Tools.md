@@ -130,6 +130,7 @@ $ hug run timer.py seconds 2
 | `hug diff before.json after.json` | [Show observable changes](HOPE-319--Reviewable-Interface-Changes.md) offline. |
 | `hug test calculate_shipping --interfaces` | [Exercise authorized fixtures](HOPE-320--Cross-Interface-Testing.md) only. |
 | `hug profile app.py` | [Measure an explicitly launched app](HOPE-323--Observability-and-Performance-Attribution.md). |
+| `hug design .` | [Compose and manage an application](HOPE-325--Application-Authoring.md) from project sources or a canvas. Review changes, then explicitly save and run. |
 | `hug design calculate_shipping` | [Edit presentation](HOPE-313--Visual-Interface-Authoring.md) without running the target. |
 
 Use [Python exports](HOPE-317--Public-Data-Contracts.md) for discovery and

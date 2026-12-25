@@ -221,6 +221,9 @@ The home page stays as you wrote it.
 
 Benchmark every milestone from the first release-mode build. Develop
 [GuiBuilder](HOPE-313--Visual-Interface-Authoring.md) alongside the framework.
+Deliver the complete [application authoring workflow](HOPE-325--Application-Authoring.md)
+in both directions. Verify creating and managing a working application,
+then implementing a typed stub in a Python editor and seeing it update.
 Require evidence for each editing capability on real applications. The board can use ordinary SQLite if a storage package adds little value. Defer native
 desktop widgets, an ORM and distributed workers until real tasks need them.
 

@@ -31,6 +31,35 @@ Use the same metadata for controls and their property editors. Label
 unresolved and read-only decisions honestly. Never infer a writable
 page tree by executing a Python page factory.
 
+## Build and manage an application
+
+A developer can open a project, drag ordinary Python functions onto a
+canvas, compose components, connect their behavior, review the proposed
+application, save it and run it locally. Offer the same operations by
+keyboard. GuiBuilder takes care of file creation, imports, bindings, route
+registration and repetitive wiring. A draft alone does not finish the task.
+
+Treat pages as first-class project items. Create, rename, move, duplicate
+and remove them. Change routes, integrate and replace functions, arrange
+components, select public data and manage success connections. Show affected
+references, access rules and registrations before a change. Removing a
+page must preserve business functions and stored data. Allow a developer
+to undo a saved change, recover an interrupted operation and reopen a
+project another person has edited. Aim for ordinary, independently
+maintainable Python throughout.
+
+The reverse journey starts with a design. Create typed Python functions
+from selected controls, open the implementation point in the developer's
+chosen editor and refresh the running local app after a valid save.
+Keep implemented bodies intact on subsequent visual changes. Distinguish
+unfinished operations from working ones. Never simulate a successful write.
+
+Explore deterministic application proposals from existing modules, including
+control choices, layout, relationships and reactive connections. Explain the
+evidence for each suggestion and what remains unknown. Make the entire
+workflow useful offline without AI. Follow the [shared authoring contract](HOPE-325--Application-Authoring.md)
+for source planning, review, execution and recovery.
+
 ## First session
 
 1. Resolve the local target using [function discovery](HOPE-303--Function-Discovery.md).
@@ -83,7 +112,8 @@ a literal `hug.column`, or edit the caption on an existing form.
   Show the exact source location and operation. Leave dynamic expressions,
   unsupported syntax and ambiguous targets read-only. Keep every unrelated
   byte intact, including comments, formatting, encoding and line endings.
-- Preserve application behavior. A layout operation cannot change a route,
+- Keep presentation changes separate from explicit application operations.
+  A layout operation cannot change a route,
   authorization condition, callable binding, exposed columns, validation,
   storage or effects. Never move a control across a conditional or other
   access boundary. Require the developer to edit behavior in code.
@@ -95,6 +125,11 @@ a literal `hug.column`, or edit the caption on an existing form.
   mismatched revisions, repeated controls, protected pages and a second
   edit after reopening. Compare the original and resulting source and
   exercise normal page behavior independently of the editor.
+
+The restrictions on layout edits do not prevent a developer from deliberately
+changing behavior through an application operation. For example, reconnect
+a table to another form only after showing which read will follow which
+successful action. Use the wider review and recovery checks in HOPE 325.
 
 ## Review each capability
 

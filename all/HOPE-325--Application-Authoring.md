@@ -1,0 +1,122 @@
+# HOPE 325 -- Application Authoring
+
+| | |
+| --- | --- |
+| HOPE: | 325 |
+| Title: | Application Authoring |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 25-Dec-2026 |
+| Updated: | 25-Dec-2026 |
+
+This is the shared application contract for [GuiBuilder](HOPE-313--Visual-Interface-Authoring.md).
+It follows [Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md).
+A person who has never installed the editor should be able to run, test
+and change the resulting Python.
+
+## From functions to a working page
+
+Open a module containing ordinary shipping and packing functions. Select
+shipping, place it on a new page and choose a route. Let the environment
+handle the import, readable name, controls, binding and registration.
+A first page might be the entire contents of a new file.
+
+```python
+import hug
+from shipping import calculate_shipping
+
+
+@hug.page("/shipping")
+def shipping_page():
+    return hug.column(
+        hug.heading("Shipping"),
+        hug.form(calculate_shipping, button="Get quote"),
+    )
+```
+
+Save and run locally from the canvas. Add another page, compose several
+forms and connect a successful write to a selected reader. Give repeated
+instances distinct identities. Offer layout, grouping and refresh suggestions
+with reasons. Never make a write a consequence of a read, preview or inferred
+relationship. Keep submitted names, private dependencies, pagination,
+retained fields and error behavior consistent with the ordinary runtime.
+
+## From a canvas to business logic
+
+Design a form and choose its names, types, required inputs, explicit
+defaults and result. Offer a small function with an unmistakably unfinished
+body. A blank field does not decide between omission, an empty string and
+None. Ask only for meaning the developer has yet to express.
+
+```python
+def quote(*, weight: float, international: bool = False) -> float:
+    raise NotImplementedError
+```
+
+Create the selected files on save. Open the implementation at the exact
+source location through an editor adapter. Avoid shell interpolation.
+Respect the user's editor and support copying the location. Watch edits in
+the explicitly running development session. Preserve last-good behavior
+on errors, identify stale views and show how to recover. Never regenerate
+an implemented body. Reconcile later signature changes with all consumers.
+
+## Shared responsibilities
+
+1. Hug analyzes a revision of project sources and unsaved buffers without
+   executing Python. Describe public functions, provenance, type and
+   component choices, direct registrations, unresolved bindings and
+   relationships. Sort deterministically. Never include sensitive defaults
+   in suggestions. A name match is weak evidence. Show ambiguities.
+2. GuiBuilder captures explicit intentions and supports keyboard and pointer
+   operations. Hug plans code from structured choices and exact input text.
+   Return candidate files, source locations, inert layouts, diagnostics,
+   affected references and review items. Equal inputs produce equal output.
+   Applying a proposal twice must never duplicate an import or registration.
+   Reuse the parser and renderer for new and existing pages.
+3. Make ordinary Python the durable application. Avoid a parallel executable
+   model, generated controller hierarchy, opaque identifiers or mandatory
+   build step. Preserve unrelated code, encoding, comments, local formatting
+   and line endings. Respect user-owned regions. For unsupported dynamic
+   syntax, explain the boundary and offer direct navigation to source.
+4. GuiBuilder presents a readable summary and exact per-file diffs. Recheck
+   the full input revision and destination before writing. Reject escapes,
+   links to unexpected destinations, changed dependencies, name collisions
+   and conflicting routes. Never overwrite an unrelated file. Stage related
+   changes as one recoverable operation. Coordinate reload so a running app
+   cannot observe a partly applied plan. Test interruption between writes,
+   undo, redo, external changes and recovery after restart. Recovery must
+   never silently overwrite newer work or replay application actions.
+
+## What requires a decision
+
+[Public Python names](HOPE-317--Public-Data-Contracts.md) make candidates
+discoverable. Show exactly which entry point will load which modules, each
+route and method, submitted inputs, visible outputs, selected reader columns,
+providers, authorization scope and side effects. Highlight missing guards,
+unknown behavior, removed checks and increased exposure. Keep deliberate
+choices explicit in source. Do not infer a permission from a component,
+route, underscore, type, function name or another page. A protected page
+must retain its guard when moved or copied unless separately changed and
+reviewed. Treat application import as execution, including code at module
+scope. Keep review, save, trusted local run and publication distinct.
+A request to run locally grants no permission to deploy.
+
+## Evidence for delivery
+
+- From a directory with an untouched shipping module, create a page, save,
+  run, submit both cases and add express shipping in an external editor.
+  Verify the second change, broken annotation and recovery.
+- Build the board from its functions. Exercise validation, persistence,
+  selective clearing, focus, pagination and independent updates with two
+  sessions. Add a second form and change a connection without losing a draft.
+- Start with a blank canvas. Create typed stubs, implement a function in an
+  editor and see the running application change. Rename an input, repair
+  its dependencies and undo a saved change after reopening.
+- Manage several pages sharing functions. Check route conflicts, public
+  columns, hidden data, authenticated and denied requests, concurrent edits,
+  interrupted saves and source-only maintenance after removing the editor.
+- Compare unaided work against hand-written applications. Measure time to a
+  working result, review accuracy, corrections, code owned, keyboard use,
+  second and later changes and recovery. Publish reproducible limitations.
+  A passing generator test alone cannot establish usability.

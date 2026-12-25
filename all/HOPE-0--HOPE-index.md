@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 13-May-2019 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 | In force: | Yes |
 
 Start with the **[Hug 3 roadmap](HOPE-300--Hug-3-Roadmap.md)**, then read
@@ -55,6 +55,7 @@ remain available alongside their Hug 3 decisions.
 | 322 | [Portable Single-File Applications](HOPE-322--Portable-Single-File-Applications.md) | Standards Track | Accepted |
 | 323 | [Observability and Performance Attribution](HOPE-323--Observability-and-Performance-Attribution.md) | Standards Track | Accepted |
 | 324 | [Editor Integration](HOPE-324--Editor-Integration.md) | Standards Track | Accepted |
+| 325 | [Application Authoring](HOPE-325--Application-Authoring.md) | Standards Track | Accepted |
 
 ## Earlier decisions, guidance and process
 
