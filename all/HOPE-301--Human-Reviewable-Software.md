@@ -116,7 +116,11 @@ boundaries. Fast paths must pass the same denial, error and cleanup tests.
 
 ## Measure comprehension
 
-Give reviewers the application diff, tests and offline inspection. Ask
+For 3.0 use the [owner walkthrough](HOPE-300--Hug-3-Roadmap.md#how-we-decide-whether-30-is-easier-and-faster).
+Record which solutions the owner already knew. Keep independent code
+review and behavioral tests as separate checks of the framework.
+
+Give the reviewer the application diff, tests and offline inspection. Ask
 them to predict allowed actions, visible data and committed effects before
 running anything. Include a seeded self-approval bug, a stale form and a
 private field accidentally added to a public response. Record correct

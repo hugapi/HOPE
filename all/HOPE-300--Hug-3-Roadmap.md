@@ -231,14 +231,19 @@ desktop widgets, an ORM and distributed workers until real tasks need them.
 
 These are proposed targets. Measure before committing to them.
 
-**Learnability.** Give five Python developers new to Hug an empty directory,
-a prepared Python environment, the install command and a one-page quickstart.
-Allow local help and editor completion. With no outside assistance, at least
-four should get their first result within five minutes and add express shipping and
-recover from a bad value within another five. Rotate the starting interface.
-Then ask each to add a second interface and a link from a home page within
-ten minutes. Record the first place each person gets stuck and revise that
-message or default before adding a shortcut.
+**Learnability.** For 3.0 the project owner is the sole human tester.
+Use an empty directory, an installed wheel and the one-page quickstart.
+Allow local help and editor completion. Aim for a first shipping result
+within five minutes, then add express shipping and recover from a bad
+value within another five. Add a second interface and a link from a
+home page within ten minutes. Record where the owner got stuck and
+retest that step after changing the message or default.
+
+Record prior familiarity, copied examples and assistance. Keep owner
+feedback, automated rehearsals and implementation reviews separate.
+The earlier five-developer study is retired. One experienced author's
+experience cannot establish newcomer success rates or ease of use for
+other developers. Make no such claims from release verification.
 
 **Reviewability.** Run the [approval policy review](HOPE-301--Human-Reviewable-Software.md#measure-comprehension)
 and the board follow-up tasks. Record whether reviewers can predict who can

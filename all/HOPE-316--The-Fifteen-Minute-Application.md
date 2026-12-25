@@ -143,7 +143,9 @@ isolates these integration checks. It supplies no evidence for provider
 setup time or how long a person needs to build the board.
 
 Compare with a conventional stack using identical tasks and fixtures.
-Alternate tool order across participants. Record elapsed time, failed
+For the sole owner walkthrough, record task order and prior exposure.
+A repeated task is practice, so avoid conclusions about relative
+learnability from its elapsed time. Record elapsed time, failed
 attempts, passing assertions, dependencies and application code maintained.
 Repeat at changes 2, 5 and 10 and include a bug fix. Keep AI-assisted trials
 separate, holding the model, prompt and tools constant and recording tokens.

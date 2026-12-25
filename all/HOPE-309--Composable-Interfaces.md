@@ -113,3 +113,37 @@ Submit one invalid form, then one valid form. Only its errors and declared
 [success connections](HOPE-310--Reactive-Interfaces.md) may change.
 Test a 21-row source with a 20-row page, a hidden email and two independently
 positioned tables. Verify that the first render asks for one page per table.
+
+## Binding a resource on the server
+
+A page can use ordinary Python to show which record a writer edits.
+
+```python
+from functools import partial
+
+@hug.page("/books/{book_id}", provide={"_actor": identify})
+def edit(book_id: int, *, _actor):
+    check_access(_actor, book_id)
+    return hug.form(partial(rename, _book_id=book_id))
+```
+
+Require a stable function and required private keyword-only identifiers
+such as `_book_id`. Copy the values when placing the control. Keep them
+out of the form and reader query. Recheck actor and resource on submission.
+A different binding requires a fresh form. The writer still checks access
+and any expected revision inside its transaction. A reader enforces access
+again for each read. Never bind the actor through a partial.
+
+An ordinary partial makes the mapping visible even when the page uses
+two different identifiers. Matching public parameter names implicitly
+would make renaming a field change which records a submission can target.
+Static tools leave arbitrary partial expressions opaque.
+
+## Links inside a page
+
+Use `hug.link("Review queue", "/triage")` for an ordinary local link to
+a registered fixed page. Keep navigation independent of action and refresh
+events. The author chooses whether to reveal the destination. Following a
+link always goes through the destination's own access policy. A source
+preview shows the label without activating a link. A visual route edit
+must account for references before removing the old destination.
