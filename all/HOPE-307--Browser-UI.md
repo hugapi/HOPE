@@ -98,6 +98,27 @@ the previous result. Escape the message. A rejected form must not clear
 fields or trigger success events on any page. Exercise both full and
 partial responses with another form bound to the same action.
 
+## Choose a local file
+
+A browser can send small binary files without a script or base64 field.
+Start with one required [typed file](HOPE-305--Python-Type-Mapping.md)
+and ordinary scalar siblings on an unregistered function launched with
+`hug ui`. Show the byte limit and explain that submitting sends the entire
+file, including metadata and its name. Selection alone sends nothing.
+
+Use a native multipart form. Bound the entire request and independently
+enforce the declared file size before invocation. Keep ordinary session,
+origin and submission checks. Pass only the selected bytes to the Python
+parameter. Discard the filename. Let application code validate the format.
+A MIME hint is only a picker preference. Preserve other editable values
+on field errors and explain when to reselect. Keep file contents out of
+automatic logs, returned drafts, and diagnostic text.
+
+Test binary data, an empty selection versus an empty file, duplicate parts,
+correction and denial. Verify an inert preview, keyboard use with scripts
+disabled, and equal-size PNGs with very different URL-encoding costs.
+Require a separate design review before exposing files on shared pages.
+
 ## Reuse on a page
 
 The same field wrapper appears in [composed forms](HOPE-309--Composable-Interfaces.md).

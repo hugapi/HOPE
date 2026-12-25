@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -130,6 +130,15 @@ not permission to read or upload a file.
 Keep the original Python function callable without Hug. Allow a separate
 app module to register presentation overrides, including a title and
 submit label, without changing the function's signature or source file.
+
+### An explicit file choice
+
+Use `Annotated[bytes, hug.File(max_bytes=24_000, accept="image/png")]`
+for one required file on a [local form](HOPE-307--Browser-UI.md).
+The size bound is mandatory. The MIME suggestion is optional. A plain
+string, a path, bare bytes or a presentation override cannot enable file
+transfer. Keep the byte value separate from serializable form drafts.
+Reject adapters that cannot honor the declaration before invocation.
 
 ## Validation and presentation metadata
 

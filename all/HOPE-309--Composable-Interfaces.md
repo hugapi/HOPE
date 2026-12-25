@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -89,6 +89,21 @@ and escapes the listed columns before emitting HTML or partial responses.
 Do not embed the original rows as hidden JSON. Missing fields are configuration
 errors. Never call arbitrary methods named by a column. Defer full-text search,
 sorting and charts until readers can advertise the operations they support.
+
+## Let the reader offer a choice
+
+For a reader with `category: Literal["All", "Books", "Tools"] = "All"`
+as a keyword-only parameter, opt in with
+`hug.table(recent, columns=["title"], filters=["category"])`.
+Only named, public, non-sensitive choices with an explicit valid default
+become controls. The selection is public URL state. Keep it scoped to a
+single placement. Applying a change resets that table's cursor and
+preserves sibling navigation. Use ordinary GET forms without scripts.
+
+Check choices against the authorized layout before reads or writes. Never
+derive an actor, write permission or action argument from table selections.
+Exercise two placements of the same reader, a revoked actor, invalid
+choices, a successful write and a refresh with an unfinished draft.
 
 ## Prove reuse
 
