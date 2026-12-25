@@ -64,13 +64,37 @@ Apply inferred defaults first, then saved overrides, then explicit authored
 page settings. Show the winning source in inspection. A UI-only label cannot
 rename the command flag, convert units or change validation. Only allow
 declared presentation properties. Reject code, event handlers, credentials,
-access rules, paths to arbitrary imports and unknown keys. Never rewrite
-Python or serialize a live widget tree.
+access rules, paths to arbitrary imports and unknown keys. For ordinary function presentation edits, leave Python untouched.
+Never serialize a live widget tree.
 
 If `weight` becomes `mass`, report the stale key and location. Offer to
 remap or discard it. Keep the original file untouched until the developer
 chooses. Never silently hide a required field. Detect concurrent file edits
 before saving.
+
+## Edit an explicitly selected page
+
+A developer can choose a particular `@hug.page` and opt into editing its
+literal layout calls in Python. This is a separate workflow from changing
+a generated function's presentation. For example, move a heading within
+a literal `hug.column`, or edit the caption on an existing form.
+
+- Identify supported expressions from source without importing the project.
+  Show the exact source location and operation. Leave dynamic expressions,
+  unsupported syntax and ambiguous targets read-only. Keep every unrelated
+  byte intact, including comments, formatting, encoding and line endings.
+- Preserve application behavior. A layout operation cannot change a route,
+  authorization condition, callable binding, exposed columns, validation,
+  storage or effects. Never move a control across a conditional or other
+  access boundary. Require the developer to edit behavior in code.
+- Show an exact Python diff and an inert preview before an explicit save.
+  Reparse the proposed file. Reject edits outside the selected layout.
+  If source or companion settings changed, stop and show the conflict.
+  Never regenerate the module from a tree or run a formatter over it.
+- Test undo, failed and interrupted saves, a concurrent text editor,
+  mismatched revisions, repeated controls, protected pages and a second
+  edit after reopening. Compare the original and resulting source and
+  exercise normal page behavior independently of the editor.
 
 ## Review each capability
 
