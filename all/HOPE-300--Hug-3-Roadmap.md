@@ -260,3 +260,7 @@ stale refresh. Give the timer an integer return annotation and pass invalid
 input. Assert zero calls and a field correction. A result converter must
 never see an error. Keep useful historical edge cases as behavioral tests
 without inheriting historical outputs.
+
+## Native and web parity
+
+[HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.

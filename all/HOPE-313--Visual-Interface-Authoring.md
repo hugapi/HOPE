@@ -162,3 +162,7 @@ the saved result renders through Hug without the designer installed.
 The exact storage format and adapter protocol can evolve together.
 
 The palette follows [public data contracts](HOPE-317--Public-Data-Contracts.md). Reject an override that selects a private member. Reuse [editor diagnostics](HOPE-324--Editor-Integration.md).
+
+## Native and web parity
+
+[HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.

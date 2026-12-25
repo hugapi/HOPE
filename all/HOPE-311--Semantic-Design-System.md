@@ -92,3 +92,7 @@ wide tables to scroll within their region. Check that a screen reader can
 associate an error with its field and hear a successful save once. Turn off
 CSS and scripts and submit again. Override the primary color and replace
 a single control. The submitted arguments and the CLI help must stay identical.
+
+## Native and web parity
+
+[HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.

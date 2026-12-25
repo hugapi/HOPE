@@ -155,3 +155,7 @@ A request to run locally grants no permission to deploy.
   working result, review accuracy, corrections, code owned, keyboard use,
   second and later changes and recovery. Publish reproducible limitations.
   A passing generator test alone cannot establish usability.
+
+## Native and web parity
+
+[HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.

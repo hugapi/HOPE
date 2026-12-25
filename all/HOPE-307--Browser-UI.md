@@ -173,3 +173,7 @@ Render a complete HTML response as the baseline. Layer partial updates on
 top according to the composed form lifecycle. Use the [public output
 rules](HOPE-317--Public-Data-Contracts.md) for all generated results,
 including nested objects, before emitting any HTML or embedded data.
+
+## Native and web parity
+
+[HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.
