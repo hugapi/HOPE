@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -133,6 +133,14 @@ For a deployment trial use an authorized test account, explicit destination,
 access policy and durable storage. Check settings, build, then publish only
 by deliberate action. Verify a restart and remove test resources afterward.
 No provider or deployment command is required by the framework proposal.
+
+First rehearse with the native Rust worker behind a local HTTPS proxy.
+Require an explicit origin, a private upstream and an access policy covering
+every route. Test that rejected submissions leave storage untouched and
+that a restart preserves the post while invalidating the old form session.
+The [loopback exercise](https://github.com/hugapi/hug/blob/codex/hug-3/docs/proxy.md)
+isolates these integration checks. It supplies no evidence for provider
+setup time or how long a person needs to build the board.
 
 Compare with a conventional stack using identical tasks and fixtures.
 Alternate tool order across participants. Record elapsed time, failed
