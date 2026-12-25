@@ -1,0 +1,110 @@
+# HOPE 9999 -- Function Discovery
+
+| | |
+| --- | --- |
+| HOPE | 9999 |
+| Title | Function Discovery |
+| Author(s) | Champion to be confirmed |
+| Status | Draft |
+| Type | Standards Track |
+| Created | 24-Dec-2026 |
+
+Part of the [Hug 3.0.0 roadmap](README.md). All new syntax is proposed.
+
+## Find the function I named
+
+A developer remembers `calculate_shipping`. They should be able to run
+`hug ui calculate_shipping` from the project root even if the function
+lives in `file.py`. Renaming the file should leave that command working.
+
+All [local tools](HOPE-9999--Local-Tools.md) share one resolver. Its output
+is a source location and a name. Only after choosing a single target does
+an execution command load Python code.
+
+## What counts as a target?
+
+| Spelling | Meaning |
+| --- | --- |
+| `calculate_shipping` | Find a unique public top-level function below the working directory. |
+| `file.py:calculate_shipping` | Look only in this file. This works even if a full scan would fail. |
+| `reports.shipping.calculate_shipping` | Match a local module path relative to the working directory, including package initializers. |
+| `file.py` or `.` with `ui` | Offer a local terminal picker for that file or tree. Select one function before starting the server. |
+
+Resolve explicit paths first. Never silently fall back from a missing path to
+another module. A bare name uses exact Python spelling. A CLI alias like
+`calculate-shipping` belongs to a registered command. It cannot change which
+Python function a bare name selects.
+
+### Scan without running the project
+
+1. Use the current directory as the root. Do not walk up to a repository
+   parent or search installed packages. Skip hidden entries, virtual
+   environments identified by `pyvenv.cfg`, `__pycache__`, `node_modules`,
+   `build` and `dist`. Do not follow symlinks in a scan.
+2. Read Python source with its declared encoding. Parse the module body with
+   `ast`. Index public, direct `def` and `async def` declarations. Keep path,
+   line, name, signature text and the first docstring line. Do not import
+   packages, evaluate annotations, run decorators or calculate defaults.
+   Skip imported aliases, nested functions, methods and conditional definitions.
+   Permit a leading underscore only with an explicit file and symbol.
+3. Sort by relative path and line. Surface unreadable or malformed files.
+   An incomplete scan cannot establish uniqueness. Offer an explicit file
+   command. A syntax error in another file should never block that command.
+4. For a unique match print the chosen source location to the local UI
+   terminal. Keep `run` stdout reserved for the result. Never use whichever
+   match the filesystem happened to return first.
+
+### More than one match
+
+```text
+$ hug ui calculate_shipping
+Which calculate_shipping?
+  1  file.py:1              Calculate the cost of shipping a package.
+  2  reports/rates.py:34    Estimate next year's shipping budget.
+Choose 1 or 2, or use hug ui file.py:calculate_shipping
+```
+
+Prompt only for interactive `ui` with a terminal. All other ambiguous
+commands print explicit alternatives to stderr and exit 2 without importing
+anything. Zero matches give the searched root and a spelling suggestion.
+Never execute a suggestion automatically. Two definitions in the same file
+are ambiguous even with a path. Ask the author to give them distinct names.
+
+## Loading is an explicit boundary
+
+`inspect` and `docs` on a discovered symbol can report only source facts.
+Mark unresolved annotations or computed defaults as unknown. Redact default
+expressions except supported public scalar defaults. Never call `eval`.
+
+`ui`, `run`, `serve` and `test` execute trusted project code. Importing even
+one file can run top-level statements, package initializers, decorators and
+transitive imports. Say this in help. Load package files by qualified name
+to preserve relative imports. Use a private module name for standalone files
+so the main guard stays inactive. Check the loaded source path against the
+selection and require a callable with an inspectable signature. On a mismatch
+stop with the expected and actual location. Never try the next candidate.
+
+Pass the selected callable to the [function description](HOPE-9999--Function-Description.md).
+Build an isolated app for this command. Other decorations in the module
+must not publish sibling functions, pages, static directories or debug routes.
+Reject conflicting requirements, such as an unavailable authorization
+dependency, instead of silently bypassing them.
+
+## Cost and correctness
+
+Start with a fresh scan. Measure it before adding a persistent cache.
+An explicit file should cost one source read for resolution. A long-lived
+picker can reuse parsed records, invalidating them on create, edit, delete
+or rename. Pin the selected path during reload. If it disappears, stop
+serving it and ask the user to select again.
+
+Test a tree containing two namesakes, a decorated async function, an imported
+alias, an invalid file and a module that writes a marker at import. Check
+that inspection, ambiguity and picker cancellation never create the marker.
+Check that an explicit target still works, relative imports resolve, and
+adding a second match invalidates a previously unique lookup.
+
+**Later experiment.** Try an explicit installed-module selector for library
+functions such as `math.sqrt`. A dotted typo should never cause a surprise
+import. Defer installed packages, class construction and automatic project-wide
+serving until the local workflow proves useful.
