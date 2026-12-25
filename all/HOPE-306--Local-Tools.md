@@ -76,7 +76,7 @@ inference. For example, the shipping report could look like this.
 
 Use null for unresolved decisions. Omit raw defaults, live objects and
 credentials. Send diagnostics to stderr. Test parity with the text report
-after changing the annotation. The [GuiBuilder integration](HOPE-313--Visual-Interface-Authoring.md)
+after changing the annotation. The [hug designer integration](HOPE-313--Visual-Interface-Authoring.md)
 can extend this description with editable properties and their origins.
 
 ## Register imported functions without wrappers

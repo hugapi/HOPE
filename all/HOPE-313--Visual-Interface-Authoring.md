@@ -14,13 +14,13 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 
 ## Let people see and change inferred decisions
 
-GuiBuilder is Hug 3's first-class, optional visual development environment.
+hug designer is Hug 3's first-class, optional visual development environment.
 Start with `hug design calculate_shipping`. A developer can install, build,
 run, test, review and maintain the same application without the editor.
 Opening a project requires no scaffold, account, network service or AI.
 
 Hug owns discovery, descriptions, component semantics, binding, diagnostics,
-presentation validation, inert rendering and the launch contract. GuiBuilder
+presentation validation, inert rendering and the launch contract. hug designer
 owns the visual workflow, adapters, draft history, diff and explicit save.
 Distribute it separately. A missing editor should give local installation
 guidance and leave every other command usable. A project chooser must
@@ -36,7 +36,7 @@ page tree by executing a Python page factory.
 A developer can open a project, drag ordinary Python functions onto a
 canvas, compose components, connect their behavior, review the proposed
 application, save it and run it locally. Offer the same operations by
-keyboard. GuiBuilder takes care of file creation, imports, bindings, route
+keyboard. hug designer takes care of file creation, imports, bindings, route
 registration and repetitive wiring. A draft alone does not finish the task.
 
 Treat pages as first-class project items. Create, rename, move, duplicate
@@ -150,7 +150,7 @@ editing. A successful standalone form rehearsal does not establish a
 need for a page editor. Repeat on the other example applications and
 record the second edit, recovery, keyboard use and review cost.
 
-The commitment covers GuiBuilder and its integration. Scope each new
+The commitment covers hug designer and its integration. Scope each new
 capability using evidence. Keep unsupported edits read-only. Review the
 diff against the actual saved text, preserving comments and unrelated
 targets. Refuse to overwrite concurrent changes to either the source or
