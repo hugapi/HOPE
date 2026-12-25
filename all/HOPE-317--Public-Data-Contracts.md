@@ -110,6 +110,15 @@ expose it. A fixed include list should stay unchanged. Adding any public
 field to a default record expands its output. Prefer a fixed selection or
 a dedicated public type when that risk is unacceptable.
 
+Source inspection can establish the eligible public fields of a local
+record declared as a return type, including a list or page of records.
+Show the fields without evaluating annotations, opening storage or running
+a handler. Unknown fields must remain distinguishable from an empty public
+selection. For example, a fixed table can remain visually unchanged while
+an independently exposed JSON reader gains a new public field. Review
+the source change, the registered outputs and the rendered responses
+separately. Never infer an HTML page's audience from its reader alone.
+
 ## Acceptance cases
 
 Test empty and computed exports, helpers, properties that raise on access,

@@ -10,7 +10,7 @@
 | Created: | 25-Dec-2026 |
 | Updated: | 25-Dec-2026 |
 
-This is the shared application contract for [hug designer](HOPE-313--Visual-Interface-Authoring.md).
+This is the shared application contract for [hug studio](HOPE-313--Visual-Interface-Authoring.md).
 It follows [Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md).
 A person who has never installed the editor should be able to run, test
 and change the resulting Python.
@@ -73,7 +73,7 @@ signature changes with all consumers.
    component choices, direct registrations, unresolved bindings and
    relationships. Sort deterministically. Never include sensitive defaults
    in suggestions. A name match is weak evidence. Show ambiguities.
-2. hug designer captures explicit intentions and supports keyboard and pointer
+2. hug studio captures explicit intentions and supports keyboard and pointer
    operations. Hug plans code from structured choices and exact input text.
    Return candidate files, source locations, inert layouts, diagnostics,
    affected references and review items. Equal inputs produce equal output.
@@ -84,7 +84,7 @@ signature changes with all consumers.
    build step. Preserve unrelated code, encoding, comments, local formatting
    and line endings. Respect user-owned regions. For unsupported dynamic
    syntax, explain the boundary and offer direct navigation to source.
-4. hug designer presents a readable summary and exact per-file diffs. Recheck
+4. hug studio presents a readable summary and exact per-file diffs. Recheck
    the full input revision and destination before writing. Reject escapes,
    links to unexpected destinations, changed dependencies, name collisions
    and conflicting routes. Never overwrite an unrelated file. Stage related

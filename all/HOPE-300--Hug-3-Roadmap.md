@@ -135,7 +135,7 @@ the design before adding features.
 Build the [fifteen-minute application](HOPE-316--The-Fifteen-Minute-Application.md).
 The example combines a form, a paginated list, persistence and independent
 updates. Test the second edit and recovery from a failed refresh. Use those
-tasks to evaluate hug designer, Hug's optional visual development environment. The [source review](Prior-Art.md)
+tasks to evaluate hug studio, Hug's optional visual development environment. The [source review](Prior-Art.md)
 traces these choices to GuiBuilder, DynamicForm, WebBot, RedisStore and Portray.
 
 Give the shipping function a one-paragraph README. Run `hug docs .` and
@@ -220,7 +220,7 @@ The home page stays as you wrote it.
 | 5 · Release candidate | Install in fresh environments and repeat the exercises below. | Publish results, limitations, supported environments and tested examples. |
 
 Benchmark every milestone from the first release-mode build. Develop
-[hug designer](HOPE-313--Visual-Interface-Authoring.md) alongside the framework.
+[hug studio](HOPE-313--Visual-Interface-Authoring.md) alongside the framework.
 Deliver the complete [application authoring workflow](HOPE-325--Application-Authoring.md)
 in both directions. Verify creating and managing a working application,
 then implementing a typed stub in a Python editor and seeing it update.
