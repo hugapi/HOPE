@@ -57,9 +57,14 @@ def quote(*, weight: float, international: bool = False) -> float:
 Create the selected files on save. Open the implementation at the exact
 source location through an editor adapter. Avoid shell interpolation.
 Respect the user's editor and support copying the location. Watch edits in
-the explicitly running development session. Preserve last-good behavior
-on errors, identify stale views and show how to recover. Never regenerate
-an implemented body. Reconcile later signature changes with all consumers.
+the explicitly running development session. On a failed edit, keep the
+last good source revision available for recovery. Mark any retained inert
+preview as stale. Follow [the development server](HOPE-306--Local-Tools.md)
+and keep the executable application unavailable until the error is fixed.
+An old worker could still grant access the developer just revoked.
+Keep watching, show the failure location and resume on a valid edit.
+Never replay a write or regenerate an implemented body. Reconcile later
+signature changes with all consumers.
 
 ## Shared responsibilities
 
