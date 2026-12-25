@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -76,7 +76,7 @@ inference. For example, the shipping report could look like this.
 
 Use null for unresolved decisions. Omit raw defaults, live objects and
 credentials. Send diagnostics to stderr. Test parity with the text report
-after changing the annotation. The [visual authoring experiment](HOPE-313--Visual-Interface-Authoring.md)
+after changing the annotation. The [GuiBuilder integration](HOPE-313--Visual-Interface-Authoring.md)
 can extend this description with editable properties and their origins.
 
 ## Register imported functions without wrappers

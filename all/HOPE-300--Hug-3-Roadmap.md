@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Can someone who knows Python build a useful tool over lunch, then change it tomorrow
 without asking an AI or searching for a tutorial? Start with a smaller test. After
@@ -134,8 +134,8 @@ the design before adding features.
 
 Build the [fifteen-minute application](HOPE-316--The-Fifteen-Minute-Application.md).
 The example combines a form, a paginated list, persistence and independent
-updates. Test the second edit and recovery from a failed refresh. Only then
-try editing a generated interface visually. The [source review](Prior-Art.md)
+updates. Test the second edit and recovery from a failed refresh. Use those
+tasks to evaluate GuiBuilder, Hug's optional visual development environment. The [source review](Prior-Art.md)
 traces these choices to GuiBuilder, DynamicForm, WebBot, RedisStore and Portray.
 
 Give the shipping function a one-paragraph README. Run `hug docs .` and
@@ -219,8 +219,9 @@ The home page stays as you wrote it.
 | 4 · Board | Compose two functions into an authored site. Try persistence, paging and independent refresh. | The board passes its behavior checklist, including failures. |
 | 5 · Release candidate | Install in fresh environments and repeat the exercises below. | Publish results, limitations, supported environments and tested examples. |
 
-Benchmark every milestone from the first release-mode build. Try visual
-overrides after the board. The board can use ordinary SQLite if a storage package adds little value. Defer native
+Benchmark every milestone from the first release-mode build. Develop
+[GuiBuilder](HOPE-313--Visual-Interface-Authoring.md) alongside the framework.
+Require evidence for each editing capability on real applications. The board can use ordinary SQLite if a storage package adds little value. Defer native
 desktop widgets, an ORM and distributed workers until real tasks need them.
 
 ## How we decide whether 3.0 is easier and faster

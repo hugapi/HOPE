@@ -8,16 +8,28 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
 ## Let people see and change inferred decisions
 
-Explore `hug design calculate_shipping` after [composition](HOPE-309--Composable-Interfaces.md)
-works. GuiBuilder's strongest idea was that metadata used by a component can
-also drive its property editor. A developer who never opens the designer
-should receive the same application.
+GuiBuilder is Hug 3's first-class, optional visual development environment.
+Start with `hug design calculate_shipping`. A developer can install, build,
+run, test, review and maintain the same application without the editor.
+Opening a project requires no scaffold, account, network service or AI.
+
+Hug owns discovery, descriptions, component semantics, binding, diagnostics,
+presentation validation, inert rendering and the launch contract. GuiBuilder
+owns the visual workflow, adapters, draft history, diff and explicit save.
+Distribute it separately. A missing editor should give local installation
+guidance and leave every other command usable. A project chooser must
+preserve ambiguity and private-name rules from ordinary discovery.
+
+The [composition model](HOPE-309--Composable-Interfaces.md) is shared.
+Use the same metadata for controls and their property editors. Label
+unresolved and read-only decisions honestly. Never infer a writable
+page tree by executing a Python page factory.
 
 ## First session
 
@@ -60,13 +72,23 @@ remap or discard it. Keep the original file untouched until the developer
 chooses. Never silently hide a required field. Detect concurrent file edits
 before saving.
 
-## Review gate
+## Review each capability
 
 Start with [inspection](HOPE-306--Local-Tools.md) and a hand-edited override
 fixture. Test preview with a writer that raises if called. Save and reopen,
 then delete the override and confirm the original interface returns. Compare
-the CLI, JSON schema and Python signature before and after. Only build the
-visual editor if these tests pass and the board reveals repeated layout work.
-The file name, format and editor remain exploratory.
+the CLI, JSON schema and Python signature before and after. Require these checks before making a property editable.
+Exercise repeated layout work on the board before enabling page layout
+editing. A successful standalone form rehearsal does not establish a
+need for a page editor. Repeat on the other example applications and
+record the second edit, recovery, keyboard use and review cost.
+
+The commitment covers GuiBuilder and its integration. Scope each new
+capability using evidence. Keep unsupported edits read-only. Review the
+diff against the actual saved text, preserving comments and unrelated
+targets. Refuse to overwrite concurrent changes to either the source or
+its companion. Check malformed input and interrupted saves. Confirm that
+the saved result renders through Hug without the designer installed.
+The exact storage format and adapter protocol can evolve together.
 
 The palette follows [public data contracts](HOPE-317--Public-Data-Contracts.md). Reject an override that selects a private member. Reuse [editor diagnostics](HOPE-324--Editor-Integration.md).
