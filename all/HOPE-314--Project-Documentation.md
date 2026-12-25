@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -98,6 +98,25 @@ This is appropriate for static reference pages. Executable app reloads stop
 serving stale code. Refuse an existing export destination, even if empty,
 and never remove an arbitrary directory. Copy no preview controls, local
 absolute paths or application tokens into the artifact.
+
+## The installed manual
+
+A developer who installed a wheel on an offline machine should be able to
+read the same examples as someone working from the matching source tree.
+Run `hug docs --manual` from any directory. Support the same `--no-open`
+and `--build DIRECTORY` options as project documentation. Keep plain
+`hug docs TARGET` and `hug docs .` for the developer's own code.
+
+The installed manual uses a reviewed set of versioned inputs and the
+ordinary documentation renderer. Never scan the current project, import
+Python or fetch documentation to fill a gap. Include a self-contained
+shipping example and the complete board listing. Identify exercises
+requiring additional dependencies or a source checkout.
+
+Compare the entire export, including search data, with the matching
+source build. Test with a broken project configuration and no working
+Python executable. Check keyboard navigation and script-free reading.
+Measure the wheel size impact alongside the [packaging checks](HOPE-321--Native-Packaging-and-Distribution.md).
 
 ## Acceptance tests
 

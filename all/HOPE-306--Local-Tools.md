@@ -30,6 +30,7 @@ Use the [shipping function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes) u
 | --- | --- | --- |
 | `hug inspect calculate_shipping` | Show source, signature, defaults and inferred controls. | Never. Source only. |
 | `hug docs calculate_shipping` | Write Markdown help to stdout for use offline. | Never. Source only. |
+| `hug docs --manual` | Read the installed Hug manual offline. Add `--build manual` to save a static copy. | Never. No project input. |
 | `hug docs .` | Preview [guides and searchable reference](HOPE-314--Project-Documentation.md). Use `--build site` for a static export. | Never. Source only. |
 | `hug run calculate_shipping 10 --international` | Print `45.0` to stdout. | Once after validation. |
 | `hug ui calculate_shipping` | Print the loopback URL and open a browser. Use `--no-open` before the target for a headless session. | On valid form submission. |
