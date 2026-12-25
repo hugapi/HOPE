@@ -85,7 +85,7 @@ Explicit options win over project settings, then inferred defaults. Read
 configuration as data. Never execute setup files or plugins. Explain the
 selected root, guides, modules, exclusions and origins with `hug docs . --explain`.
 Allow the same build operation in Python, for example
-`hug.docs.build(".", output="site")`. Both paths use one plan and renderer.
+`hug.docs.build(".", output="site")`. Both paths use the same Rust plan and renderer. The CLI needs no interpreter.
 Keep programmatic return values separate from CLI progress messages.
 
 ## Preview and export

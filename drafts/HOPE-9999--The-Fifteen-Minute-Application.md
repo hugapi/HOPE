@@ -107,6 +107,14 @@ retention policy and production access decisions to the application owner.
 6. Make a later change. Replace the message input with a multiline editor
    and change the page size to ten. Retest validation, focus and paging.
 
+## Review before timing
+
+Apply [Human-Reviewable Software](HOPE-9999--Human-Reviewable-Software.md).
+Ask reviewers to identify which fields leave storage, where a write occurs,
+who can read the board and why polling cannot submit the form. Introduce a
+private value in a public reader and test whether reviewers catch it even
+when the table still omits that column.
+
 ## Timing and comparison
 
 Aim for a working local board in five minutes and a deployed demonstration

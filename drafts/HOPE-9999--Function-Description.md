@@ -48,7 +48,9 @@ orders produces equivalent views.
 
 Keep callables and live objects out of the printable view. Cache descriptions
 per app generation. Reload replaces the generation. No signature inspection
-or parser construction on a warm request. Core imports no transport libraries.
+or parser construction on a warm request. The Rust core
+owns the immutable plan, including input sources, field constraints and
+the origin of each decision. Keep transport dependencies outside it.
 The [runner](HOPE-9999--Native-Tooling-and-Python-Execution.md) owns
 Python objects. Renderers consume safe display metadata. Do not expose
 transport library symbols through the core.

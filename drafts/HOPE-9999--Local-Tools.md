@@ -13,6 +13,8 @@ Part of the [Hug 3.0.0 roadmap](README.md). All new syntax is proposed.
 
 ## Make the next action discoverable
 
+Ship a [native executable](HOPE-9999--Native-Tooling-and-Python-Execution.md).
+Help, completion, static discovery, inspection and docs launch no interpreter.
 A developer should be able to leave the quickstart after the first command.
 A [function target](HOPE-9999--Function-Discovery.md) selects a temporary
 tool. An explicit app file selects authored interfaces. The CLI consumes
@@ -127,7 +129,9 @@ $ hug run timer.py seconds 2
 - `inspect app.py` lists static definitions only. `inspect --runtime app.py` imports the named Python file and reads its [registrations](HOPE-9999--Function-Description.md).
   Import runs module-level code, so use trusted files. Do not invoke handlers,
   providers or startup hooks. Group by function, show interface-specific
-  overrides and report collisions with both source locations. Hide private
+  overrides and report collisions with both source locations. Show declared
+  access rules, public fields and action connections when available. Mark
+  unknown effects explicitly. Never infer authorization. Hide private
   defaults and dependencies. Show the help command for an empty registry.
 - `run` consumes a target or a `.py` app file and registered command name, passing all remaining tokens
   unchanged to the app parser. Required positional arguments follow signature
@@ -146,8 +150,9 @@ Run the registered transcript in subprocesses using a temporary file. Check both
 and exit codes. Add a second command and confirm its options stay isolated.
 Rename `extra` and confirm help, inspection and the running app change after
 one save. Introduce a syntax error, fix it and verify recovery without a
-restart. For a CLI-only module assert that neither the HTTP server nor the template
-engine appears in loaded modules.
+restart. For CLI-only execution verify no listener, browser or template engine
+is initialized. Trace process creation to confirm static operations start
+no Python worker.
 
 For the shipping fixture, check that `run`, form POST and JSON POST agree
 for both boolean values. Check stdout and stderr separately. Verify that

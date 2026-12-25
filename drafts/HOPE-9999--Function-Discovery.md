@@ -41,8 +41,8 @@ Python function a bare name selects.
    parent or search installed packages. Skip hidden entries, virtual
    environments identified by `pyvenv.cfg`, `__pycache__`, `node_modules`,
    `build` and `dist`. Do not follow symlinks in a scan.
-2. Read Python source with its declared encoding. Parse the module body with
-   `ast`. Index public, direct `def` and `async def` declarations. Keep path,
+2. Read Python source with its declared encoding. Parse the module body in Rust
+   without starting Python. Index public, direct `def` and `async def` declarations. Keep path,
    line, name, signature text and the first docstring line. Do not import
    packages, evaluate annotations, run decorators or calculate defaults.
    Skip imported aliases, nested functions, methods and conditional definitions.
@@ -93,6 +93,11 @@ Reject conflicting requirements, such as an unavailable authorization
 dependency, instead of silently bypassing them.
 
 ## Cost and correctness
+
+Use a shared corpus to compare the Rust parser's locations and names with
+Python's `ast` in development tests only. Cover encoding declarations,
+decorators, multiline signatures and async definitions. Report unsupported
+syntax explicitly. Keep sorted results deterministic under parallel scans.
 
 Start with a fresh scan. Measure it before adding a persistent cache.
 An explicit file should cost one source read for resolution. A long-lived

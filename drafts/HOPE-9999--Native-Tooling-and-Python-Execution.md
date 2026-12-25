@@ -11,82 +11,116 @@
 
 Part of the [Hug 3.0.0 roadmap](README.md). All new syntax is proposed.
 
-## Decide with a prototype
+## Build Hug in Rust from the first commit
 
-Can `hug ui calculate_shipping` reach a usable screen faster with a native
-launcher while still running ordinary Python in the developer's environment?
-The first decision is where Python execution begins. Implementation language
-is an experiment. A native rewrite is not a release requirement.
+Rust owns the CLI, discovery, descriptions, binding plans, HTTP service,
+forms, static rendering, documentation and reload supervision. Python owns
+the developer's functions and everything that requires Python semantics.
+Ship one implementation of each rule. Do not build a parallel Python
+framework or require developers to write Rust.
 
-## Boundary shared by both candidates
+The proposed first integration uses a native executable and a Rust extension
+loaded into the project's CPython process. That keeps the interpreter chosen
+by the developer and puts the Rust server in the same process as the Python
+callables. The bridge and packaging details can change on evidence. The
+choice of Rust for the framework is settled for this plan.
 
-| Operation | Inputs and outputs | Project code |
+## One workspace, two entry points
+
+| Proposed workspace unit | Owns | Must work without |
 | --- | --- | --- |
-| Help, discovery, static inspect, docs | Read files and settings. Produce source facts and diagnostics. | Never import it. |
-| Resolve a live signature | Given a selected file and symbol, load the module in the project environment. Return safe display metadata. | Trusted import, including decorators. |
-| Run a command or serve a tool | Bind inputs, manage resources, invoke and render in the runner. | Execute only the chosen operation and its declared dependencies. |
-| Reload | Watch inputs, replace the app generation, close resources. | Start and clean up once per generation. |
+| `hug-core` | Source facts, types, field errors, normalized inputs and immutable binding plans | Python, network and filesystem |
+| `hug-source` | Python source parser, project walk, target resolution, change tracking | Starting an interpreter |
+| `hug-render` | Escaped HTML, components, help, Markdown, OpenAPI and static documentation | Importing user code |
+| `hug-http` | Listener, routing, request limits, form sessions and response streaming | Knowledge of Python object layouts |
+| `hug-python` | Rust extension, callable handles, Python values, lifecycle and exceptions | A second HTTP stack |
+| `hug-cli` | Native executable, command selection, diagnostics and process supervision | Linking the static CLI to a project interpreter |
 
-A native implementation should run static commands without starting Python.
-The Python baseline must provide the same import isolation. Use a parser
-that understands the supported Python grammar. Unrecognized syntax gets a
-source diagnostic. Never fall back to executing a file to understand it.
+Start with these as module boundaries. Split crates where dependencies or
+build times justify it. Use a single Cargo workspace, lockfile, fixture
+corpus and release version. A small Python package supplies type information,
+optional authoring helpers and the worker bootstrap. Use PyO3 as the first
+bridge candidate. Test wheel layout and executable installation in the first
+milestone, before committing to a release matrix.
 
-The runner owns live objects, annotations, custom conversion, dependency
-lifetimes, event loops, generators and tracebacks. Keep them there. Only
-source locations, launch options, status and printable descriptions need
-to cross a process boundary. For the first experiment the runner owns the
-HTTP listener too. No per-request object serialization or internal RPC.
+## Follow one command
 
-## Two implementations, one fixture
+1. `hug inspect calculate_shipping` resolves a public symbol using the
+   [source rules](HOPE-9999--Function-Discovery.md). Help, static inspection,
+   project documentation and CLI completion run entirely in Rust. No Python
+   startup, imports or background index service. Unknown syntax produces a
+   location and explanation. Never import a file to complete a static scan.
+2. `hug ui calculate_shipping` uses the same resolution. After one target
+   is selected, start the project's interpreter with the worker bootstrap.
+   Prefer explicit interpreter selection, then the active virtual environment,
+   then the interpreter associated with the installation. Show the resolved
+   path in diagnostics. Reject incompatible worker versions before importing
+   the target. Never silently install a dependency or switch environments.
+3. The worker imports the selected module once per generation, checks its
+   identity, resolves decorators and reads the live signature. Compile one
+   [binding plan](HOPE-9999--Function-Description.md) per interface. Keep
+   defaults, validators, dependency factories and callables as worker-local
+   references. Static descriptions can be incomplete. Runtime facts decide
+   execution. Report differences in `inspect --runtime`.
+4. The Rust HTTP service inside that worker opens the loopback listener.
+   Announce readiness only after startup succeeds. Render GET from the plan
+   without calling the calculator. On POST enforce request limits, access
+   rules and form protections, then bind fields. Invalid weight yields a
+   field error and zero calculator calls.
+5. For a valid submission build the Python arguments, call once and render
+   the result. Weight 10 with International checked must yield 45. Bind
+   and render native scalars directly. Keep arbitrary objects in Python
+   until an explicit adapter produces a supported value. Never transport
+   them through an internal JSON API.
 
-**A. Python baseline.** Build a minimal Python CLI and runner in one checkout.
-Delay imports of browser, HTTP and documentation dependencies until needed.
-Measure a well-optimized baseline before adding another language.
+The supervisor receives readiness, reload and exit notifications on a
+control channel separate from user stdout and stderr. It never proxies
+individual requests. `hug run` uses a one-shot worker with the same plan
+and preserves argument boundaries, exit status, streams and interrupts.
 
-**B. Rust launcher.** Use a release-mode executable for selection, inspection
-and launching the same runner. Prefer an explicit interpreter selection, then
-the active virtual environment, then the Python installation associated with
-the tool. Report the chosen executable and missing dependencies. Do not install
-anything silently. Fail if the selected runner and launcher cannot communicate.
-Forward argument boundaries, standard streams, exit codes and interrupts.
-Use one runner per invocation or long-lived app generation. Verify child
-shutdown on cancellation, reload and launcher failure.
+## Work paid once and work paid on every call
 
-A native executable still requires Python and the project's dependencies for
-execution. Test a real virtual environment with a compiled dependency and a
-second environment containing a different version of the same module.
+Precompute option names, required flags, converters, routes and static
+form fragments at registration. Never cache a user's values, session token
+or access decision in a shared fragment. Warm requests should perform zero
+source reads, signature inspections or route rebuilds. Count those events
+in tests. Keep one ordinary invocation path for both tiny and large apps.
 
-## Make a decision
+Use bounded admission and queues. Keep blocking Python work off the Rust
+network executor. Schedule async functions on an owned Python event loop.
+Release interpreter access during native waits. Bound buffering for streams
+and stop producing when the consumer disconnects. Propagate cancellation
+where supported and always close resources. Never promise cancellation can
+undo a committed write or preempt an arbitrary synchronous Python call.
 
-Use the [roadmap measurements](README.md#how-we-decide-whether-30-is-easier-and-faster).
-Record raw samples for fresh help, inspection, project discovery, first
-successful form submission, cold CLI execution, edit to response, warm HTTP
-p95 and throughput. Include peak memory across all processes, installed
-size, wheel coverage, CI build time and contributor setup steps.
+Start with a single worker. Measure process scaling separately. Python CPU
+work, external I/O and custom callbacks remain real costs. A fast native
+route is a diagnostic control, never a substitute for a Python benchmark.
 
-Test duplicate names, relative imports, a decorated callable, sync and async
-results, a failing validator, an exception with a source line, cancellation
-and startup/cleanup counts. Exercise the same corpus through both parsers.
-Include a project with missing dependencies for static docs. Check that
-supported binary installs require no end-user compiler.
+## Reload and failure behavior
 
-Proposed decision rule: keep Python if it meets the user-facing budgets
-and native gains are small. Advance Rust only for a demonstrated bottleneck
-with a repeatable improvement in an end-to-end task, equal correctness,
-no material regression in the other tasks and a supportable distribution
-plan. Publish the measurements and maintenance trade-off before committing
-to a language split.
+Pin the resolved file. On a change, stop admitting new work to the old
+generation, drain with a deadline, run cleanup and start the replacement
+on the same development address. Report unavailability while restarting.
+Keep watching after syntax errors. Never route to a different namesake.
+On a crash surface the Python traceback locally and stop outstanding work.
+Do not replay requests. Ensure Ctrl+C leaves no child processes or sockets.
 
-## Alternatives to hold in reserve
+Test relative imports, conflicting environments, a compiled dependency,
+decorated sync and async functions, failing validation, a generator closed
+on disconnect, a startup failure and a reload during a slow write. Count
+startup and cleanup per generation, including failures after partial setup.
 
-- A Python extension via PyO3 could speed a measured hot path while keeping
-  direct object access. It still starts Python and adds wheel builds.
-- Embedding CPython could allow direct calls from a native host. First resolve
-  interpreter selection, extension loading, event-loop and packaging costs.
-- Native routing, rendering, conversion and long-lived worker pools need
-  separate workload evidence. Moving the launcher alone cannot speed a
-  Python callback or database query.
+## Distribution is part of the design
 
-Keep the experiments together so the same tests can exercise both. Defer
-repository splits, public plugin protocols and other language runtimes.
+Aim for one install with a native `hug` executable and matching extension.
+Test a clean virtual environment on Linux, macOS and Windows before declaring
+each platform supported. Verify executable selection, paths with spaces,
+a relocated checkout and compiler-free installation from a wheel.
+Keep source builds available to contributors. Track release size, build
+duration and peak memory alongside [performance budgets](HOPE-9999--Performance.md).
+
+If process launch dominates short commands, compare direct process replacement
+where available and an embedded interpreter against the same fixture. Require
+environment fidelity and reliable shutdown. Never introduce an always-running
+daemon merely to make a cold-start chart look faster.

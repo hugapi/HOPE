@@ -7,6 +7,19 @@ typing one function, can they figure out the **second edit** on their own?
 These are working drafts under [HOPE 1](../all/HOPE-1--HOPE-Purpose-and-Guidelines.md).
 Each uses the temporary number 9999 pending review. All commands and APIs below are design sketches.
 
+## Two commitments
+
+**[Human-reviewable software](HOPE-9999--Human-Reviewable-Software.md)**
+is the foundational design principle. Keep application decisions in plain
+sight. Review permissions, data flow and side effects from the application
+diff. Make every inference explainable. Apply this test to every HOPE.
+
+**Build the framework in Rust from day one.** Write an ordinary Python
+function and get native tools, a native server and native rendering.
+Static commands start no Python interpreter. A live application calls Python
+directly in its own environment. Measure [speed](HOPE-9999--Performance.md)
+from a developer pressing Enter to a correct result, including Python.
+
 ## A fresh start
 
 Hug 3 is a new implementation. **Backward compatibility with Hug 2 is an
@@ -23,7 +36,7 @@ to the author. Measure the code people have to maintain after ten changes.
 
 Earlier HOPEs are design history. Keep the separation of interfaces from
 [HOPE 2](../all/HOPE-2--Interface-Separation.md) while reopening its package
-and repository plan. Start in one modular checkout with a simple install.
+and repository plan. Start with one Cargo workspace and a simple install.
 Choose supported Python versions, HTTP implementation, server protocol and
 package boundaries from the new requirements. A familiar decorator in a
 sketch is a candidate spelling, never a compatibility commitment.
@@ -86,8 +99,9 @@ One signature change should teach the browser, CLI and API the choices.
 
 ## First prototype
 
-Build the shipping example end to end in a fresh implementation. Start
-with a small Python runner behind `ui NAME`. Resolve the name using
+Build a vertical slice of the [Rust runtime](HOPE-9999--Native-Tooling-and-Python-Execution.md).
+Start with a native binary, an installable Rust extension and one shipping
+fixture. Resolve the name using
 [function discovery](HOPE-9999--Function-Discovery.md), describe the selected
 callable, and render [one form](HOPE-9999--Browser-UI.md). Handle incorrect
 weight, an unchecked box and a duplicate function name. Run from a directory
@@ -119,7 +133,9 @@ gets useful documentation without writing a second description.
 | How does Hug find and understand my code? | [Discovery](HOPE-9999--Function-Discovery.md), [description](HOPE-9999--Function-Description.md), [types](HOPE-9999--Python-Type-Mapping.md) |
 | How do I run it? | [Local tools](HOPE-9999--Local-Tools.md), [browser UI](HOPE-9999--Browser-UI.md), [websites](HOPE-9999--Websites.md) |
 | Can the project explain itself? | [Project documentation](HOPE-9999--Project-Documentation.md) |
-| Would a Rust launcher help? | [Native tooling and Python execution](HOPE-9999--Native-Tooling-and-Python-Execution.md) |
+| How do we review design decisions? | [Human-reviewable software](HOPE-9999--Human-Reviewable-Software.md) |
+| How fast is a useful result? | [Performance](HOPE-9999--Performance.md) |
+| Where does Rust call Python? | [Native tooling and Python execution](HOPE-9999--Native-Tooling-and-Python-Execution.md) |
 | How do separate tools work together? | [Composition](HOPE-9999--Composable-Interfaces.md), [reactive interfaces](HOPE-9999--Reactive-Interfaces.md), [semantic design](HOPE-9999--Semantic-Design-System.md) |
 | Can I keep data or customize the UI visually? | [Optional storage](HOPE-9999--Application-Storage.md), [visual authoring](HOPE-9999--Visual-Interface-Authoring.md) |
 | How do we know it helps? | [The fifteen-minute application](HOPE-9999--The-Fifteen-Minute-Application.md) |
@@ -170,15 +186,14 @@ The home page stays as you wrote it.
 
 | Milestone | Demonstration | Ready to move on when |
 | --- | --- | --- |
-| 1 · Shipping | Find one function, render a form and submit a value. | Zero project changes. Bad input explains its own correction. |
+| 1 · Shipping | Install a wheel, discover a function in Rust, render a form and call Python. Record first timings. | Zero project changes. Bad input explains its own correction. |
 | 2 · Second edit | Add express shipping, run the CLI and serve JSON. | Help, browser controls, validation and API schema agree. |
 | 3 · Documentation | Combine a guide with generated references and a static export. | The same project is usable offline even without its runtime dependencies. |
 | 4 · Board | Compose two functions into an authored site. Try persistence, paging and independent refresh. | The board passes its behavior checklist, including failures. |
 | 5 · Release candidate | Install in fresh environments and repeat the exercises below. | Publish results, limitations, supported environments and tested examples. |
 
-Run the Rust comparison once milestone 1 gives us a baseline. Try visual
-overrides after the board. Neither experiment blocks release. The board can
-use ordinary SQLite if a storage package adds little value. Defer native
+Benchmark every milestone from the first release-mode build. Try visual
+overrides after the board. The board can use ordinary SQLite if a storage package adds little value. Defer native
 desktop widgets, an ORM and distributed workers until real tasks need them.
 
 ## How we decide whether 3.0 is easier and faster
@@ -194,19 +209,13 @@ Then ask each to add a second interface and a link from a home page within
 ten minutes. Record the first place each person gets stuck and revise that
 message or default before adding a shortcut.
 
-**Speed.** Use one pinned Linux runner, Python version and dependency lock.
-Record hardware, commits, commands and raw samples. Alternate the fresh Python baseline and each candidate.
-Count failed or incorrect responses separately and require zero. Repeat three
-times and compare the median of runs. Investigate noisy results before release.
+**Reviewability.** Run the [approval policy review](HOPE-9999--Human-Reviewable-Software.md#measure-comprehension)
+and the board follow-up tasks. Record whether reviewers can predict who can
+act and what gets written. Speed cannot compensate for a missed denial.
 
-| User action | Measurement | Initial budget |
-| --- | --- | --- |
-| Find a function | Scan 100 files of 100 lines each with one matching definition, 30 fresh processes timed inside the resolver | p95 under 100 ms |
-| Run the timer once | 100 fresh processes, warm filesystem, launch to stdout and exit | p95 under 150 ms |
-| Save a changed default | 30 saves, write to first correct local response | p95 under 500 ms |
-| Serve JSON | Same shipping POST, payload, process count and client, 10 s warmup then 60 s at 16 clients | Report requests/s and end-to-end p95 against the fresh Python implementation |
-| First usable UI | 30 launches to successful GET and valid form POST, excluding browser startup | Report p50 and p95 separately for each stage |
-| Render a page or submit the form | 1,000 warm in-process requests for each, including rendering | p95 under 10 ms each, zero required JS bytes |
+**Speed.** Use the [performance scorecard](HOPE-9999--Performance.md#first-scorecard)
+as the single source of targets. Publish cold and warm measurements,
+resource costs, peer comparisons and the cases where Hug loses.
 
 **Correctness.** Install in each proposed environment. Run the shipping,
 timer, documentation and board fixtures through real adapters. Exercise a
