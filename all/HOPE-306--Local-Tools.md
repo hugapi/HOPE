@@ -33,7 +33,7 @@ Use the [shipping function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes) u
 | `hug docs --manual` | Read the installed Hug manual offline. Add `--build manual` to save a static copy. | Never. No project input. |
 | `hug docs .` | Preview [guides and searchable reference](HOPE-314--Project-Documentation.md). Use `--build site` for a static export. | Never. Source only. |
 | `hug run calculate_shipping 10 --international` | Print `45.0` to stdout. | Once after validation. |
-| `hug ui calculate_shipping` | Print the loopback URL and open a browser. Use `--no-open` before the target for a headless session. | On valid form submission. |
+| `hug ui calculate_shipping` | Open a native form. Use `--web` for a browser or `--no-open` for a printed loopback address. | On valid form submission. |
 | `hug serve calculate_shipping` | Print the loopback URL and JSON POST path. Generate a local OpenAPI description. | On valid JSON POST. |
 | `hug test calculate_shipping` | Run only doctests in the selected function's docstring. Report the number of assertions. | Only as written in examples. |
 
@@ -53,7 +53,7 @@ shipping docstring after a blank line.
 non-JSON media types with 415, malformed JSON or binding errors with 400,
 and GET on the operation with 405. Return JSON on success. Keep the OpenAPI
 document at `/openapi.json`. Do not infer HTTP read safety from a name.
-Both temporary servers bind only to loopback, check the Host header against
+The web UI and JSON servers bind only to loopback, check the Host header against
 the bound address, reject foreign browser origins and disable cross-origin
 access. Exposing a service to other machines requires an explicit app.
 If the browser cannot open, keep the printed URL usable.

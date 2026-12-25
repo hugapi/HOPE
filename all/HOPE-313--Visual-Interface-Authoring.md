@@ -65,8 +65,11 @@ for source planning, review, execution and recovery.
 
 ## First session
 
+The default is the native editor. Use `hug design --web` for the
+browser editor. Both share this workflow.
+
 1. Resolve the local target using [function discovery](HOPE-303--Function-Discovery.md).
-   Open a loopback preview with a searchable component list, a tree and a
+   Open an inert preview with a searchable component list, a tree and a
    property panel. Selecting a field in the tree highlights it in the preview.
 2. Show the current control, where its type and label came from, and which
    properties are editable. Use checkboxes for boolean properties, numeric

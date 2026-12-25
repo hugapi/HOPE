@@ -84,15 +84,19 @@ def calculate_shipping(weight: float, international: bool = False):
     return weight * (4.50 if international else 1.25)
 ```
 
-After installing Hug with `python -m pip install hug`, run one command from that directory.
+After installing desktop support with `python -m pip install "hug[native]"`, run one command from that directory.
 
 ```bash
 hug ui calculate_shipping
 ```
 
-A browser opens with a weight field, an International checkbox and a
+A native window opens with a weight field, an International checkbox and a
 Calculate Shipping button. Enter 10 and submit to see 12.5. Check the box
 and submit again to see 45. No source changes, configuration or scaffold.
+
+For a browser, run `hug ui --web calculate_shipping` with the base
+installation. [Both applications and hug studio](HOPE-326--Native-and-Web-Interfaces.md)
+open natively by default.
 
 Now try the same function elsewhere.
 
@@ -112,7 +116,7 @@ The server also prints its local address. Send the JSON object
 
 **The second edit** is to add an express option. See the
 [standard library example](HOPE-305--Python-Type-Mapping.md#a-second-edit-using-only-the-standard-library).
-One signature change should teach the browser, CLI and API the choices.
+One signature change should teach the desktop, browser, CLI and API the choices.
 
 ## First prototype
 

@@ -14,7 +14,7 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 
 ## Give a function a usable screen
 
-Run `hug ui calculate_shipping` against the [plain function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes).
+Run `hug ui --web calculate_shipping` against the [plain function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes).
 Use [discovery](HOPE-303--Function-Discovery.md) to select one function.
 Serve GET and POST at `/` for the lifetime of this command. Open the form
 only when the server is ready. Stop the server on Ctrl+C.

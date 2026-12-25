@@ -22,18 +22,31 @@ without mandatory scripting.
 Try the same untouched Python function in both environments.
 
 ```sh
-hug ui --native calculate_shipping
+hug ui calculate_shipping
 hug ui --web calculate_shipping
-hug design --native .
+hug design .
 hug design --web .
 ```
 
-These explicit flags are the first experiment. Preserve current behavior
-without a flag until the default is decided. If the chosen backend is
-unavailable, explain how to install or select it. Never silently launch a
-different interface. Evaluate Qt Widgets with optional PySide6 Essentials
-first. Toolkit and default selection remain implementation decisions.
-Keep web installs independent of desktop packages.
+**Native is the default for both commands.** `--native` makes the choice
+explicit. Use `--web` for the browser. The web-only options `--no-open`
+and `hug ui --preview` select web even without `--web`. Reject a conflicting
+explicit `--native` before importing a project. A native launch never
+opens a web server as a fallback.
+
+Install `hug[native]` for desktop applications or `hug[native,studio]`
+for the editor. Keep the base wheel independent of Qt for CLI, web and
+server users. Missing desktop dependencies or a missing display should
+produce a direct explanation of the install and browser choices.
+Use the same explicit backend at the editor handoff so a version mismatch
+cannot change the interface.
+
+A trusted Python file declaring component pages opens its application.
+Keep ordinary Python files available as function choosers. A qualified
+target such as `file.py:calculate_shipping` always selects a function.
+Use `--page /review` to start a desktop window at an exact fixed page.
+A protected start needs `--sign-in` and its own provider. Never forward
+the session to a different provider or fall back to the home page.
 
 ## Shared behavior
 
