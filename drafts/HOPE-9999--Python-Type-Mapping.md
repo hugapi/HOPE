@@ -33,7 +33,7 @@ Defaulted parameters and keyword-only arguments use named options. Turn
 underscores into hyphens for flags. Preserve names in JSON and Python.
 Bind positional-only arguments by position even when the form uses names.
 Reject conflicting flag names, including generated negative flags, before
-running a command. Preserve registered 2.x parsers and explicit aliases.
+running a command. Use one spelling per option unless the author declares an alias.
 
 For a submitted complete form, an unchecked checkbox means false, including
 when the Python default is true. Missing JSON keys and absent CLI flags

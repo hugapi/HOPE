@@ -1,4 +1,4 @@
-# What to bring forward from GuiBuilder, DynamicForm, WebBot and RedisStore
+# What to bring forward from earlier projects
 
 Design notes for the [Hug 3 roadmap](README.md), based on a source review.
 The examples are experiments for discussion. No new API has been accepted.
@@ -132,7 +132,7 @@ For the board, start with an injected store exposing just `add` and
 `recent`. Use an in-memory implementation for tests and a small SQLite
 implementation to demonstrate persistence across restarts. Try Redis only
 when a concrete use case calls for it. Keep application records separate
-from the session stores in `hug/store.py`.
+from browser session state.
 
 - Make limits, ordering and continuation explicit. Test 21 records with
   a page size of 20, including an insertion between page requests. No
@@ -157,12 +157,42 @@ See the [board benchmark](HOPE-9999--The-Fifteen-Minute-Application.md)
 for the full exercise and the [roadmap](README.md#reading-guide) for
 the individual proposals.
 
+## Portray
+
+Portray demonstrates the idea behind Hug 3 with a tool people actually
+use. Its `portray/api.py` defines operations for preview, export, serving,
+configuration and publishing. In `portray/cli.py`, five bindings select
+those functions. One customizes the presentation of a configuration
+dictionary. There is no second set of signatures for the terminal.
+
+Carry that idea into [local tools](HOPE-9999--Local-Tools.md#register-imported-functions-without-wrappers).
+A command should be able to live in a different module from its function.
+Help should follow a changed parameter without requiring a wrapper edit.
+Test with a lightweight pair of reporting functions before tackling Portray's
+own dynamic imports and optional dependencies.
+
+Portray also gives us a practical interpretation of
+[HOPE 257](../all/HOPE-257-Documentation-Guide-for-Hug-Code.md).
+Write the reasoning in Markdown, keep the facts in the signature and make
+both discoverable together. Its renderer builds temporary input and output
+trees, creates navigation from guides and adds generated reference pages.
+The server can refresh a preview. The public API also exposes the effective
+configuration, which is useful when conventions surprise the author.
+
+The [documentation proposal](HOPE-9999--Project-Documentation.md) starts with
+a single unpackaged file. It limits the default inputs, explains where each
+choice came from and uses static descriptions so missing runtime dependencies
+cannot block a guide build. Keep preview, export and publishing separate.
+Avoid executing the project to generate its reference, inheriting a generator
+dependency stack by default or deleting a destination during a rebuild.
+
 ## Source trail
 
 Paths below are relative to the named repository at the reviewed revision.
 
 | Repository | Starting points |
 | --- | --- |
+| Portray `f8b6d66` | `portray/cli.py`, `portray/api.py` lines 16–161, `portray/config.py` line 48, `portray/render.py` lines 29–175 and `tests/test_api.py` for external registration, preview, configuration, temporary builds and custom navigation |
 | GuiBuilder `91d1807` | `GuiBuilder/GuiBuilder.py` lines 92, 321, 731, 819 and 872 for property editors, filtering, preview selection and documentation |
 | DynamicForm `cb64b9c` | `DynamicForm/RequestHandler.py` lines 130–198 and `DynamicForm/PageControls.py` lines 189–226 for routing, access decisions and processing order |
 | WebBot `81a1fcf` | Under `instant_templates/create_webbot_appengine/WebElements/`, see `Fields.py` lines 35 and 256, `DataViews.py` line 34, `Navigation.py` line 42, `Factory.py` line 30 and `Connectable.py` for field composition, paging and signals |

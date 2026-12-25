@@ -5,8 +5,41 @@ without asking an AI or searching for a tutorial? Start with a smaller test. Aft
 typing one function, can they figure out the **second edit** on their own?
 
 These are working drafts under [HOPE 1](../all/HOPE-1--HOPE-Purpose-and-Guidelines.md).
-Each uses the temporary number 9999 pending review. The examples below describe
-a proposed release. The [2.7 baseline](#start-here-on-hug-27) is runnable today. The new Hug commands and interfaces are proposed.
+Each uses the temporary number 9999 pending review. All commands and APIs below are design sketches.
+
+## A fresh start
+
+Hug 3 is a new implementation. **Backward compatibility with Hug 2 is an
+anti-goal when it makes the new experience worse.** A proposal earns its
+place by helping someone build, understand or change a tool. Keeping an
+old import path, flag, router, validator or deployment model is never a
+reason on its own. No legacy shims, migration layer or old test suite
+stand between a working prototype and release.
+
+Keep the promise to ordinary Python developers. Their function stays
+importable and testable with no Hug dependency. Give the computer the
+repetitive work. Leave decisions about publication, access and persistence
+to the author. Measure the code people have to maintain after ten changes.
+
+Earlier HOPEs are design history. Keep the separation of interfaces from
+[HOPE 2](../all/HOPE-2--Interface-Separation.md) while reopening its package
+and repository plan. Start in one modular checkout with a simple install.
+Choose supported Python versions, HTTP implementation, server protocol and
+package boundaries from the new requirements. A familiar decorator in a
+sketch is a candidate spelling, never a compatibility commitment.
+
+### How earlier HOPEs inform the design
+
+These are decisions for the drafts. Historical proposal statuses stay intact.
+
+| Earlier idea | Decision for Hug 3 |
+| --- | --- |
+| Interface separation and implementation guidelines (2, 4) | Share a function description across adapters. Test a single checkout first. |
+| Injection and defaults (3, 6) | Keep dependency values private and distinguish omission from null. Defer a public provider framework. |
+| Types, documentation and automatic tests (5, 257, 7) | Derive reference facts from Python. Run examples only on explicit request. A complete signature is never permission to execute. |
+| Retries and timeouts (9) | Require an operation-specific policy. Never implicitly replay a write. |
+| Prefixes and suffixes (10) | Start with explicit route bindings. Add expansion only for a demonstrated need and show the final names in inspection. |
+| The Zen of Hug (20) | Test simplicity with a first result, a second edit and a failure someone can diagnose unaided. |
 
 ## The first five minutes
 
@@ -53,8 +86,8 @@ One signature change should teach the browser, CLI and API the choices.
 
 ## First prototype
 
-Build the shipping example end to end before splitting packages. Start in
-`hug/development_runner.py` with `ui NAME`. Resolve the name using
+Build the shipping example end to end in a fresh implementation. Start
+with a small Python runner behind `ui NAME`. Resolve the name using
 [function discovery](HOPE-9999--Function-Discovery.md), describe the selected
 callable, and render [one form](HOPE-9999--Browser-UI.md). Handle incorrect
 weight, an unchecked box and a duplicate function name. Run from a directory
@@ -72,7 +105,12 @@ Build the [fifteen-minute application](HOPE-9999--The-Fifteen-Minute-Application
 The example combines a form, a paginated list, persistence and independent
 updates. Test the second edit and recovery from a failed refresh. Only then
 try editing a generated interface visually. The [source review](Prior-Art.md)
-traces these choices to GuiBuilder, DynamicForm, WebBot and RedisStore.
+traces these choices to GuiBuilder, DynamicForm, WebBot, RedisStore and Portray.
+
+Give the shipping function a one-paragraph README. Run `hug docs .` and
+find the guide and function in one search. Run `hug docs . --build site`
+to generate an offline reference. This tests whether an existing project
+gets useful documentation without writing a second description.
 
 ### Reading guide
 
@@ -80,6 +118,8 @@ traces these choices to GuiBuilder, DynamicForm, WebBot and RedisStore.
 | --- | --- |
 | How does Hug find and understand my code? | [Discovery](HOPE-9999--Function-Discovery.md), [description](HOPE-9999--Function-Description.md), [types](HOPE-9999--Python-Type-Mapping.md) |
 | How do I run it? | [Local tools](HOPE-9999--Local-Tools.md), [browser UI](HOPE-9999--Browser-UI.md), [websites](HOPE-9999--Websites.md) |
+| Can the project explain itself? | [Project documentation](HOPE-9999--Project-Documentation.md) |
+| Would a Rust launcher help? | [Native tooling and Python execution](HOPE-9999--Native-Tooling-and-Python-Execution.md) |
 | How do separate tools work together? | [Composition](HOPE-9999--Composable-Interfaces.md), [reactive interfaces](HOPE-9999--Reactive-Interfaces.md), [semantic design](HOPE-9999--Semantic-Design-System.md) |
 | Can I keep data or customize the UI visually? | [Optional storage](HOPE-9999--Application-Storage.md), [visual authoring](HOPE-9999--Visual-Interface-Authoring.md) |
 | How do we know it helps? | [The fifteen-minute application](HOPE-9999--The-Fifteen-Minute-Application.md) |
@@ -97,7 +137,7 @@ from file import calculate_shipping
 hug.ui("/shipping", title="Shipping estimate", button="Get quote")(calculate_shipping)
 ```
 
-### A registered example for compatibility tests
+### One function with three explicit interfaces
 
 Save this second example as `timer.py`.
 Start with whichever decorator you need. Each works alone.
@@ -122,64 +162,24 @@ def seconds(minutes: int, extra: int = 0) -> int:
 - Later, import `seconds` from another module. Calling `seconds(2, 5)` still returns an integer.
 
 Now add `hours: int = 0` and include `hours * 3600` in the calculation.
-Where did the flag, field and query parameter come from? Run `hug inspect timer.py seconds`.
+Where did the flag, field and query parameter come from? Run `hug inspect --runtime timer.py seconds`.
 Change one default and see the new value in help, the form and OpenAPI.
 The home page stays as you wrote it.
 
 ## What to build, in order
 
-| Milestone | Smallest useful deliverable | Ready to move on when |
+| Milestone | Demonstration | Ready to move on when |
 | --- | --- | --- |
-| 0 · Characterize 2.7 | Turn the example below into regression tests in Hug. Capture CLI help, exit codes, HTTP errors, OpenAPI and timings. | The baseline runs offline and the return annotation failure has a reproducer. |
-| 1 · [One function description](HOPE-9999--Function-Description.md) | Support bare callables and registered functions. Prototype the shipping UI with scalar types. | The one-command example works without importing unrelated files. |
-| 2 · [Local tools](HOPE-9999--Local-Tools.md) | Share discovery across inspect, run, ui, serve, docs and test. Keep dev for registered apps. | A new user completes the CLI and JSON tasks from terminal help alone. |
-| 3 · [Browser UI](HOPE-9999--Browser-UI.md) | Extend the prototype using [Python type mappings](HOPE-9999--Python-Type-Mapping.md) and accessible errors. | The timer works with JavaScript off, including recovery from bad input. |
-| 4 · [Websites](HOPE-9999--Websites.md) | Serve a home page, shared layout, stylesheet and linked tool. | A second page reuses the layout. HTML and JSON coexist with predictable routes. |
-| 5 · Message board | Compose two functions and test persistence, paging and independent refresh. | The board passes its behavior checklist, including failures. |
-| 6 · Visual authoring experiment | Test presentation overrides with inspection and preview. | Changes round-trip without changing Python. Defer the editor if the experiment adds little value. |
-| 7 · Release candidate | Publish a migration guide, tested examples and comparable measurements. | The usability, speed and compatibility checks below pass on the candidate. |
+| 1 · Shipping | Find one function, render a form and submit a value. | Zero project changes. Bad input explains its own correction. |
+| 2 · Second edit | Add express shipping, run the CLI and serve JSON. | Help, browser controls, validation and API schema agree. |
+| 3 · Documentation | Combine a guide with generated references and a static export. | The same project is usable offline even without its runtime dependencies. |
+| 4 · Board | Compose two functions into an authored site. Try persistence, paging and independent refresh. | The board passes its behavior checklist, including failures. |
+| 5 · Release candidate | Install in fresh environments and repeat the exercises below. | Publish results, limitations, supported environments and tested examples. |
 
-Keep the experimental adapters in the Hug checkout until their boundaries hold.
-[HOPE 2](../all/HOPE-2--Interface-Separation.md) gives us the package direction.
-Extract core and independently installable adapters behind the existing imports,
-test each wheel in isolation and test the umbrella install before release.
-Defer native desktop widgets, client-side state synchronization, an ORM and a new
-HTTP server. None is necessary to finish this example.
-
-## Start here on Hug 2.7
-
-Save this as `baseline.py` and run `python baseline.py` in a Hug 2.7 environment.
-No server, network service or sample database is required.
-
-```python
-import sys
-
-import hug
-
-
-@hug.cli()
-@hug.get("/seconds")
-def seconds(minutes: int, extra: int = 0):
-    """Convert minutes and leftover seconds to seconds."""
-    return minutes * 60 + extra
-
-
-if __name__ == "__main__":
-    app = sys.modules[__name__]
-    assert seconds(2, 5) == 125
-    assert hug.test.cli(seconds, "2", extra=5) == 125
-    assert hug.test.get(app, "/seconds", {"minutes": "2"}).data == 120
-    bad = hug.test.get(app, "/seconds", {"minutes": "two"})
-    assert bad.status.startswith("400")
-    assert "minutes" in bad.data["errors"]
-```
-
-**First issue to tackle.** Add `-> int` to the signature and run again.
-On the 2.7.0 checkout with Python 3.12 and Falcon 4.4.0, the invalid request
-raises `TypeError`. In `hug/interface.py`, the default `on_invalid` inherits
-the result transform and tries to convert the error dictionary to an integer.
-Keep explicit error handlers working. Add both signatures to the tests and make
-both return a field error before introducing a new interface.
+Run the Rust comparison once milestone 1 gives us a baseline. Try visual
+overrides after the board. Neither experiment blocks release. The board can
+use ordinary SQLite if a storage package adds little value. Defer native
+desktop widgets, an ORM and distributed workers until real tasks need them.
 
 ## How we decide whether 3.0 is easier and faster
 
@@ -195,7 +195,7 @@ ten minutes. Record the first place each person gets stuck and revise that
 message or default before adding a shortcut.
 
 **Speed.** Use one pinned Linux runner, Python version and dependency lock.
-Record hardware, commits, commands and raw samples. Alternate 2.7 and the candidate.
+Record hardware, commits, commands and raw samples. Alternate the fresh Python baseline and each candidate.
 Count failed or incorrect responses separately and require zero. Repeat three
 times and compare the median of runs. Investigate noisy results before release.
 
@@ -204,13 +204,14 @@ times and compare the median of runs. Investigate noisy results before release.
 | Find a function | Scan 100 files of 100 lines each with one matching definition, 30 fresh processes timed inside the resolver | p95 under 100 ms |
 | Run the timer once | 100 fresh processes, warm filesystem, launch to stdout and exit | p95 under 150 ms |
 | Save a changed default | 30 saves, write to first correct local response | p95 under 500 ms |
-| Serve JSON | Same Falcon and WSGI setup, 10 s warmup then 60 s at 16 clients, test both the existing `benchmarks/http/hug_test.py` route and the typed timer | At least 95% of 2.7 throughput and at most 110% of its p95 latency per route |
+| Serve JSON | Same shipping POST, payload, process count and client, 10 s warmup then 60 s at 16 clients | Report requests/s and end-to-end p95 against the fresh Python implementation |
+| First usable UI | 30 launches to successful GET and valid form POST, excluding browser startup | Report p50 and p95 separately for each stage |
 | Render a page or submit the form | 1,000 warm in-process requests for each, including rendering | p95 under 10 ms each, zero required JS bytes |
 
-**Compatibility.** Run Hug's suite and the examples for stacked decorators,
-HTML output, static files and multi-command CLIs against both versions.
-Compare public names, status codes, response bodies, help, exit codes and OpenAPI.
-Preserve `hug -f app.py`, `@hug.local()`, custom converters, directives and existing
-routes. For each deliberate break, document the old behavior, replacement and
-a tested migration before the release candidate. Try upgrading a real 2.7 app
-without adding any UI or page decorators. It should expose no new routes.
+**Correctness.** Install in each proposed environment. Run the shipping,
+timer, documentation and board fixtures through real adapters. Exercise a
+bad type, a duplicate name, a missing dependency, a failed write and a
+stale refresh. Give the timer an integer return annotation and pass invalid
+input. Assert zero calls and a field correction. A result converter must
+never see an error. Keep useful historical edge cases as behavioral tests
+without inheriting historical outputs.

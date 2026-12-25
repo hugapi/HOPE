@@ -15,7 +15,7 @@ Part of the [Hug 3.0.0 roadmap](README.md). All new syntax is proposed.
 
 The [message board](HOPE-9999--The-Fifteen-Minute-Application.md) should
 survive a restart. Its functions should be easy to test with an empty store.
-Keep application data independent of HTTP sessions and make storage optional
+Keep application data independent of session state and make storage optional
 for the rest of Hug. A dataclass describes a record. Only an explicit
 collection binding makes it persistent.
 

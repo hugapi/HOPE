@@ -49,16 +49,12 @@ def about():
     return {"title": "About"}
 
 
-@hug.static("/assets")
-def assets():
-    from pathlib import Path
-
-    return (str(Path(__file__).parent / "assets"),)
+hug.assets("/assets", directory="assets")
 ```
 
-Use Jinja as the proposed default template adapter for its inheritance
-and escaping support. Load it only for templated pages. The umbrella
-install includes it. A CLI-only install has no template dependency.
+Try Jinja for inheritance and escaping. Load it only for templated pages.
+The example describes the required behavior. Choose the template adapter
+and distribution model after measuring install size and startup.
 
 In `templates/base.html` put the shared navigation and stylesheet.
 
@@ -117,17 +113,16 @@ See the [board example](HOPE-9999--The-Fifteen-Minute-Application.md).
 ## Routing and rendering contract
 
 - A page uses the HTTP adapter's path and query binding, middleware and
-  error handlers. Render as `text/html; charset=utf-8`. Keep existing
-  `@hug.get(..., output=hug.output_format.html)` behavior unchanged.
+  error handlers. Render as `text/html; charset=utf-8`.
 - An explicit home page takes precedence over an automatic documentation
-  fallback. Show documentation through `hug inspect`. Reject duplicate
+  fallback. Use `hug docs .` for project documentation. Reject duplicate
   explicit method/path pairs at startup, including collisions with forms.
   Keep generated pages and forms out of JSON API documentation by default.
 - Template names come from registration. Resolve them under the module's
   template directory, require a mapping result, autoescape HTML and fail
   on undefined variables. Show file and line locally and a generic error
   in production. Watch templates and stylesheets in development.
-- Reuse Hug's static directory handling. Only the named asset root is public.
+- Resolve the asset directory relative to the app file. Only the named asset root is public.
   No implicit serving of the working directory, source or templates.
 
 ## Acceptance walk

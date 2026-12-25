@@ -34,10 +34,11 @@ access requirements. Refuse launch when they cannot be preserved.
 Verify that the same callable registered on two paths can have distinct
 titles and still pass the same arguments to Python.
 
-In `hug/interface.py`, start with the information already collected by
-`Interfaces` and `Interface`. Give each function an immutable description.
-Give each registration a separate view of it. Stacking decorators in any
-order must produce the same views.
+Describe a callable once per app generation. Each selected interface gets
+a separate immutable view. Decorating a definition and binding an imported
+function externally should produce the same view. A binding must never
+mutate the original function. Applying independent bindings in different
+orders produces equivalent views.
 
 | Owner | Information | Timer example |
 | --- | --- | --- |
@@ -48,15 +49,17 @@ order must produce the same views.
 Keep callables and live objects out of the printable view. Cache descriptions
 per app generation. Reload replaces the generation. No signature inspection
 or parser construction on a warm request. Core imports no transport libraries.
-The umbrella package exposes the defaults through lazy imports, including
-compatibility exports that currently come from Falcon in `hug/__init__.py`.
+The [runner](HOPE-9999--Native-Tooling-and-Python-Execution.md) owns
+Python objects. Renderers consume safe display metadata. Do not expose
+transport library symbols through the core.
 
 ## Binding rules
 
-1. The adapter maps external names to Python names. Preserve existing aliases.
+1. The adapter maps external names to Python names. Apply only explicitly declared aliases.
    Reject duplicate destinations at registration. Reject unexpected input
    unless the function accepts it, following [HOPE 4](../all/HOPE-4--Interface-Implementation-Guidelines.md).
-   A path value wins over a conflicting query or body value as in 2.7.
+   Declare one input source per parameter. Reject a value repeated across
+   path, query or body with a field error before calling the function.
 2. Resolve an omitted value from an explicit interface default, then a Python
    default, otherwise report a missing field. For [HOPE 6](../all/HOPE-6--Per-Interface-Defaults.md)
    use `@hug.cli(defaults={"extra": 5})` to avoid collisions with router options.
@@ -65,23 +68,23 @@ compatibility exports that currently come from Falcon in `hug/__init__.py`.
    not make a parameter optional.
 3. Convert and validate external values using [HOPE 5](../all/HOPE-5--Type-Annotation.md).
    For the initial adapters support strings, decimal integers, floats and
-   booleans with explicit true/false spellings. Reuse registered custom
-   converters. Fail registration with the parameter and interface name if a
-   mapping is unavailable. Never silently drop a field.
+   booleans with explicit true/false spellings. Allow explicit converters.
+   Fail registration with the parameter and interface name when a mapping
+   is unavailable. Never silently drop a field.
 4. Exclude injected parameters from public inputs, examples and help.
    Reject attempts to supply them. Resolve dependencies under the app's
    lifecycle and release acquired resources on success or failure
    ([HOPE 3](../all/HOPE-3--Dependency-Injection.md)).
 5. Invoke once after successful binding. Await asynchronous results in the
-   adapter. Only successful values enter result conversion. Preserve explicit
-   `on_invalid` handlers. Unexpected exceptions follow the app's exception
+   adapter. Only successful values enter result conversion.
+   Unexpected exceptions follow the app's exception
    policy. Do not retry implicitly ([HOPE 9](../all/HOPE-9--Built-in-Retries-and-Timeouts.md)).
 
 ## One fixture for every adapter
 
 Use the timer in the roadmap. Feed these cases to the real CLI parser,
 HTTP test client and browser form handler. Also compare the documented
-required fields in `hug/openapi.py`, help and HTML to the registration view.
+required fields in the generated OpenAPI schema, help and HTML to the registration view.
 
 | Input | Expected result |
 | --- | --- |
@@ -92,10 +95,9 @@ required fields in `hug/openapi.py`, help and HTML to the registration view.
 | minutes 2, unexpected hours 1 | `hours / unexpected`, no call |
 
 A field error carries a public name, stable code and human-readable correction.
-CLI prints it to stderr and exits 2. JSON keeps the 2.7 HTTP 400 `errors`
-mapping. HTML shows the correction beside the field. Keep raw input and
-tracebacks out of public diagnostics. Direct calls retain Python semantics,
-including Python defaults. Explicit `@hug.local()` continues to request validation.
+CLI prints it to stderr and exits 2. JSON returns HTTP 400 with a list of field, code and message triples
+under `errors`. HTML shows the correction beside the field. Keep raw input and
+tracebacks out of public diagnostics. Direct Python calls retain normal argument binding and defaults.
 
 **Review question.** Should third-party adapters get a public description API
 in 3.0? Keep it internal until two implementations can share the fixture

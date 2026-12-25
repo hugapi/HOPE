@@ -14,9 +14,10 @@ Part of the [Hug 3.0.0 roadmap](README.md). All new syntax is proposed.
 ## Make the next action discoverable
 
 A developer should be able to leave the quickstart after the first command.
-Extend `hug/development_runner.py` and reuse the existing CLI registry in
-`hug/api.py`. A [function target](HOPE-9999--Function-Discovery.md) selects a temporary tool. An explicit app file selects registered interfaces. No project generator, config
-file or background service is needed.
+A [function target](HOPE-9999--Function-Discovery.md) selects a temporary
+tool. An explicit app file selects authored interfaces. The CLI consumes
+the same descriptions and operations available to a Python caller. No
+project generator, configuration file or background service is needed.
 
 ## Working with plain Python
 
@@ -26,6 +27,7 @@ Use the [shipping function](README.md#the-first-five-minutes) unchanged.
 | --- | --- | --- |
 | `hug inspect calculate_shipping` | Show source, signature, defaults and inferred controls. | Never. Source only. |
 | `hug docs calculate_shipping` | Write Markdown help to stdout for use offline. | Never. Source only. |
+| `hug docs .` | Preview [guides and searchable reference](HOPE-9999--Project-Documentation.md). Use `--build site` for a static export. | Never. Source only. |
 | `hug run calculate_shipping 10 --international` | Print `45.0` to stdout. | Once after validation. |
 | `hug ui calculate_shipping` | Print the loopback URL and open a browser. Use `--no-open` before the target for a headless session. | On valid form submission. |
 | `hug serve calculate_shipping` | Print the loopback URL and JSON POST path. Generate a local OpenAPI description. | On valid JSON POST. |
@@ -56,15 +58,15 @@ If the browser cannot open, keep the printed URL usable.
 
 Try `hug inspect calculate_shipping --json` as a machine-readable version of
 the same source-only report. Give editors a version and a reason for each
-inference. For example, the first field could appear as follows.
+inference. For example, the shipping report could look like this.
 
 ```json
 {
   "version": 1,
   "target": "file.py:calculate_shipping",
   "fields": [
-    {"name": "weight", "type": "float", "control": "number", "required": true},
-    {"name": "international", "type": "bool", "control": "checkbox", "required": false}
+    {"name": "weight", "type": "float", "control": "number", "required": true, "reason": "float annotation"},
+    {"name": "international", "type": "bool", "control": "checkbox", "required": false, "reason": "bool with a default"}
   ]
 }
 ```
@@ -74,17 +76,38 @@ credentials. Send diagnostics to stderr. Test parity with the text report
 after changing the annotation. The [visual authoring experiment](HOPE-9999--Visual-Interface-Authoring.md)
 can extend this description with editable properties and their origins.
 
+## Register imported functions without wrappers
+
+Portray has a Python API and a separate CLI file that selects functions
+from it. Try the same separation with a small reporting utility. In
+`tools.py` bind the original callables once.
+
+```python
+import hug
+from reports import generate, settings
+
+hug.cli()(generate)
+hug.cli(output="json")(settings)
+```
+
+`hug run tools.py settings` prints JSON. `reports.settings()` still returns
+its Python value. Register against the declaring app, even when the
+function lives in another module. Direct imports of `reports` need no Hug
+installation. Add a keyword parameter to `generate` and confirm the CLI
+accepts it without editing `tools.py`. This experiment tests the separation
+without duplicating signatures. The binding syntax is open for review.
+
 ## Working with registered apps
 
 ```text
-$ hug inspect timer.py
+$ hug inspect --runtime timer.py
 seconds    Convert minutes and leftover seconds to seconds.
   CLI      hug run timer.py seconds --help
   JSON     GET /seconds
   UI       GET /timer   POST /timer
   Start    hug dev timer.py
 
-$ hug inspect timer.py seconds
+$ hug inspect --runtime timer.py seconds
 timer.py · seconds
   minutes   int   required
   extra     int   default 0
@@ -99,17 +122,16 @@ $ hug run timer.py seconds 2
 ## Command behavior
 
 - `hug --help` shows a minimal file and the commands above and `dev`. Every subcommand
-  has offline help. Preserve the existing file and module options. A user's
+  has offline help. A user's
   command named `dev` remains reachable as `hug run app.py dev`.
-- `inspect app.py` imports the named Python file and reads its [registrations](HOPE-9999--Function-Description.md).
+- `inspect app.py` lists static definitions only. `inspect --runtime app.py` imports the named Python file and reads its [registrations](HOPE-9999--Function-Description.md).
   Import runs module-level code, so use trusted files. Do not invoke handlers,
   providers or startup hooks. Group by function, show interface-specific
   overrides and report collisions with both source locations. Hide private
   defaults and dependencies. Show the help command for an empty registry.
 - `run` consumes a target or a `.py` app file and registered command name, passing all remaining tokens
   unchanged to the app parser. Required positional arguments follow signature
-  order. Keyword-only and defaulted parameters accept named options. Keep
-  existing option spellings. Use docstrings in help. Print string and scalar
+  order. Keyword-only and defaulted parameters accept named options. Derive flag spellings from the parameter names. Use docstrings in help. Print string and scalar
   results as text and structured results as JSON by default, honoring custom
   formatters. No banner on stdout. Exit 0 on success, 2 for usage errors and
   1 for unhandled application failures.
@@ -124,7 +146,7 @@ Run the registered transcript in subprocesses using a temporary file. Check both
 and exit codes. Add a second command and confirm its options stay isolated.
 Rename `extra` and confirm help, inspection and the running app change after
 one save. Introduce a syntax error, fix it and verify recovery without a
-restart. For a CLI-only module assert that neither Falcon nor the template
+restart. For a CLI-only module assert that neither the HTTP server nor the template
 engine appears in loaded modules.
 
 For the shipping fixture, check that `run`, form POST and JSON POST agree

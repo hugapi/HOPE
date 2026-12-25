@@ -72,11 +72,13 @@ are ambiguous even with a path. Ask the author to give them distinct names.
 
 ## Loading is an explicit boundary
 
-`inspect` and `docs` on a discovered symbol can report only source facts.
+`inspect` and `docs` use source facts by default, including for a project
+[documentation site](HOPE-9999--Project-Documentation.md).
 Mark unresolved annotations or computed defaults as unknown. Redact default
 expressions except supported public scalar defaults. Never call `eval`.
 
-`ui`, `run`, `serve` and `test` execute trusted project code. Importing even
+`ui`, `run`, `serve`, `dev`, `test` and explicit `inspect --runtime`
+execute trusted project code. Importing even
 one file can run top-level statements, package initializers, decorators and
 transitive imports. Say this in help. Load package files by qualified name
 to preserve relative imports. Use a private module name for standalone files
