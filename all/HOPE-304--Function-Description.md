@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -82,6 +82,21 @@ transport library symbols through the core.
    adapter. Only successful values enter result conversion.
    Unexpected exceptions follow the app's exception
    policy. Do not retry implicitly ([HOPE 9](HOPE-9--Built-in-Retries-and-Timeouts.md)).
+
+## A correction after binding
+
+A successful conversion can still leave a domain rule unmet. Before any
+side effect, a handler may explicitly raise
+`hug.InputError("weight", "Enter a weight greater than zero.")`.
+Only the exact exception, a known public input path and a printable,
+nonblank message of at most 512 characters qualify. Keep ordinary
+exceptions private. Never derive public text from a traceback.
+
+Use code `input_error` in the existing field envelope, status 400 for
+HTTP and exit 2 for command usage. An input rejection can occur after
+invocation. It does not promise rollback or permit automatic retry.
+Provider failures and cleanup must stay private. Keep the whole protected
+callback private when the source of a failure cannot be distinguished.
 
 ## One fixture for every adapter
 

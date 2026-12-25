@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -89,6 +89,14 @@ Result
   scalars as escaped text and structured values as escaped, formatted JSON.
   A returned string containing HTML displays literally. The page works with
   keyboard navigation, a narrow viewport and JavaScript disabled.
+
+## Correcting a domain input
+
+For an explicit [input rejection](HOPE-304--Function-Description.md),
+retain the submitted public values, link the error to its field and omit
+the previous result. Escape the message. A rejected form must not clear
+fields or trigger success events on any page. Exercise both full and
+partial responses with another form bound to the same action.
 
 ## Reuse on a page
 

@@ -89,6 +89,14 @@ label = "Weight (kg)"
 hint = "Include packaging."
 ```
 
+For pasted spreadsheet data, `rows = 8` on a plain string field requests
+a multiline editor. Allow 2 through 40 visible rows. Reject the override
+if the field becomes a number or a choice. A function-level
+`wrap_result = false` preserves text columns with keyboard-accessible
+horizontal scrolling. Test a leading blank line, quotes, tabs, literal
+markup and a narrow viewport. Browser line-ending normalization still
+applies. These display choices do not authorize file access or raw HTML.
+
 Apply inferred defaults first, then saved overrides, then explicit authored
 page settings. Show the winning source in inspection. A UI-only label cannot
 rename the command flag, convert units or change validation. Only allow
