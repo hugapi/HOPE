@@ -101,3 +101,23 @@ error. Fail the first refresh and retry. Assert the write count is unchanged.
 In enhanced mode type in a second form while a poll returns, navigate to
 older posts and deliver responses out of order. Keep the draft and cursor.
 Revoke access between save and refresh and verify no protected rows appear.
+
+## Refusal before a change
+
+A handler can explicitly decline work with `raise hug.Busy()` before any
+effect. The author owns this guarantee. No database error, timeout or
+ordinary exception implies a safe retry. Keep provider acquisition,
+cleanup and result conversion outside this contract.
+
+Show a form-level correction, keep ordinary inputs and request file
+selection again. Return HTTP 503 without running unrelated readers.
+An enhanced form preserves other controls. On a native submission return
+the affected form without waiting for the unavailable store. Keep the
+retry deliberate. Never issue a second write automatically. JSON clients
+can distinguish the code `busy` and CLI callers receive exit status 75.
+
+A switch of account before a redirected receipt arrives can invalidate
+the entire display. Retire stale rows, suppress the previous result and
+ask the user to verify the outcome. A newer confirmed read takes precedence
+over a buffered table in an older response. No client can revoke content
+already delivered to a browser.

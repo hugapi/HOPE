@@ -160,3 +160,31 @@ and check both pages. Put `<em>test</em>` in the title value and verify
 literal text. Check that missing assets, parent paths and symlinks outside
 the asset root cannot serve source files. Remove the UI decorator and its
 link and verify that the two pages still work independently.
+
+## Local pictures and page links
+
+A picture in a composed page needs a mounted public URL and an explicit
+accessibility decision.
+
+```python
+hug.assets("/assets", directory="public")
+
+@hug.page("/returns")
+def returns():
+    return hug.column(
+        hug.heading("Returns"),
+        hug.image("/assets/desk.png", alt="Return slot below the counter"),
+        hug.link("Back to checkout", "/"),
+    )
+```
+
+Choose an empty text alternative only for decoration. Keep the initial
+image vocabulary to PNG, JPEG, GIF and WebP under a registered mount.
+Mounting the directory is a publication decision in the application.
+A guarded page gives no protection to a publicly mounted file. The
+editor may display the declared alternative without fetching a file.
+
+The inline link can point to an existing fixed composed or template
+page. The source page discloses its destination. Access is checked at
+the destination. A site-wide navigation menu applies to composed pages
+only. Keep templates in charge of their own surrounding markup.

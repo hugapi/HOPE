@@ -75,3 +75,13 @@ Test whitespace-only changes, explicitly empty selections, an additional
 public subclass field, changing the default to express, a removed permission
 and an unknown serializer. Compare the reported expansion to the actual
 bytes observed by [cross-interface tests](HOPE-320--Cross-Interface-Testing.md).
+
+## An actor declaration is review evidence
+
+A runtime snapshot can say whether a registration explicitly asks for an
+actor without exposing the callable, account or credentials. Replacing
+an actor provider with a resource dependency leaves the count unchanged
+and changes that declaration. Flag the difference. Even an unchanged
+declaration cannot establish policy equivalence. Keep direct access and
+revocation tests. Older evidence with a positive provider count and no
+actor declaration remains unresolved in strict comparison.

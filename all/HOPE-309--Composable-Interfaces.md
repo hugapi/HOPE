@@ -147,3 +147,24 @@ events. The author chooses whether to reveal the destination. Following a
 link always goes through the destination's own access policy. A source
 preview shows the label without activating a link. A visual route edit
 must account for references before removing the old destination.
+
+## One read shared by multiple pages
+
+A tool library can use the same inventory list at checkout and returns.
+
+```python
+def availability(*, title: str):
+    return hug.column(
+        hug.heading(title, level=2),
+        hug.table(shelf, columns=["tool", "status"], key="inventory"),
+    )
+```
+
+The helper is ordinary Python. A visual editor can opt into recognizing
+this narrow shape and placing it once on each page. Disclose the reader,
+scoped key, public columns, filter defaults and any account passed to
+the reader. Recheck the page guard and key collisions on a proposed edit.
+Use a literal title or a required keyword-only string per placement. Keep
+the definition and unrelated uses untouched when changing that argument.
+A source preview renders a sketch and never reads data. Preserve opaque
+behavior for unsupported helpers and display-only editors.
