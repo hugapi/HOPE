@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 25-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -55,6 +55,34 @@ Allow rows to wrap. Scope default styles to the Hug component root and expose
 CSS custom properties for spacing, colors and type. Respect reduced motion
 and high contrast settings. Ship local assets. Require no font service,
 build step or JavaScript for baseline rendering.
+
+## Application identity and navigation
+
+Start with the developer's content. Keep framework branding and editor
+controls outside the application. Use the same local styling defaults
+when showing an inert preview. Put the preview notice outside the app.
+
+A composed application can declare its choices once in the entry module.
+
+```python
+hug.site(
+    navigation=[("Compose", "/"), ("Archive", "/archive")],
+    accent="#245c90",
+    font="serif-headings",
+    spacing="comfortable",
+)
+```
+
+A theme works independently of navigation. Never build a menu from
+discovery. Every label and path in the menu is visible to visitors on
+every composed page. Check the destination's access rules on each request.
+A link to a protected page can reveal its existence, even if following
+that link returns a denial. Show this effect during review.
+
+Use ordinary local links with the current page identified. Validate
+destinations, distinct readable labels and contrast against the actual
+surfaces, including button and focus states. Inert previews show labels
+without active destinations. Check navigation with scripts disabled.
 
 ## Acceptance checks
 

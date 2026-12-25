@@ -93,6 +93,27 @@ signature changes with all consumers.
    undo, redo, external changes and recovery after restart. Recovery must
    never silently overwrite newer work or replay application actions.
 
+## Copy, move or share
+
+A copied desk on a lending page may use the same loan action and reader
+as the original. Give each placement a stable identity for submissions,
+feedback, paging and refreshes. Review the event target for each copy.
+Keep unrelated drafts and readers independent. Preserve existing keys
+through moves. Show any changes to old cursor links or session feedback.
+
+For shared content, keep one ordinary Python definition and use explicit
+calls. A weekend shipping notice can appear on both the store and checkout
+pages. Adding a reference should add a call. Changing the notice should
+show the definition diff and previews of affected pages. Preserve access
+checks on each page. When a reference cannot be resolved, distinguish
+verified uses from unknown effects and leave unsafe edits to the author.
+
+An initial display-only section can use a same-file function with no
+arguments returning a literal group of text and headings. Treat every
+call as Python execution at runtime. The source preview can describe that
+restricted shape without invoking the function. Do not expand arbitrary
+helpers, actions or queries to discover what they do.
+
 ## What requires a decision
 
 [Public Python names](HOPE-317--Public-Data-Contracts.md) make candidates
