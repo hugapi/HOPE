@@ -1,14 +1,19 @@
 # HOPE 8 -- Style Guide for Hug Code
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 8                                           |
-| Title:      | Style Guide for Hug Code                    |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Active                                      |
-| Type:       | Process                                     |
-| Created:    | 19-May-2019                                 |
-| Updated:    | 17-August-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 8 |
+| Title: | Style Guide for Hug Code |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Process |
+| Created: | 19-May-2019 |
+| Updated: | 24-Dec-2026 |
+| In force: | Yes |
+
+## Hug 3 decision
+
+Apply Python style guidance to Python code. Rust code follows rustfmt and idiomatic Rust. Both follow [HOPE 301](HOPE-301--Human-Reviewable-Software.md) for reviewability.
 
 ## Introduction
 

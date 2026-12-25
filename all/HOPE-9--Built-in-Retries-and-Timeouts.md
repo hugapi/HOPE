@@ -1,14 +1,20 @@
 # HOPE 9 -- Built-in Retries and Timeouts
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 9                                           |
-| Title:      | Built-in Retries and Timeouts               |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Provisional                                 |
-| Type:       | Standards Track                             |
-| Created:    | 5-June-2019                                 |
-| Updated:    | 5-June-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 9 |
+| Title: | Built-in Retries and Timeouts |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 5-June-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Require explicit deadlines and a deliberate retry policy. A lost response leaves the write outcome unknown. Never retry implicitly. See [HOPE 310](HOPE-310--Reactive-Interfaces.md) and [HOPE 323](HOPE-323--Observability-and-Performance-Attribution.md).
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Abstract
 

@@ -1,0 +1,124 @@
+# HOPE 307 -- Browser UI
+
+| | |
+| --- | --- |
+| HOPE: | 307 |
+| Title: | Browser UI |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 24-Dec-2026 |
+| Updated: | 24-Dec-2026 |
+
+Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
+
+## Give a function a usable screen
+
+Run `hug ui calculate_shipping` against the [plain function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes).
+Use [discovery](HOPE-303--Function-Discovery.md) to select one function.
+Serve GET and POST at `/` for the lifetime of this command. Open the form
+only when the server is ready. Stop the server on Ctrl+C.
+
+```text
+Calculate Shipping
+Calculate the cost of shipping a package.
+
+Weight (required)  [ 10     ]
+[ ] International
+
+[ Calculate Shipping ]
+
+Result
+12.5
+```
+
+Derive the button label from the function name. Use the
+[Python type mappings](HOPE-305--Python-Type-Mapping.md) for every control.
+After an invalid weight, keep the checkbox state and focus the error summary.
+On the next valid submission replace the previous result. Never display a
+stale quote next to a failed calculation.
+
+## Choosing a permanent URL
+
+A person who needs to convert a duration should be able to open a link,
+fill in two values and read the answer. A developer should be able to give
+them that link without designing an API client.
+
+```python
+import hug
+
+
+@hug.ui("/timer")
+def seconds(minutes: int, extra: int = 0) -> int:
+    """Convert minutes and leftover seconds to seconds."""
+    return minutes * 60 + extra
+```
+
+The first implementation targets browsers. It uses the HTTP adapter for
+routing, middleware and lifecycle, and the [function description](HOPE-304--Function-Description.md)
+for binding. There is no internal network call or implicit JSON endpoint.
+
+## What the visitor sees
+
+```text
+Seconds
+Convert minutes and leftover seconds to seconds.
+
+Minutes (required)  [ 2     ]
+Extra               [ 5     ]
+[ Seconds ]
+
+Result
+125
+```
+
+- GET renders a single-column HTML form. It never calls the function.
+  Use the function name as the heading and the docstring as plain text.
+  Humanize underscores in visible labels and preserve the input names.
+- Render strings as text, integers as whole-number inputs and floats as
+  number inputs with arbitrary step. Use checkboxes for defaulted booleans and
+  a yes/no select for required booleans. Show defaults. For nullable fields provide
+  an explicit null choice. Preserve empty strings separately from omission.
+  Unsupported types need a custom control or an authored page. Report this
+  at registration with a link to the relevant local help.
+- POST validates on the server. On error return 400 with a linked summary,
+  inline messages associated via `aria-describedby` and the editable values
+  escaped in their controls. Never refill secrets. If a number cannot be
+  represented by the browser's number input, use a text control for correction.
+- On success return 200 with the form and a headed result region. Render
+  scalars as escaped text and structured values as escaped, formatted JSON.
+  A returned string containing HTML displays literally. The page works with
+  keyboard navigation, a narrow viewport and JavaScript disabled.
+
+## Reuse on a page
+
+The same field wrapper appears in [composed forms](HOPE-309--Composable-Interfaces.md).
+Use the [semantic design defaults](HOPE-311--Semantic-Design-System.md) for
+labels, help, focus and custom controls. The standalone calculator displays
+a result directly. Composed writes use the [redirect and refresh lifecycle](HOPE-310--Reactive-Interfaces.md)
+to keep reloads from repeating completed submissions.
+
+## Boundaries and checks
+
+For registered apps, register GET and POST explicitly at the same path. Reject conflicts with
+another handler for either method. Apply the site's access rules to both.
+Generate and verify a session-bound CSRF token for submissions, remove it
+before binding and reject missing or invalid tokens with 403. The default
+local runner supplies the form session. Require configured session support
+when deployed. Keep submitted values out of URLs.
+
+Each successful submission invokes the function once. Refreshing a POST
+can resubmit it. Use an authored workflow with duplicate protection and
+a redirect for operations such as placing orders. Do not infer write safety
+from the function name.
+
+Test with a call counter. GET, invalid tokens and invalid minutes leave it
+at zero. Correcting minutes to 2 with extra 5 shows 125 and increments it
+once. Verify that a second browser session cannot reuse the first token.
+Test literal markup in both input and output. Finally stack the CLI and
+JSON decorators and confirm neither receives form fields or token handling.
+
+Render a complete HTML response as the baseline. Layer partial updates on
+top according to the composed form lifecycle. Use the [public output
+rules](HOPE-317--Public-Data-Contracts.md) for all generated results,
+including nested objects, before emitting any HTML or embedded data.

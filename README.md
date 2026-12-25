@@ -1,1 +1,18 @@
-all/HOPE-0--HOPE-index.md
+# Hug Official Proposals for Enhancement
+
+**[Hug 3.0.0 roadmap](all/HOPE-300--Hug-3-Roadmap.md)** · [Complete HOPE index](all/HOPE-0--HOPE-index.md) · [Accepted proposals](accepted/)
+
+Hug 3 brings ordinary Python functions to the command line, the browser
+and HTTP. The framework is designed in Rust. The first experience starts
+with a plain Python function and `hug ui calculate_shipping`.
+
+## Where to start
+
+- [Human-Reviewable Software](all/HOPE-301--Human-Reviewable-Software.md) explains the design principle.
+- [Public Data Contracts](all/HOPE-317--Public-Data-Contracts.md) defines public names, private fields and authorization.
+- [The Fifteen-Minute Application](all/HOPE-316--The-Fifteen-Minute-Application.md) tests the design against a working message board.
+- [Research notes](all/Research-Development-Practices.md) and [prior art](all/Prior-Art.md) document the evidence.
+- [HOPE 1](all/HOPE-1--HOPE-Purpose-and-Guidelines.md) describes how to propose the next change.
+
+Accepted HOPEs record design decisions. Examples describe intended behavior
+and performance budgets are targets until measured.

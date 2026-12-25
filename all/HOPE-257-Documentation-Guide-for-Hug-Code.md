@@ -1,21 +1,25 @@
 # HOPE 257 -- Documentation Guide for Hug Code
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 257                                         |
-| Title:      | Style Guide for Hug Code                    |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Accepted                                    |
-| Type:       | Process                                     |
-| Created:    | 23-May-2019                                 |
-| Updated:    | 23-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 257 |
+| Title: | Documentation Guide for Hug Code |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Process |
+| Created: | 23-May-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Use [HOPE 314](HOPE-314--Project-Documentation.md) for browsable guides and generated references. Apply [HOPE 317](HOPE-317--Public-Data-Contracts.md) before indexing symbols or emitting public fields. Documentation generation must never execute application code.
 
 ## Introduction
 
 This document gives documentation conventions for the Hug code comprising the Hug core as well as all official interfaces, extensions, and plugins for the framework.
 Optionally, projects that use Hug are encouraged to follow this HOPE and link to it as a reference.
 
-From the [Zen of Hug](https://github.com/hugapi/HOPE/blob/master/all/HOPE-20--The-Zen-of-Hug.md):
+From the [Zen of Hug](HOPE-20--The-Zen-of-Hug.md):
 
 ```
     Wrong documentation is worse than no documentation.

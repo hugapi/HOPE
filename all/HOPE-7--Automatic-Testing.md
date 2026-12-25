@@ -1,14 +1,20 @@
 # HOPE 7 -- Automatic Testing
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 7                                           |
-| Title:      | Automatic Testing                           |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Provisional                                 |
-| Type:       | Standards Track                             |
-| Created:    | 3-June-2019                                 |
-| Updated:    | 6-June-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 7 |
+| Title: | Automatic Testing |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 3-June-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Require explicit selection and isolated fixtures under [HOPE 320](HOPE-320--Cross-Interface-Testing.md). A signature alone never permits invocation. Documentation generation stays static.
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Abstract
 
@@ -22,7 +28,7 @@ This documentation even extends to providing optional examples for individual AP
 However, currently, Hug doesn't provide tests to ensure these examples, or the API overall is operating as intended.
 This represents a missing opportunity to simplify a currently complex and common API development task:
 
-From the [Zen of Hug](https://github.com/hugapi/HOPE/blob/master/all/HOPE-20--The-Zen-of-Hug.md):
+From the [Zen of Hug](HOPE-20--The-Zen-of-Hug.md):
 
 ```
 Simple Things should be easy, complex things should be possible.

@@ -1,14 +1,20 @@
 # HOPE 4 -- Interface Implementation Guidelines
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 4                                           |
-| Title:      | Interface Implementation Guidelines         |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Provisional                                 |
-| Type:       | Informational                               |
-| Created:    | 28-May-2019                                 |
-| Updated:    | 29-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 4 |
+| Title: | Interface Implementation Guidelines |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Informational |
+| Created: | 28-May-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Use Python conventions first. [HOPE 317](HOPE-317--Public-Data-Contracts.md) defines public names and [HOPE 305](HOPE-305--Python-Type-Mapping.md) defines external argument mapping. Reject collisions before dispatch.
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Introduction
 
@@ -127,7 +133,7 @@ This needs to be delicately balanced with the above goal to map to the Python im
 
 ### Full Power of the Interface Implementation Available if Needed
 
-From the [Zen of Hug](https://github.com/hugapi/HOPE/blob/master/all/HOPE-20--The-Zen-of-Hug.md):
+From the [Zen of Hug](HOPE-20--The-Zen-of-Hug.md):
 
 ```
     Simple Things should be easy, complex things should be possible.

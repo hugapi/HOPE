@@ -1,14 +1,18 @@
 # HOPE 20 -- The Zen of Hug
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 20                                          |
-| Title:      | The Zen of Hug                              |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Accepted                                    |
-| Type:       | Informational                               |
-| Created:    | 20-May-2019                                 |
-| Updated:    | 20-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 20 |
+| Title: | The Zen of Hug |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Informational |
+| Created: | 20-May-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Use Python's existing vocabulary before inventing a new one. Keep meaningful choices visible, as described in [HOPE 301](HOPE-301--Human-Reviewable-Software.md).
 
 ## Introduction
 

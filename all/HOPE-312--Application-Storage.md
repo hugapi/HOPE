@@ -1,0 +1,91 @@
+# HOPE 312 -- Application Storage
+
+| | |
+| --- | --- |
+| HOPE: | 312 |
+| Title: | Application Storage |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 24-Dec-2026 |
+| Updated: | 24-Dec-2026 |
+
+Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
+
+## A small persistence experiment
+
+The [message board](HOPE-316--The-Fifteen-Minute-Application.md) should
+survive a restart. Its functions should be easy to test with an empty store.
+Keep application data independent of session state and make storage optional
+for the rest of Hug. A dataclass describes a record. Only an explicit
+collection binding makes it persistent.
+
+```python
+from dataclasses import dataclass
+from datetime import datetime
+
+from hug import store
+
+
+@dataclass
+class Post:
+    _email: str
+    text: str
+    created: datetime
+
+
+database = store.sqlite("board.sqlite3")
+posts = database.collection("posts", Post)
+```
+
+Resolve relative paths against the documented working directory and print
+the resolved location in local development. Open the database lazily.
+Describing an app, generating documentation or previewing a form must
+never create a database. Keep data files outside public asset directories.
+For tests substitute `store.memory()` and bind the same record type.
+
+## Two operations to prove first
+
+- `posts.add(record)` validates the declared fields, commits one insertion
+  and returns a unique identifier. Signal success only after commit. Propagate
+  failures without automatic retries. Treat records read back as snapshots.
+- `posts.recent(cursor=None, limit=20)` returns a bounded page with `items`
+  and `next_cursor`. For this append-only collection use descending insertion
+  ID. Read at most one extra record to determine continuation. Continue below
+  the last returned ID. Newer inserts cannot shift the next page. Cap the
+  limit, reject invalid cursors and scope every query to its collection.
+
+Use explicit encodings for supported scalar types and timezone-aware
+timestamps. Reject unsupported types and incompatible schema changes with
+a migration diagnostic before writing. Never recreate a populated table as
+a side effect of editing a dataclass. Do not deserialize arbitrary objects.
+
+## What belongs to the application
+
+The board is a single shared collection. A multi-audience app must scope
+queries to the authorized audience before paging. A cursor cannot grant
+access. Keep `_email` in storage. Apply the [public field rules](HOPE-317--Public-Data-Contracts.md)
+at every external adapter and narrow the result when needed. Keep private email out of responses, diagnostics and caches.
+A collection never creates CRUD routes or editable forms by itself.
+
+## RedisStore ideas for later
+
+Experiment with `database.counter("views").increment()` only on adapters
+that can guarantee an atomic increment. Concurrent increments must not
+lose updates. Prefer explicit bounded reads to a remote list that silently
+loads every item during iteration or preview. If slicing is offered, test
+Python's exclusive upper bound against the backend's range semantics.
+
+Keep caching opt-in. Specify key scope, expiry and invalidation per reader
+before enabling it. Avoid implicit writes, global client changes and
+unbounded scans. A Redis adapter, cache decorators and an ORM are outside
+the initial experiment.
+
+## Adapter tests
+
+Run the same tests with in-memory and SQLite stores. Insert 21 posts with
+identical timestamps. Fetch 20, add another, then continue. The final page
+contains exactly the one remaining original post. Reopen SQLite and verify
+all 22 persist. Simulate a failed commit and verify no success event and
+no partial row. Verify that inspecting the file leaves an empty directory
+free of database files.

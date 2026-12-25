@@ -1,0 +1,66 @@
+# HOPE 311 -- Semantic Design System
+
+| | |
+| --- | --- |
+| HOPE: | 311 |
+| Title: | Semantic Design System |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 24-Dec-2026 |
+| Updated: | 24-Dec-2026 |
+
+Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
+
+## A useful default for every state
+
+A tool should remain usable before the author writes CSS. The first
+[shipping form](HOPE-307--Browser-UI.md) should demonstrate the same field
+structure, errors and focus behavior as a form inside a larger application.
+
+| Intent | Default presentation and behavior |
+| --- | --- |
+| Primary action | One prominent submit button per form with an action label. |
+| Destructive action | Explicit verb and object, distinct treatment beyond color. Never infer this from a function name. |
+| Success | Brief status announced politely without taking focus. |
+| Failure | Plain-language correction beside the field and a linked summary for multiple errors. |
+| Pending | Visible progress text and a busy region. Restore controls after failure. |
+| Empty collection | Describe the empty state and retain navigation or an available next action. |
+
+Intent specifies presentation. Access checks, confirmation and duplicate
+protection remain separate application decisions.
+
+## A field stays together
+
+```python
+from typing import Annotated
+
+import hug
+
+
+def submit_feedback(message: Annotated[str, hug.TextArea(rows=5)]):
+    """Count characters in a draft."""
+    return len(message)
+```
+
+A field owns the label, control, hint, required state and error association.
+Swapping the control keeps its submitted name, value, keyboard access and
+error behavior. The [type mapping](HOPE-305--Python-Type-Mapping.md) still
+uses `str`. CLI and HTTP ignore the presentation hint. A separate page can
+supply the same customization without importing Hug into the business module.
+
+Use native controls, visible labels, a logical heading hierarchy, table
+headers and a visible focus indicator. Keep DOM and reading order consistent.
+Allow rows to wrap. Scope default styles to the Hug component root and expose
+CSS custom properties for spacing, colors and type. Respect reduced motion
+and high contrast settings. Ship local assets. Require no font service,
+build step or JavaScript for baseline rendering.
+
+## Acceptance checks
+
+Complete the shipping and board flows by keyboard. At 320 CSS pixels and
+at 200% zoom check labels, errors, buttons and long unbroken posts. Allow
+wide tables to scroll within their region. Check that a screen reader can
+associate an error with its field and hear a successful save once. Turn off
+CSS and scripts and submit again. Override the primary color and replace
+a single control. The submitted arguments and the CLI help must stay identical.

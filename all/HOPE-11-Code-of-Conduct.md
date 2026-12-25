@@ -1,14 +1,15 @@
 # HOPE 11 -- Code of Conduct
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 11                                          |
-| Title:      | Code of Conduct                             |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Active                                      |
-| Type:       | Process                                     |
-| Created:    | 17-August-2019                              |
-| Updated:    | 17-August-2019                              |
+| | |
+| --- | --- |
+| HOPE: | 11 |
+| Title: | Code of Conduct |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Process |
+| Created: | 17-August-2019 |
+| Updated: | 24-Dec-2026 |
+| In force: | Yes |
 
 ## Abstract
 

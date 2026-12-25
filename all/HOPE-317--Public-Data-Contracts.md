@@ -1,0 +1,121 @@
+# HOPE 317 -- Public Data Contracts
+
+| | |
+| --- | --- |
+| HOPE: | 317 |
+| Title: | Public Data Contracts |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 24-Dec-2026 |
+| Updated: | 24-Dec-2026 |
+
+Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
+
+## Use Python's vocabulary first
+
+A public name is eligible for discovery or output. A published operation
+is one the application exposes to an audience. Authorization decides which
+members of that audience may use it and which records they can see.
+Only the first decision follows from spelling.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass
+class Employee:
+    name: str
+    department: str
+    salary: int
+    _payroll_id: str
+```
+
+An ordinary result includes name, department and salary. It omits
+`_payroll_id`. Salary is public on this Python object. A company directory
+should deliberately narrow its response, while payroll must independently
+check the caller's permissions.
+
+```python
+@hug.get("/directory", include=["name", "department"])
+def directory() -> list[Employee]:
+    return employees_visible_to_current_user()
+```
+
+The reader above represents application policy. A field filter cannot
+authorize a row. No duplicate record is required. A separate result type
+remains useful when an audience needs a different shape or computed values.
+
+## Module discovery
+
+Without `__all__`, discover public functions and classes defined directly
+in the module. Only callable functions become automatic tools. Names
+beginning with an underscore, including double underscores, are private.
+When the module declares a literal list or tuple of strings in `__all__`,
+use it as an allowlist, including the empty list. It cannot make a private
+name public automatically. Explain excluded private entries. Imported
+re-exports may appear as references in docs but need explicit app bindings
+to run. Never import another module just to enumerate them.
+
+```python
+__all__ = ["calculate_shipping", "available_countries"]
+```
+
+Report missing exports, duplicate entries and unsupported computed or
+mutated export lists. Treat dynamic exports as unresolved. Do not widen
+to every name. Offer trusted runtime inspection or an explicit public
+binding. A local developer can deliberately inspect or call a helper by
+exact file and symbol through `inspect` or `run`. This creates no route.
+Generated UIs, project docs and temporary servers honor the export set.
+An authored registration is its own deliberate publication decision.
+
+## Field selection
+
+1. Use the declared return shape where available. For a plain dataclass
+   use its declared instance fields, including inherited fields. Exclude
+   class variables, initialization-only parameters and private names.
+   Do not expose extra subclass fields through a narrower annotated result.
+   Do not walk `dir()`, invoke properties, call methods or fall back to
+   `repr` for unknown objects. Require an explicit conversion for unsupported
+   results. A conversion's output passes through the same filter.
+2. For JSON-like mappings, allow string keys and apply the underscore rule
+   at each level. Recurse through records, mappings, sequences and page items
+   before encoding. Detect cycles and reject unsupported keys or values with
+   a location and no raw value. An opaque string cannot be inspected for
+   data the application has already interpolated.
+3. An interface `include` list narrows public fields for each record.
+   Omission means all public fields. An empty list means no fields. Reject
+   unknown, duplicate or private selections. Nested records still apply
+   their own rules. Use an explicit projection for more complex shapes.
+   Apply aliases after filtering and reject collisions. Never enable a
+   private field through an alias, column, editor override or serializer.
+4. Use the same projected values for generated CLI output, JSON, UI,
+   partial updates, data exports and previews. Generate schema, field
+   documentation and designer choices from the same public shape. Table
+   columns can narrow or reorder output. Never send hidden original rows.
+   Authored Markdown, templates and hand-written responses remain the
+   author's responsibility.
+5. Keep storage and ordinary Python access independent. Private record
+   fields can persist. An underscore on a required function argument does
+   not create an injected dependency. Suppress it as a public input and
+   require an explicit provider or Python default. Reject client attempts
+   to supply it. A public input such as email can populate a private stored
+   field. Never echo secrets through errors, traces or inspection.
+
+## Review an expansion
+
+Rename `_email` to `email`. [Interface changes](HOPE-319--Reviewable-Interface-Changes.md)
+must report the newly eligible field and identify which bindings actually
+expose it. A fixed include list should stay unchanged. Adding any public
+field to a default record expands its output. Prefer a fixed selection or
+a dedicated public type when that risk is unacceptable.
+
+## Acceptance cases
+
+Test empty and computed exports, helpers, properties that raise on access,
+nested private keys, a declared base type with a richer subclass and a list
+of records behind a page cursor. Plant a distinctive value in a private
+field. Search the raw response, HTML source, partial updates, generated
+examples, CLI and designer preview. Verify persistence retained the value
+and all generated public surfaces omitted it. Test a public salary with a
+narrow directory and a denied payroll request separately.

@@ -1,0 +1,64 @@
+# HOPE 319 -- Reviewable Interface Changes
+
+| | |
+| --- | --- |
+| HOPE: | 319 |
+| Title: | Reviewable Interface Changes |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 24-Dec-2026 |
+| Updated: | 24-Dec-2026 |
+
+Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
+
+## Show the consequences of a change
+
+```text
+$ hug inspect calculate_shipping --json > before.json
+$ hug inspect calculate_shipping --against before.json
+  CLI    added --speed with choices standard and express
+  UI     added Speed selector, initially standard
+  JSON   optional string, default "standard"
+  Docs   added speed
+  Existing calls can omit speed. Review calculation changes in source.
+```
+
+For project review, `hug diff before.json after.json` compares two exported
+descriptions without executing either revision. Keep snapshots optional.
+They can travel as CI artifacts. Never check out or import old code to
+compare two files.
+
+## Evidence and reporting
+
+Export a versioned projection containing stable identities, binding names,
+public input and output shapes, choices, requiredness, safe defaults,
+declared access rules, source locations and the origin of each inference.
+Exclude addresses, timestamps, raw credentials and interpreter handles.
+Sort unordered data, preserve meaningful order and ignore line-only moves.
+Report incompatible versions. Mark opaque values unknown. Separate inferred
+possibilities from runtime registrations and flag mismatched evidence.
+
+Report additions, removals, renamed flags, changed defaults, narrowed choices,
+removed access requirements and output expansions separately. Never infer a
+business effect from a signature alone. A changed default can affect existing
+callers even when the input remains optional.
+
+```text
+User.email became public after _email was renamed.
+  Expanded   GET /users, user export, generated schema
+  Unchanged  GET /directory (explicit include list)
+  Unknown    manually rendered report
+```
+
+Apply [public selection](HOPE-317--Public-Data-Contracts.md) to each
+binding. Correlate a rename only with evidence. Otherwise report a newly
+public field without disclosing earlier private values. The optional
+`--strict` CI mode fails on new public exposure, reduced declared protection
+or incomplete comparisons until reviewed against an explicitly updated
+baseline. Never approve a baseline automatically.
+
+Test whitespace-only changes, explicitly empty selections, an additional
+public subclass field, changing the default to express, a removed permission
+and an unknown serializer. Compare the reported expansion to the actual
+bytes observed by [cross-interface tests](HOPE-320--Cross-Interface-Testing.md).

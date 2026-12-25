@@ -1,14 +1,20 @@
 # HOPE 2 -- Interface Separation
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 2                                           |
-| Title:      | Interface Separation                        |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Accepted                                    |
-| Type:       | Standards Track                             |
-| Created:    | 22-May-2019                                 |
-| Updated:    | 22-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 2 |
+| Title: | Interface Separation |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 22-May-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Keep independently testable interfaces in one Rust workspace. [HOPE 302](HOPE-302--Native-Tooling-and-Python-Execution.md) and [HOPE 321](HOPE-321--Native-Packaging-and-Distribution.md) replace the package split and compatibility transition below.
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Abstract
 

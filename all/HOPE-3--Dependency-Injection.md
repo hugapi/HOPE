@@ -1,14 +1,20 @@
 # HOPE 3 -- Dependency Injection
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 3                                           |
-| Title:      | Dependency Injection                        |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Provisional                                 |
-| Type:       | Standard Track                              |
-| Created:    | 25-May-2019                                 |
-| Updated:    | 27-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 3 |
+| Title: | Dependency Injection |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 25-May-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Keep dependencies outside user-controlled inputs. Explicit providers own acquisition and cleanup under [HOPE 304](HOPE-304--Function-Description.md). An underscore alone never selects a provider. Defer the general provider registry.
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Abstract
 

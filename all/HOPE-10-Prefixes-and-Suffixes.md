@@ -1,14 +1,20 @@
 # HOPE 10 -- Prefixes and Suffixes
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 10                                          |
-| Title:      | Prefixes and Suffixes                       |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Provisional                                 |
-| Type:       | Standards Track                             |
-| Created:    | 11-June-2019                                |
-| Updated:    | 11-June-2019                                |
+| | |
+| --- | --- |
+| HOPE: | 10 |
+| Title: | Prefixes and Suffixes |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 11-June-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Declare final bindings explicitly in the first release. If expansion is enabled, resolve names before serving, reject duplicates and include every resulting route in [HOPE 319](HOPE-319--Reviewable-Interface-Changes.md).
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Abstract
 

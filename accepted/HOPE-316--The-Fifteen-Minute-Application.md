@@ -1,0 +1,1 @@
+../all/HOPE-316--The-Fifteen-Minute-Application.md

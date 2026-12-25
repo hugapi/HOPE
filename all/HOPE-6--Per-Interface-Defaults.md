@@ -1,14 +1,20 @@
 # HOPE 6 -- Per Interface Defaults
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 6                                           |
-| Title:      | Per Interface Defaults                      |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Provisional                                 |
-| Type:       | Standards Track                             |
-| Created:    | 1-June-2019                                 |
-| Updated:    | 1-June-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 6 |
+| Title: | Per Interface Defaults |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 1-June-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Apply defaults only to missing arguments. Use the precedence and defaults mapping in [HOPE 304](HOPE-304--Function-Description.md). Never substitute for an explicit null, false value, zero or empty string. A function's return value cannot trigger argument defaults.
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Introduction
 
@@ -21,7 +27,7 @@ This HOPE details the addition of per-interface default parameter support to Hug
 Each interface decorator would allow addition of arbitrary kwargs to pass as defaults to the api function, should
 the api function return None.
 
-JMT TODO: Is the description above accurate? Or maybe None is allowed, but interface defaults always take precedence over functional defaults.
+The Hug 3 decision above resolves the original precedence question.
 
 Looking somewhat like this:
 

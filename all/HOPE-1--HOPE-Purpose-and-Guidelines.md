@@ -1,14 +1,23 @@
 # HOPE 1 -- HOPE Purpose and Guidelines
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 1                                           |
-| Title:      | HOPE Purpose and Guidelines                 |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Active                                      |
-| Type:       | Process                                     |
-| Created:    | 13-May-2019                                 |
-| Updated:    | 13-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 1 |
+| Title: | HOPE Purpose and Guidelines |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Process |
+| Created: | 13-May-2019 |
+| Updated: | 24-Dec-2026 |
+| In force: | Yes |
+
+## Recording decisions
+
+Keep the numbered Markdown file in `all/`. Use links in the category and
+`accepted/` directories so a proposal has one canonical version. Update
+the index and related HOPEs together. Accepted records a design decision.
+Use a separate in-force field for ongoing governance. A change to this
+document's own status leaves the review process for future drafts in force.
 
 ## What is a HOPE?
 

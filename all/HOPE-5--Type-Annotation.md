@@ -1,14 +1,20 @@
 # HOPE 5 -- Type Annotation
 
-|             |                                             |
-| ------------| ------------------------------------------- |
-| HOPE:       | 5                                           |
-| Title:      | Type Annotation                             |
-| Author(s):  | Timothy Crosley <timothy.crosley@gmail.com> |
-| Status:     | Proposed                                    |
-| Type:       | Standards Track                             |
-| Created:    | 29-May-2019                                 |
-| Updated:    | 29-May-2019                                 |
+| | |
+| --- | --- |
+| HOPE: | 5 |
+| Title: | Type Annotation |
+| Author(s): | Timothy Crosley <timothy.crosley@gmail.com> |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 29-May-2019 |
+| Updated: | 24-Dec-2026 |
+
+## Hug 3 decision
+
+Use ordinary Python annotations for binding and documentation. Follow [HOPE 305](HOPE-305--Python-Type-Mapping.md) for supported conversions and [HOPE 317](HOPE-317--Public-Data-Contracts.md) for output projection. No third-party validator is required.
+
+The original design below is retained for context. The Hug 3 decision takes precedence where they differ.
 
 ## Introduction
 
