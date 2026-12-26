@@ -36,7 +36,7 @@ Use the [shipping function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes) u
 | `hug ui calculate_shipping` | Open a native form. | On valid form submission. |
 | `hug web calculate_shipping` | Open a local browser form. Use `--no-open` for a printed loopback address. | On valid form submission. |
 | `hug serve calculate_shipping` | Print the loopback URL and JSON POST path. Generate a local OpenAPI description. | On valid JSON POST. |
-| `hug test calculate_shipping` | Run only doctests in the selected function's docstring. Report the number of assertions. | Only as written in examples. |
+| `hug test calculate_shipping` | Run the selected function's doctests and explicit [example assertions](HOPE-327--First-Class-Examples.md). Report the number of assertions. | Only as written in examples. |
 
 For `test`, exit 0 when examples pass, 1 on failure and 2 when none exist.
 Explain how to add an example. Never invent inputs or call a function simply

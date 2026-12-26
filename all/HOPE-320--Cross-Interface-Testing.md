@@ -14,7 +14,11 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 
 ## Check one promise through every selected adapter
 
-`hug test calculate_shipping` runs explicitly authored doctests.
+`hug test calculate_shipping` runs explicitly authored doctests and
+[example assertions](HOPE-327--First-Class-Examples.md). Input-only cases
+are inert. A fixture can refer to an existing example and choose adapters
+instead of copying its inputs. Keep its independent expectation. Reject
+ambiguous conversion before execution. Keep malformed wire cases explicit.
 `hug test calculate_shipping --interfaces` additionally exercises the
 declared disposable test fixture through Python, CLI, HTTP, browser, native
 desktop and documentation. Require opt-in to executing each fixture, with isolated

@@ -57,6 +57,7 @@ remain available alongside their Hug 3 decisions.
 | 324 | [Editor Integration](HOPE-324--Editor-Integration.md) | Standards Track | Accepted |
 | 325 | [Application Authoring](HOPE-325--Application-Authoring.md) | Standards Track | Accepted |
 | 326 | [Native and Web Interfaces](HOPE-326--Native-and-Web-Interfaces.md) | Standards Track | Accepted |
+| 327 | [First-Class Examples](HOPE-327--First-Class-Examples.md) | Standards Track | Accepted |
 
 ## Earlier decisions, guidance and process
 

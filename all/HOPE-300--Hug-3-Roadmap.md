@@ -268,3 +268,5 @@ without inheriting historical outputs.
 ## Native and web parity
 
 [HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.
+
+[HOPE 327](HOPE-327--First-Class-Examples.md) shares reviewed examples across tools, renderers and tests.

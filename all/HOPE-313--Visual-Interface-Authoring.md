@@ -173,3 +173,11 @@ The palette follows [public data contracts](HOPE-317--Public-Data-Contracts.md).
 ## Native and web parity
 
 [HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.
+
+## Working examples
+
+Follow [HOPE 327](HOPE-327--First-Class-Examples.md) in both editor hosts.
+Show origin and eligibility, let a developer load a reviewed example into
+a draft stub without running it, and repair stale cases with the same
+diff, conflict detection and undo as other edits. Keep simulated results
+separate from explicit disposable runs.
