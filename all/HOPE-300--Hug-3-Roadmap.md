@@ -19,6 +19,12 @@ benchmark results and release readiness are tracked separately. Example
 commands illustrate the intended experience. Exploratory features retain
 their evidence gates. See the [complete index](HOPE-0--HOPE-index.md).
 
+## Renderer decision
+
+[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
+desktop, mobile and browser applications and hug studio. Semantic HTML
+remains first-class for websites, docs and progressive enhancement.
+
 ## Two commitments
 
 **[Human-reviewable software](HOPE-301--Human-Reviewable-Software.md)**

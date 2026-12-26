@@ -10,14 +10,18 @@
 | Created: | 25-Dec-2026 |
 | Updated: | 25-Dec-2026 |
 
+## Renderer decision
+
+[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
+desktop, mobile and browser applications and hug studio. Semantic HTML
+remains first-class for websites, docs and progressive enhancement.
+
 ## One application, two first-class interfaces
 
 Developers can run both an application and [hug studio](HOPE-313--Visual-Interface-Authoring.md)
-in a native desktop window or in a browser. Native means real desktop
-widgets with independent rendering, keyboard navigation and platform
+in a native desktop window or in a browser. Native means an installed interface with independent rendering, keyboard navigation and platform
 accessibility. It must work without a browser, HTML rendering, JavaScript
-or a WebView. The browser experience retains ordinary forms and links
-without mandatory scripting.
+or a WebView. Websites retain ordinary forms and links without mandatory scripting.
 
 Try the same untouched Python function in both environments.
 
@@ -41,7 +45,7 @@ continue to select the browser. Reject an explicit `--native` in
 combination with these browser options before importing the project.
 Decorators and the meaning of explicit registrations stay unchanged.
 
-Install `hug[native]` for desktop applications or `hug[native,studio]`
+During migration install `hug[native]` for desktop applications or `hug[native,studio]`
 for the editor. Keep the base wheel independent of Qt for CLI, web and
 server users. Missing desktop dependencies or a missing display should
 produce a direct explanation of the install and browser choices.

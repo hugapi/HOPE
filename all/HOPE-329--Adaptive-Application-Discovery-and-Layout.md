@@ -10,6 +10,12 @@
 | Created: | 25-Dec-2026 |
 | Updated: | 25-Dec-2026 |
 
+## Renderer decision
+
+[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
+desktop, mobile and browser applications and hug studio. Semantic HTML
+remains first-class for websites, docs and progressive enhancement.
+
 ## Open the application
 
 This foundational requirement comes from the first private beta walkthrough.

@@ -15,6 +15,12 @@ It follows [Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md).
 A person who has never installed the editor should be able to run, test
 and change the resulting Python.
 
+## Renderer decision
+
+[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
+desktop, mobile and browser applications and hug studio. Semantic HTML
+remains first-class for websites, docs and progressive enhancement.
+
 ## From functions to a working page
 
 Open a module containing ordinary shipping and packing functions. Select

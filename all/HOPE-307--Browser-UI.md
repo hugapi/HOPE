@@ -12,6 +12,12 @@
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
+## Renderer decision
+
+[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
+desktop, mobile and browser applications and hug studio. Semantic HTML
+remains first-class for websites, docs and progressive enhancement.
+
 ## Give a function a usable screen
 
 Run `hug web calculate_shipping` against the [plain function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes).
