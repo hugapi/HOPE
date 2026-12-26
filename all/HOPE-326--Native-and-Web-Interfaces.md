@@ -95,3 +95,5 @@ explicit trusted run may load project code.
 4. Verify platform installs, startup, responsiveness during slow work,
    shutdown, accessibility and packaging costs. Record omissions for
    each interface. A headless test does not prove desktop usability.
+
+[Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.

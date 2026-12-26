@@ -270,3 +270,5 @@ without inheriting historical outputs.
 [HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.
 
 [HOPE 327](HOPE-327--First-Class-Examples.md) shares reviewed examples across tools, renderers and tests.
+
+[Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.

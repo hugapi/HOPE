@@ -181,3 +181,5 @@ Show origin and eligibility, let a developer load a reviewed example into
 a draft stub without running it, and repair stale cases with the same
 diff, conflict detection and undo as other edits. Keep simulated results
 separate from explicit disposable runs.
+
+[Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.

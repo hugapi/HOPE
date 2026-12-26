@@ -38,7 +38,7 @@ Python function a bare name selects.
 
 ### Scan without running the project
 
-1. Use the current directory as the root. Do not walk up to a repository
+1. Use the current directory as the root. For local scans, do not walk up to a repository
    parent or search installed packages. Skip hidden entries, virtual
    environments identified by `pyvenv.cfg`, `__pycache__`, `node_modules`,
    `build` and `dist`. Do not follow symlinks in a scan.
@@ -81,7 +81,7 @@ are ambiguous even with a path. Ask the author to give them distinct names.
 Mark unresolved annotations or computed defaults as unknown. Redact default
 expressions except supported public scalar defaults. Never call `eval`.
 
-`ui`, `run`, `serve`, `dev`, `test` and explicit `inspect --runtime`
+`ui`, `web`, `run`, `serve`, `dev`, `test` and explicit `inspect --runtime`
 execute trusted project code. Importing even
 one file can run top-level statements, package initializers, decorators and
 transitive imports. Say this in help. Load package files by qualified name
@@ -115,7 +115,8 @@ that inspection, ambiguity and picker cancellation never create the marker.
 Check that an explicit target still works, relative imports resolve, and
 adding a second match invalidates a previously unique lookup.
 
-**Later experiment.** Try an explicit installed-module selector for library
-functions such as `math.sqrt`. A dotted typo should never cause a surprise
-import. Defer installed packages, class construction and automatic project-wide
-serving until the local workflow proves useful.
+**Existing libraries are foundational.** Follow [HOPE 328](HOPE-328--Using-Existing-Python-Libraries.md)
+for explicit catalog roots, public aliases, standard library and installed
+package selection. Preserve local file semantics and source-only browsing.
+Never load a module just because its name resembles a missing target.
+Automatic project-wide serving and class construction remain out of scope.
