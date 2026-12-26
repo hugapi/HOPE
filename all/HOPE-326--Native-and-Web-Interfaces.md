@@ -97,3 +97,5 @@ explicit trusted run may load project code.
    each interface. A headless test does not prove desktop usability.
 
 [Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.
+
+[Adaptive application discovery and layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) is foundational for private beta 1. Use the same import-free project model and preserve authored access boundaries across both applications and both studio hosts.

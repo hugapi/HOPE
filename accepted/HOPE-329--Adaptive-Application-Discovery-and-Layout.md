@@ -1,0 +1,1 @@
+../all/HOPE-329--Adaptive-Application-Discovery-and-Layout.md

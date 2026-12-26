@@ -112,3 +112,5 @@ application runs without the editor.
    Verify back navigation, keyboard use, denial, stale selections, no
    sibling publication and reviewed reuse in a clean application.
    Measure cold and repeated searches in real trees.
+
+[Adaptive application discovery and layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) is foundational for private beta 1. Use the same import-free project model and preserve authored access boundaries across both applications and both studio hosts.

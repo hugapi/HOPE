@@ -1,0 +1,95 @@
+# HOPE 329 -- Adaptive Application Discovery and Layout
+
+| | |
+| --- | --- |
+| HOPE: | 329 |
+| Title: | Adaptive Application Discovery and Layout |
+| Author(s): | Timothy Crosley |
+| Status: | Accepted |
+| Type: | Standards Track |
+| Created: | 25-Dec-2026 |
+| Updated: | 25-Dec-2026 |
+
+## Open the application
+
+This foundational requirement comes from the first private beta walkthrough.
+Adding a function should still let a developer run the file without writing
+an application shell or choosing a function in the terminal. Start with
+this ordinary `file.py`.
+
+```python
+def calculate_shipping(weight: float, international: bool = False):
+    """Calculate the cost of shipping a package."""
+    return weight * (4.50 if international else 1.25)
+
+
+def sum(number1: int, number2: int) -> int:
+    """Adds 2 numbers together"""
+    return number1 + number2
+```
+
+`hug ui .` opens one native window. `hug web .` opens one local browser
+application. Both forms appear immediately when they fit. Submit 10 in
+Weight, then 12 and 8 in Sum. The answers 12.5 and 20 and the inputs
+remain available together. Turn on International and submit again.
+The price changes to 45 and the sum remains 20. Reflow, navigation
+and filtering preserve drafts, results, validation state and focus
+within the session. No generated Python or mandatory configuration.
+
+## One description, four hosts
+
+Discovery produces an ordered tree of groups, identities, provenance,
+signatures, summaries, field and result evidence, eligibility and reasons.
+Use project-relative paths and qualified names. Library identities also
+distinguish selected roots and export paths. Never rely on position or
+a bare label. Preserve explicit group and registration boundaries.
+
+Use a shared deterministic layout decision. One tool gets a form. Small
+sets can stack or share a responsive grid. Consider control complexity,
+description length, relationships, available space, explicit preferences
+and hierarchy. Related groups may use tabs. Larger sets need searchable,
+collapsible navigation with breadcrumbs, keyboard traversal and a visible
+current selection. Explain which settings and facts determined the layout.
+
+Apply this to files, directories, modules, packages and API groups.
+Traverse large trees lazily. Search names, paths, signatures and docs.
+Show distinct paths for collisions, identify re-exports and explain
+unsupported functions. Retain direct selection. AI, favorites and usage
+history must remain optional.
+
+## Authority and effects
+
+Static discovery, search, editing and previews never import a project or
+run a handler. Starting a trusted app can import its selected code. Never
+import a whole tree to populate navigation. Keep unfamiliar modules behind
+explicit trust. Recheck identities and bindings at runtime. Authored pages,
+providers, exposure, access and publication choices take precedence.
+Private names remain excluded. Never detach a guarded action from its
+provider. Discovery grants no authority and publishes no API or route
+per callable. Require deliberate submission and isolate session state.
+Never repeat effects on resize, navigation, recovery or refresh.
+
+## Edit the same application
+
+`hug design .` and `hug design --web .` start with the same generated
+overview. Drill into project, package, module, function, input and result
+by pointer or keyboard. Preview changes without running code. Show
+inherited defaults and their origin. Override layout, grouping, order and
+visibility and reset to automatic. Hiding an item does not change access.
+Keep existing form settings. Save minimal, reviewed TOML separately from
+ordinary Python. Show exact diffs, detect conflicts and support undo,
+recovery and reopening. New eligible functions join automatic groups
+without erasing prior choices.
+
+## Private beta acceptance
+
+1. Verify both forms in both application hosts after success, invalid
+   input, switching and resizing. Compare saved changes, undo and reset
+   from both editors. Check that the Python bytes are untouched.
+2. Use a nested fixture with name collisions, a re-export, an unsupported
+   callable, a protected route and an import sentinel. Demonstrate lazy
+   browsing, keyboard search, deliberate invocation, denial and per-level
+   overrides across all four hosts. Check stale edits.
+3. Deliver matched packages through the existing private beta updater.
+   Retain personal edits and the previous working pair. Measure cold
+   discovery and navigation separately from application imports.

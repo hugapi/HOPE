@@ -120,3 +120,5 @@ for explicit catalog roots, public aliases, standard library and installed
 package selection. Preserve local file semantics and source-only browsing.
 Never load a module just because its name resembles a missing target.
 Automatic project-wide serving and class construction remain out of scope.
+
+[Adaptive application discovery and layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) is foundational for private beta 1. Use the same import-free project model and preserve authored access boundaries across both applications and both studio hosts.

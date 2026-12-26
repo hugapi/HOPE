@@ -59,6 +59,7 @@ remain available alongside their Hug 3 decisions.
 | 326 | [Native and Web Interfaces](HOPE-326--Native-and-Web-Interfaces.md) | Standards Track | Accepted |
 | 327 | [First-Class Examples](HOPE-327--First-Class-Examples.md) | Standards Track | Accepted |
 | 328 | [Using Existing Python Libraries](HOPE-328--Using-Existing-Python-Libraries.md) | Standards Track | Accepted |
+| 329 | [Adaptive Application Discovery and Layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) | Standards Track | Accepted |
 
 ## Earlier decisions, guidance and process
 

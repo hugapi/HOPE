@@ -272,3 +272,5 @@ without inheriting historical outputs.
 [HOPE 327](HOPE-327--First-Class-Examples.md) shares reviewed examples across tools, renderers and tests.
 
 [Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.
+
+[Adaptive application discovery and layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) is foundational for private beta 1. Use the same import-free project model and preserve authored access boundaries across both applications and both studio hosts.
