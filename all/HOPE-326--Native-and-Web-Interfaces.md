@@ -8,22 +8,19 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 25-Dec-2026 |
-
-## Renderer decision
-
-[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
-desktop, mobile and browser applications and hug studio. Semantic HTML
-remains first-class for websites, docs and progressive enhancement.
+| Updated: | 26-Dec-2026 |
 
 ## One application, two first-class interfaces
 
 Developers can run both an application and [hug studio](HOPE-313--Visual-Interface-Authoring.md)
-in a native desktop window or in a browser. Native means an installed interface with independent rendering, keyboard navigation and platform
+in a native desktop window or in a browser. Native means an installed
+interface with independent rendering, keyboard navigation and platform
 accessibility. It must work without a browser, HTML rendering, JavaScript
 or a WebView. Websites retain ordinary forms and links without mandatory scripting.
 
-Try the same untouched Python function in both environments.
+Start with one command and one ordinary Python file. A developer
+chooses an interface without first choosing an editor, build system or
+server. These are independent ways to use the same function.
 
 ```sh
 hug ui calculate_shipping
@@ -31,6 +28,14 @@ hug web calculate_shipping
 hug design calculate_shipping
 hug design --web calculate_shipping
 ```
+
+Follow [Progressive Complexity](HOPE-331--Progressive-Complexity.md)
+with the unannotated greeting. Enter `007` and preserve the leading
+zeroes. Add a defaulted repeat count, then a second function and open
+the directory. A saved label override for the first function must
+survive adding the second. Reset the label from the other studio host
+and check that both apps again use the current inferred label. The
+Python file is unchanged by both presentation edits.
 
 Use the same four commands with an application file such as `board.py`.
 The studio host and the application renderer are independent choices.
@@ -45,9 +50,11 @@ continue to select the browser. Reject an explicit `--native` in
 combination with these browser options before importing the project.
 Decorators and the meaning of explicit registrations stay unchanged.
 
-During migration install `hug[native]` for desktop applications or `hug[native,studio]`
-for the editor. Keep the base wheel independent of Qt for CLI, web and
-server users. Missing desktop dependencies or a missing display should
+During migration the Qt host uses `hug[native]` for desktop applications
+or `hug[native,studio]` for the editor. Follow the
+[Flutter packaging decision](HOPE-330--Flutter-Application-Rendering.md)
+for replacement hosts. CLI and server use must not pull in a desktop
+toolkit. Missing desktop dependencies or a missing display should
 produce a direct explanation of the install and browser choices.
 Use the same explicit backend at the editor handoff so a version mismatch
 cannot change the interface.
@@ -77,6 +84,15 @@ connections. Preserve unrelated drafts. A reset clears stale errors.
 A failed refresh cannot replay a write. Do not translate arbitrary CSS,
 HTML, templates or JavaScript into native code.
 
+Test [First-Class Invariants](HOPE-332--First-Class-Invariants.md)
+across hosts with the same disposable log. Open one entry in a desktop
+window and in a browser under the same authorized account. Save the
+desktop correction. The older browser submission must fail against the
+current revision, even if its local check passed. Reverse the hosts
+and repeat the [storage checks](HOPE-312--Application-Storage.md#when-an-append-only-log-needs-corrections).
+If a host cannot preserve the revision or scope, explain why saving is
+unavailable before the user invests in a draft.
+
 Use the same [authoring](HOPE-325--Application-Authoring.md) plans, exact
 diffs, conflicts, undo and recovery in both studio interfaces. Switching
 editor or application surface must not fork the user's Python or create
@@ -100,6 +116,8 @@ explicit trusted run may load project code.
    shutdown, accessibility and packaging costs. Record omissions for
    each interface. A headless test does not prove desktop usability.
 
-[Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.
-
-[Adaptive application discovery and layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) is foundational for private beta 1. Use the same import-free project model and preserve authored access boundaries across both applications and both studio hosts.
+For [library targets](HOPE-328--Using-Existing-Python-Libraries.md) and
+[project browsing](HOPE-329--Adaptive-Application-Discovery-and-Layout.md),
+check all four hosts against the same import-free catalog. Review the
+selected callable and input evidence before trusted use. Preserve authored
+access boundaries and leave dependencies read-only.

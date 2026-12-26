@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 ## One application across device sizes
 
@@ -24,6 +24,13 @@ They own their data, corrections, validation, permissions and presentation
 decisions. hug owns the Dart, platform runners, build tools and adapters.
 A normal project needs no Flutter SDK, Dart source, generated application
 shell or editor metadata to use a prebuilt runtime.
+
+Follow [Progressive Complexity](HOPE-331--Progressive-Complexity.md)
+through a change of screen size. Open two independent tools side by side.
+Narrow the window until they stack, add a label to one and widen it again.
+Keep both drafts and their separate results. Remove the label override
+and verify that the layout still adapts. A desktop author need not design
+a phone layout or accept a device permission to reach this point.
 
 ## Commands and boundaries
 
@@ -57,6 +64,24 @@ downgrading access checks or invoking a second handler.
 - Keep studio edits reviewable under [HOPE 325](HOPE-325--Application-Authoring.md).
   Use the same inspection, exact diff, save, stale check, undo and recovery
   on all hosts. Keep application releases independent of studio.
+
+## Which side enforces a rule?
+
+Apply [First-Class Invariants](HOPE-332--First-Class-Invariants.md) in
+the trusted runtime. Flutter can explain a rule and offer immediate
+feedback. Repeat the submission without its widget checks. For a bound
+nonnegative weight, reject a negative value with zero handler calls.
+With an output guarantee, suppress a negative quote after one call and
+show an application failure. A presentation change cannot move either
+check into Dart alone.
+
+Exercise a log correction across backgrounding and resume. Change the
+entry from a second session while the first is suspended. On return,
+recheck access and the current revision before commit. A stale draft
+cannot overwrite the change. Losing access retires the protected view.
+For a committed correction followed by a failed history refresh, resume
+and retry the read only. Reopen and verify that exactly the intended
+note changed, preserving the scoped identity, timestamp and entry count.
 
 ## Evidence
 

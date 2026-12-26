@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -19,6 +19,15 @@ environment. Start with a release-mode Rust executable that runs
 `hug --help` without Python and a matching extension that performs a
 version handshake in the selected interpreter. Include type information
 and ordinary Python imports for the optional authoring API.
+
+Test the [first steps](HOPE-331--Progressive-Complexity.md) in a fresh
+environment with no IDE, project scaffold or test generator. Inspect
+a file containing only the unannotated greeting offline. With the
+selected renderer installed, open the named function and submit `Ada`.
+Expect `Hello Ada`. If the renderer is absent, give a precise install command
+before importing the application. Keep other installed commands working.
+Verify that adding optional testing support leaves the function, ordinary
+test selection and application startup behavior unchanged.
 
 Measure a combined wheel against a single user install resolving separate
 version-matched binary and extension distributions. Confirm the build

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -191,3 +191,25 @@ separate from explicit disposable runs.
 [Using existing libraries](HOPE-328--Using-Existing-Python-Libraries.md) is foundational. Browse public modules without importing them. Review the selected callable and input evidence before trusted use. Keep dependencies read-only.
 
 [Adaptive application discovery and layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) is foundational for private beta 1. Use the same import-free project model and preserve authored access boundaries across both applications and both studio hosts.
+
+## First edit before composition
+
+Exercise [Progressive Complexity](HOPE-331--Progressive-Complexity.md)
+in both hosts. Open `greeting(name)` by name with no annotations, settings,
+generated stub or page. Show an inert text control, its provisional
+origin and unknown Python type. Change just its label. Review one override,
+save, reopen elsewhere, then add a second input in Python. It should
+appear automatically. Refuse a stale save against the older preview.
+
+Reset the label to its inherited value. Remove only the owned override
+and any now-empty table it introduced. Remove an editor-created file
+only when ownership is known and no other content would be lost. Keep
+comments, unrelated bytes and unfamiliar settings intact. Offer exact
+undo and show the effective label after reset.
+
+For [each rule](HOPE-332--First-Class-Invariants.md) show its source,
+scope, phase and enforcement per adapter including direct Python. Mark
+hints, unsupported representations and unchecked behavior distinctly.
+An opaque predicate stays inert on open. Offer navigation to its source
+without translating it into a second validation rule. A broken output
+promise must never put the user into a loop correcting valid input.

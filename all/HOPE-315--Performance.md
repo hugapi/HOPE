@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -38,8 +38,8 @@ index. Report cold filesystem and repeated in-process numbers separately.
 | Inspect a named function | Launch to correct report and exit, 100 files of 100 lines | p95 ≤ 25 ms |
 | Large project discovery | Launch to report and exit, 10,000 files of 100 lines | p95 ≤ 500 ms |
 | CLI invocation | Launch to correct Python result and exit | p95 ≤ 75 ms |
-| Open the UI | Launch to first complete usable form over loopback | p95 ≤ 150 ms |
-| First result | Same launch through a token-bearing POST and correct rendered answer | p95 ≤ 200 ms |
+| Open the HTML form | Launch to first complete usable form over loopback | p95 ≤ 150 ms |
+| First HTML result | Same launch through a token-bearing POST and correct rendered answer | p95 ≤ 200 ms |
 | Edit and reload | Atomic source save to first response proving the new default | p95 ≤ 250 ms |
 | Warm JSON request | Loopback POST to complete validated Python result at 1,000 requests/s, single worker | p99 ≤ 2 ms |
 | Warm form submission | Same load with session, CSRF, Python and HTML rendering | p99 ≤ 5 ms |
@@ -47,9 +47,17 @@ index. Report cold filesystem and repeated in-process numbers separately.
 Use at least 100 launches per startup case. For reload, alternate two
 observable defaults over 100 saves so a stale response cannot pass. Exclude
 browser launch from protocol measurements. Separately report first visible
-form and first keyboard interaction in a real browser. Keep baseline forms
+form and first keyboard interaction in a real browser. Keep baseline HTML forms
 usable with zero required JavaScript. Report install time in a clean environment
 and first result from an empty directory alongside the protocol timings.
+
+Measure the [progression](HOPE-331--Progressive-Complexity.md) in a
+separate series. Start with the plain greeting. Add a defaulted integer,
+then one bound on it, then a second independent tool. At each step record
+the time to accept input and show a correct result in each application
+host. Record imports, plans built and application files the developer had
+to maintain. Remove the second tool and repeat. Investigate any unrelated
+startup work, such as opening a database for a stateless function.
 
 ### Measure availability during each edit
 
@@ -76,7 +84,16 @@ For HTML, acquire a real session and token and verify the displayed result.
 | Async function awaiting a controlled 10 ms delay | Can unrelated requests progress during a wait? |
 | CPU-bound Python, one and multiple workers | Where does interpreter or process capacity limit throughput? |
 | Paginated board, SQLite reads and writes | What happens when storage dominates? |
+| Two corrections from one revision | What does enforcing a transition under contention cost? |
 | Large streamed output and slow clients | Are buffers bounded and resources released on disconnect? |
+
+For the correction workload, record committed and refused latency
+separately. Require [the same invariant](HOPE-332--First-Class-Invariants.md)
+in every candidate. Two valid contenders in the same scope produce one
+commit and one stale refusal. Verify the winning content, original
+identity and timestamp, unchanged count and untouched neighboring rows.
+Discard a timing as evidence of speed if these checks fail. Report the
+failure with the run. Count refresh attempts separately from writer calls.
 
 Warm for 10 seconds. Run for 60 seconds per offered load. Schedule requests
 at a fixed rate and measure from intended send time to completion so stalls

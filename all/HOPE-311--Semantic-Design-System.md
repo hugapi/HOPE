@@ -8,15 +8,9 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
-
-## Renderer decision
-
-[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
-desktop, mobile and browser applications and hug studio. Semantic HTML
-remains first-class for websites, docs and progressive enhancement.
 
 ## A useful default for every state
 
@@ -55,12 +49,19 @@ error behavior. The [type mapping](HOPE-305--Python-Type-Mapping.md) still
 uses `str`. CLI and HTTP ignore the presentation hint. A separate page can
 supply the same customization without importing Hug into the business module.
 
-Use native controls, visible labels, a logical heading hierarchy, table
-headers and a visible focus indicator. Keep DOM and reading order consistent.
-Allow rows to wrap. Scope default styles to the Hug component root and expose
-CSS custom properties for spacing, colors and type. Respect reduced motion
-and high contrast settings. Ship local assets. Require no font service,
-build step or JavaScript for baseline rendering.
+Use visible labels, a logical heading hierarchy, table headers and a visible
+focus indicator. Align keyboard and reading order. Allow rows to wrap.
+Respect reduced motion and high contrast. Ship local assets.
+[Flutter applications](HOPE-330--Flutter-Application-Rendering.md) expose
+these relationships to platform accessibility services. In HTML use
+semantic controls and scope CSS properties for spacing, colors and type to
+the component root. The HTML baseline needs no build step or JavaScript.
+
+An author can change a single label without taking ownership of the whole
+form. Test [Progressive Complexity](HOPE-331--Progressive-Complexity.md)
+by adding a hint, changing one control and then removing the hint. Keep the
+control choice and recover any current inferred hint. A new Python parameter
+must still appear without editing a copied field list.
 
 ## Application identity and navigation
 
@@ -99,6 +100,10 @@ associate an error with its field and hear a successful save once. Turn off
 CSS and scripts and submit again. Override the primary color and replace
 a single control. The submitted arguments and the CLI help must stay identical.
 
-## Native and web parity
-
-[HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.
+On [each interface](HOPE-326--Native-and-Web-Interfaces.md), use
+[First-Class Invariants](HOPE-332--First-Class-Invariants.md) to check
+the message heard after correcting a log entry. Distinguish a stale
+edit from a saved correction whose history failed to load. In the latter
+case label the next action “Refresh history”. Activate it by keyboard and
+verify the reader runs alone. Neither a disabled control nor a warning
+color enforces the rule.

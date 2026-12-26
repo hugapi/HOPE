@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 ## Renderer decision
 
@@ -19,9 +19,15 @@ remains first-class for websites, docs and progressive enhancement.
 ## Open the application
 
 This foundational requirement comes from the first private beta walkthrough.
-Adding a function should still let a developer run the file without writing
-an application shell or choosing a function in the terminal. Start with
-this ordinary `file.py`.
+Start with the [unannotated greeting](HOPE-331--Progressive-Complexity.md).
+`hug ui greeting` or `hug web greeting` deliberately selects that ordinary
+local function for raw text. The catalog keeps the annotation unknown.
+Opening the directory must not silently opt every unannotated helper
+into that mode. Explain how to select a function by name or add a type.
+
+Once a file has several eligible tools, let the developer run it without
+writing an application shell or choosing a function in the terminal.
+For example, save these two functions in `file.py`.
 
 ```python
 def calculate_shipping(weight: float, international: bool = False):
@@ -50,7 +56,7 @@ Use project-relative paths and qualified names. Library identities also
 distinguish selected roots and export paths. Never rely on position or
 a bare label. Preserve explicit group and registration boundaries.
 
-Use a shared deterministic layout decision. One tool gets a form. Small
+Use a shared deterministic layout decision. One eligible tool gets a form. Small
 sets can stack or share a responsive grid. Consider control complexity,
 description length, relationships, available space, explicit preferences
 and hierarchy. Related groups may use tabs. Larger sets need searchable,
@@ -74,6 +80,12 @@ Private names remain excluded. Never detach a guarded action from its
 provider. Discovery grants no authority and publishes no API or route
 per callable. Require deliberate submission and isolate session state.
 Never repeat effects on resize, navigation, recovery or refresh.
+
+An example can explain an input. A declared [invariant](HOPE-332--First-Class-Invariants.md)
+can explain a rule. Neither makes a helper an application action. Never
+generate inputs or invoke checks to choose layouts, rank tools or fill
+empty states. Keep test helpers out of automatic navigation when they
+are declared solely for testing.
 
 ## Edit the same application
 
@@ -99,3 +111,8 @@ without erasing prior choices.
 3. Deliver matched packages through the existing private beta updater.
    Retain personal edits and the previous working pair. Measure cold
    discovery and navigation separately from application imports.
+4. Add the unannotated greeting to the two-tool file. Keep the typed
+   tools usable and the raw-text option explicit. Submit `007` through
+   the named launch and check for `Hello 007`. Add `name: str` and
+   reopen. The newly eligible form can join automatic layout without
+   creating an endpoint or calling any of the three functions.

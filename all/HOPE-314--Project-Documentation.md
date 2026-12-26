@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -39,7 +39,15 @@ runs examples or publishes files.
 
 ## A project can start with one file
 
-Take this fixture, then remove everything except `file.py` and try again.
+Start with the unannotated `greeting(name)` from
+[Progressive Complexity](HOPE-331--Progressive-Complexity.md). Show that
+the form offers text and that the Python type is unspecified. Add a
+docstring and see it in the reference without configuring a site. Add
+`times: int = 1` and confirm the original one-argument example still
+works. A guide, a README and a theme can each wait until needed.
+
+Grow the project to this fixture, then remove everything except `file.py`
+and verify its reference still builds at the same address.
 
 ```text
 README.md
@@ -70,6 +78,21 @@ file.py
    output. Escape raw HTML, reject executable links, omit source bodies and
    redact sensitive defaults. Never copy the source tree. Public names alone
    cannot establish publication intent. Review the export before sharing it.
+
+## Explain the limits of the evidence
+
+Keep a worked example distinct from a public
+[invariant](HOPE-332--First-Class-Invariants.md). A quote for ten units
+does not imply a minimum weight. Show the minimum only when the author
+declares it. Give its scope and enforcement point when known. An opaque
+check inside a handler stays unresolved. Never evaluate predicates,
+access providers or storage queries to complete the reference.
+
+Change only the declared minimum and rebuild. The public field guidance
+must change without rewriting the example's expected price. Report an
+incompatible example for review when the conflict can be determined
+statically. Check that the export and search index contain neither
+private rule inputs nor rejected values from a live session.
 
 ## Configuration should explain itself
 

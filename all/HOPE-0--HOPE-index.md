@@ -8,11 +8,13 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 13-May-2019 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 | In force: | Yes |
 
 Start with the **[Hug 3 roadmap](HOPE-300--Hug-3-Roadmap.md)**, then read
-[Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md) and [Public Data Contracts](HOPE-317--Public-Data-Contracts.md).
+[Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md), [Progressive Complexity](HOPE-331--Progressive-Complexity.md),
+[First-Class Invariants](HOPE-332--First-Class-Invariants.md)
+and [Public Data Contracts](HOPE-317--Public-Data-Contracts.md).
 The [source review](Prior-Art.md) and [research notes](Research-Development-Practices.md)
 explain the design choices.
 
@@ -61,6 +63,8 @@ remain available alongside their Hug 3 decisions.
 | 328 | [Using Existing Python Libraries](HOPE-328--Using-Existing-Python-Libraries.md) | Standards Track | Accepted |
 | 329 | [Adaptive Application Discovery and Layout](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) | Standards Track | Accepted |
 | 330 | [Flutter Application Rendering](HOPE-330--Flutter-Application-Rendering.md) | Standards Track | Accepted |
+| 331 | [Progressive Complexity](HOPE-331--Progressive-Complexity.md) | Informational | Accepted |
+| 332 | [First-Class Invariants](HOPE-332--First-Class-Invariants.md) | Standards Track | Accepted |
 
 ## Earlier decisions, guidance and process
 

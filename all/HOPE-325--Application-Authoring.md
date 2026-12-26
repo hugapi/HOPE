@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 This is the shared application contract for [hug studio](HOPE-313--Visual-Interface-Authoring.md).
 It follows [Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md).
@@ -165,3 +165,22 @@ A request to run locally grants no permission to deploy.
 ## Native and web parity
 
 [HOPE 326](HOPE-326--Native-and-Web-Interfaces.md) requires both native desktop and browser interfaces for applications and hug studio. Share application decisions and verify each renderer independently.
+
+## Review the smallest change
+
+Apply [Progressive Complexity](HOPE-331--Progressive-Complexity.md)
+to both directions of authoring. Show the smallest Python or TOML diff
+that achieves the change. A caption needs no function stub. A reusable
+function needs no route. A form needs no stored record. Separate display
+review from consent to changes in access, persistence and effects. Do
+not ask again about unchanged choices or infer any of them from layout.
+
+Follow [First-Class Invariants](HOPE-332--First-Class-Invariants.md)
+through a fictional log. Add a reader beside a writer, then link refresh.
+Show which declarations constrain the edit and which checks actually run.
+Verify a correction keeps identity and count, leaves unrelated rows alone
+and rolls back on a failed state check. Report a committed write and a
+failed read separately. Retry only the read. If exploring a shorter
+failing sequence, require reviewed isolation and reset for each replay.
+Redact the reproducer and confirm the expectation independently before
+saving an example.

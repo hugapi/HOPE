@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -46,6 +46,16 @@ writer lets a blank message reach storage. Distinguish plain text,
 record fields. Treat missing validation evidence for those inputs as
 unknown. Compare structured declarations without interpreting help text
 or invoking validators.
+
+When `greeting(name)` gains `name: str`, report the declaration change
+even though both local forms send text. Conversely, changing the
+[shipping rule](HOPE-332--First-Class-Invariants.md) from `weight >= 0`
+to `weight > 0` excludes zero without changing the float type. Identify
+all affected bindings, defaults and examples that rely on zero.
+Compare direct Python enforcement separately
+when explicitly declared. Verify the difference with a zero-weight
+fixture. An unchanged opaque predicate reference cannot establish
+equivalent behavior.
 
 For a standalone `hug.File` input, report changes to the byte limit
 separately from the optional MIME hint. The byte limit applies during

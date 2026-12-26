@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -26,6 +26,17 @@ response bodies, private fields and credentials. Keep export off unless
 explicitly configured. Optional tracing follows OpenTelemetry conventions.
 Local reports need no external collector. Measure cost with profiling
 disabled, enabled locally and exporting.
+
+Profiling observes the selected workload. Starting a profile must never
+submit a form, replay a write or generate test traffic. When profiling an
+explicit [invariant check](HOPE-332--First-Class-Invariants.md), separate
+input generation, reset and shrinking from application time. Count
+attempted cases and actual calls separately. Count zero calls for a
+pre-dispatch rejection. Count one for an input error raised by the
+handler or a failed result check. A failed
+refresh after a committed write belongs to the reader. Verify that enabling local
+profiling on a fixed run preserves the invocation count and excludes
+counterexample values and replay data from traces.
 
 ## Test capacity under failure
 

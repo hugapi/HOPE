@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -101,6 +101,16 @@ An authored registration is its own deliberate publication decision.
    require an explicit provider or Python default. Reject client attempts
    to supply it. A public input such as email can populate a private stored
    field. Never echo secrets through errors, traces or inspection.
+
+## Corrections respect the same boundary
+
+A [rule](HOPE-332--First-Class-Invariants.md) may involve a public
+quantity and a private stock count. Let the application report
+“Choose a smaller quantity” on the public input. Never generate the
+limit, private field name or current stock from that comparison in a
+schema, client check, preview or error. Check both a rejected submission
+and its inspection report for the private marker. Recheck availability
+at the write boundary when it can change.
 
 ## Review an expansion
 

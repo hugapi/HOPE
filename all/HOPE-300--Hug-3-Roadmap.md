@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Can someone who knows Python build a useful tool over lunch, then change it tomorrow
 without asking an AI or searching for a tutorial? Start with a smaller test. After
@@ -25,10 +25,19 @@ their evidence gates. See the [complete index](HOPE-0--HOPE-index.md).
 desktop, mobile and browser applications and hug studio. Semantic HTML
 remains first-class for websites, docs and progressive enhancement.
 
-## Two commitments
+## Foundational commitments
+
+**[Progressive Complexity](HOPE-331--Progressive-Complexity.md)** starts
+before shipping. Try an untyped greeting by name. Every new concept must
+earn its place through a useful next change that leaves simpler paths open.
+
+**[First-Class Invariants](HOPE-332--First-Class-Invariants.md)** gives
+one rule a traceable meaning across interfaces. Test zero weight, a refused
+negative weight and a broken quote independently. Verify a correction
+against a concurrent writer before claiming support for state rules.
 
 **[Human-reviewable software](HOPE-301--Human-Reviewable-Software.md)**
-is the foundational design principle. Keep application decisions in plain
+guides how we review both decisions. Keep application decisions in plain
 sight. Review permissions, data flow and side effects from the application
 diff. Make every inference explainable. Apply this test to every HOPE.
 
@@ -76,6 +85,11 @@ For Hug 3, the decisions below and the linked specifications take precedence ove
 | Retries and timeouts (9) | Require an operation-specific policy. Never implicitly replay a write. |
 | Prefixes and suffixes (10) | Start with explicit route bindings. Add expansion only for a demonstrated need and show the final names in inspection. |
 | The Zen of Hug (20) | Test simplicity with a first result, a second edit and a failure someone can diagnose unaided. |
+
+HOPEs 0 and 1 govern indexing and process. HOPEs 8 and 11 retain their
+style and conduct roles. No historical proposal mandates a hug 3 runtime
+dependency. An annotation can refine a working local tool. A default can
+never weaken a rule, and a retry needs explicit authority even in tests.
 
 ## The first five minutes
 

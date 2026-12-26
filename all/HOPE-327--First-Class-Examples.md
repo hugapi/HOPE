@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 ## Write the example where the decision lives
 
@@ -30,7 +30,9 @@ def calculate_shipping(weight: float, international: bool = False):
     return weight * (4.50 if international else 1.25)
 ```
 
-For named cases, including a real business rule, add explicit examples.
+Use a named example when a particular input matters to the reader.
+The following cases belong to `quote`, which adds a negative-weight
+check to `calculate_shipping`.
 
 ```python
 import hug
@@ -50,6 +52,21 @@ can prepare a screen, even for a stub. It grants no permission to invoke
 anything. Missing expectation, expected None, zero, false, an empty string
 and an expected exception are distinct. An exception type never authorizes
 showing an exception message or traceback to a client.
+
+## One case and a general rule answer different questions
+
+“International shipping for weight 10 costs 45” gives one independent
+answer. It cannot establish a rate, a minimum charge or the treatment of
+every other weight. A [first-class invariant](HOPE-332--First-Class-Invariants.md)
+states a separate rule over an explicitly chosen domain. For example, a
+developer might require all accepted quotes to be nonnegative. A price
+of 46 for this parcel would satisfy that rule and still fail the example.
+Keep both results visible. Never infer either assertion from the other.
+
+Following [Progressive Complexity](HOPE-331--Progressive-Complexity.md),
+let someone try a function before writing any case. Passing `"007"`
+to a named greeting as raw text conveys no type evidence. Adding a
+reviewed example cannot turn the function into a numeric interface.
 
 ## One description, different uses
 
@@ -102,7 +119,10 @@ returning rejected literals. Revalidate after the signature or file changes.
 ## Test an expectation independently
 
 `hug test TARGET` is a trusted execution boundary. Run selected assertions
-once, report failures and skip input-only cases. With
+once, report failures and skip input-only cases. Use
+`hug test TARGET --example NAME_OR_ID` to select a particular supported
+case, including a companion assertion. Do not generate additional cases,
+infer permission to retry, or treat every named case as an invariant. With
 [interface fixtures](HOPE-320--Cross-Interface-Testing.md), explicitly
 choose adapters, authorize effects, provision disposable resources and
 reset between adapters. Derive inputs only where binding is unambiguous.
@@ -119,8 +139,12 @@ expectations and observed results. To run one case, review the target,
 trust, adapters, authority, disposable resources, reset and disclosure.
 Redact output by default. No automatic retention of inputs or results.
 
-Capture selected safe inputs as a proposed regression. Review an independent
-expectation before saving. Create, edit, repair and remove companion cases
+Capture selected safe inputs as a proposed regression. A reduced failing
+input from an authorized invariant run is a candidate only. Show its
+origin, reject private data and keep the invariant intact. Require an
+independently supplied expectation before saving an assertion. Otherwise
+save only as an explicitly chosen input-only case. Never copy a failing
+output into the expected value. Create, edit, repair and remove companion cases
 by id with an exact diff, explicit save, source and companion preconditions,
 grouped undo, recovery and source refresh. Keep Python examples in Python.
 Apply the same rules to future composed states such as a filtered list
@@ -135,3 +159,6 @@ inert discovery and loading. Change a price without changing the expected
 answer and see the test fail. Rename weight and repair the stale example.
 Verify stale writes, no secret disclosure, deliberate test selection,
 reset between adapters and the stub-to-implementation workflow.
+Confirm that recording a reduced input neither reruns the handler nor
+changes the rule. Correct the implementation and rerun the selected
+regression. Generating further cases still requires explicit selection.

@@ -8,15 +8,9 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
-
-## Renderer decision
-
-[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
-desktop, mobile and browser applications and hug studio. Semantic HTML
-remains first-class for websites, docs and progressive enhancement.
 
 ## Refresh what changed
 
@@ -33,17 +27,26 @@ feed = hug.table(recent_posts, columns=["created", "text"], refresh_on=composer.
 ```
 
 A success belongs to this instance of the form. Calling the function from
-Python, another form or a CLI does not emit an event into this browser.
+Python, another form or a CLI does not emit an event into this view.
+Start with a manual refresh. Add the success connection for this writer,
+then opt into polling only if other users' changes matter. Following
+[Progressive Complexity](HOPE-331--Progressive-Complexity.md), removing
+polling must keep the success connection. Removing the connection must
+leave a working form and an independently refreshable list.
 
 ## One submission
 
-1. Authenticate, authorize and check the form token. Bind external input
-   and validate it on the server. Invalid input returns 400, preserves safe
-   fields, announces errors and makes zero writes. Editing a field may run
-   declared pure checks. Never call the action to validate or preview it.
-2. Invoke the action once per accepted submission. Only its successful
-   completion triggers the declared effects. If saving fails, preserve the
-   draft and suppress success. Never retry a write automatically. A disabled
+1. Authenticate, authorize and check the form's session and target. Bind
+   and validate in the trusted runtime. Invalid input returns 400 over HTTP.
+   Preserve safe fields, announce errors and make zero writes. Editing a
+   field may apply supported declarative checks. A purity label alone
+   never authorizes a predicate call. Never call the action to validate
+   or preview it.
+2. Invoke the action once per accepted submission. Wait for any required
+   commit and output checks before emitting success. If an output check
+   fails after commit, withhold the invalid result and report the known
+   effect safely. If saving fails, preserve the authorized draft and
+   suppress success. Never retry a write automatically. A disabled
    button helps with double clicks. Applications needing exactly-once effects
    still need durable deduplication.
 3. Retain other editable, non-sensitive fields. Reset the named fields to
@@ -73,10 +76,15 @@ Never tell the user the write failed without evidence. Applications needing
 deduplication must persist the operation ID with the write. Test a dropped
 response immediately after commit, including across a restart.
 
-## Two render paths
+## Delivery
+
+**[Flutter applications](HOPE-330--Flutter-Application-Rendering.md).** A
+widget rebuild, navigation back to the form or resuming the app cannot
+resubmit a request. Apply each confirmed result once to its originating
+placement. Retire responses from an earlier session or resource.
 
 **HTML baseline.** Submit a normal POST. Return the form with errors on
-failure. On success issue a 303 redirect to the page. Carry a short-lived,
+validation failure. On success issue a 303 redirect to the page. Carry a short-lived,
 per-session, per-form success notice and safe retained fields through the
 redirect. Never put message contents or email in a URL. Consume the notice
 once. Reloading the result page must never repeat the write.
@@ -107,6 +115,14 @@ error. Fail the first refresh and retry. Assert the write count is unchanged.
 In enhanced mode type in a second form while a poll returns, navigate to
 older posts and deliver responses out of order. Keep the draft and cursor.
 Revoke access between save and refresh and verify no protected rows appear.
+
+Apply [First-Class Invariants](HOPE-332--First-Class-Invariants.md) to a
+correction made from two open copies of a log. Commit one correction and
+fail its linked read. Keep the confirmation visible. Retry the read and
+verify one writer invocation, the same entry and timestamp, and an
+unchanged row count. Submit the stale copy. Report the conflict without
+clearing its authorized draft or emitting success. Offer a fresh read
+before the user decides whether to apply a new correction.
 
 ## Refusal before a change
 

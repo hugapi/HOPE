@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -16,6 +16,15 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 
 Read Python's inline script metadata as data. A normal function with no
 external dependencies needs no metadata.
+
+Copy only `file.py` containing the [unannotated greeting](HOPE-331--Progressive-Complexity.md)
+into a fresh directory. On a configured machine, `hug ui greeting` or
+`hug web greeting` explicitly selects a temporary raw-text form. Submit
+`007` and expect `Hello 007`. Inspection must still show an unannotated
+parameter. Leave the file and its public interfaces unchanged. No
+adjacent settings, examples or generated tests are needed.
+
+Add requirements only when the script needs them.
 
 ```python
 # /// script

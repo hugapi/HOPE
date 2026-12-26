@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -23,6 +23,13 @@ the same descriptions and operations available to a Python caller. No
 project generator, configuration file or background service is needed.
 
 ## Working with plain Python
+
+For the [unannotated greeting](HOPE-305--Python-Type-Mapping.md#where-inference-stops),
+start with `hug ui greeting` or `hug web greeting`. The first screen
+should accept a name. Keep the explanation one command away.
+`hug inspect greeting` should say why the form sends text and show that
+the parameter has no declared type. Adding a docstring improves help
+without changing how the input is passed.
 
 Use the [shipping function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes) unchanged.
 
@@ -75,6 +82,11 @@ inference. For example, the shipping report could look like this.
   ]
 }
 ```
+
+For a [declared rule](HOPE-332--First-Class-Invariants.md), include its
+origin, public correction and known enforcement boundaries. Check the
+shipping help before and after adding a minimum. The original float
+annotation alone cannot justify a nonnegative range.
 
 Use null for unresolved decisions. Omit raw defaults, live objects and
 credentials. Send diagnostics to stderr. Test parity with the text report

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -57,6 +57,10 @@ After an invalid weight, keep the checkbox state and focus the error summary.
 On the next valid submission replace the previous result. Never display a
 stale quote next to a failed calculation.
 
+For the [unannotated greeting](HOPE-305--Python-Type-Mapping.md#where-inference-stops),
+show a single text field with no type setup. Enter `007` and verify the
+result is `Hello 007`. An annotation can refine a control later.
+
 ## Choosing a permanent URL
 
 A person who needs to convert a duration should be able to open a link,
@@ -73,8 +77,8 @@ def seconds(minutes: int, extra: int = 0) -> int:
     return minutes * 60 + extra
 ```
 
-The first implementation targets browsers. It uses the HTTP adapter for
-routing, middleware and lifecycle, and the [function description](HOPE-304--Function-Description.md)
+The registered website form uses the HTTP adapter for routing, middleware
+and lifecycle, and the [function description](HOPE-304--Function-Description.md)
 for binding. There is no internal network call or implicit JSON endpoint.
 
 ## What the visitor sees
@@ -94,22 +98,27 @@ Result
 - GET renders a single-column HTML form. It never calls the function.
   Use the function name as the heading and the docstring as plain text.
   Humanize underscores in visible labels and preserve the input names.
-- Render strings as text, integers as whole-number inputs and floats as
-  number inputs with arbitrary step. Use checkboxes for defaulted booleans and
+- Use text fields for strings and preserve the original numeric text
+  with integer or decimal keyboard hints. Use checkboxes for defaulted booleans and
   a yes/no select for required booleans. Show defaults. For nullable fields provide
   an explicit null choice. Preserve empty strings separately from omission.
   Unsupported types need a custom control or an authored page. Report this
   at registration with a link to the relevant local help.
 - POST validates on the server. On error return 400 with a linked summary,
   inline messages associated via `aria-describedby` and the editable values
-  escaped in their controls. Never refill secrets. If a number cannot be
-  represented by the browser's number input, use a text control for correction.
+  escaped in their controls. Never refill secrets.
 - On success return 200 with the form and a headed result region. Render
   scalars as escaped text and structured values as escaped, formatted JSON.
   A returned string containing HTML displays literally. The page works with
   keyboard navigation, a narrow viewport and JavaScript disabled.
 
 ## Correcting a domain input
+
+When the author declares the [shipping invariant](HOPE-332--First-Class-Invariants.md),
+show the inclusive minimum before submission. Submit `-1` with browser
+checks bypassed. The server must reject it with zero calculator calls.
+Correct to `0` and verify one call and a visible zero result. The same
+rule applies to a Flutter form and a website form with scripts disabled.
 
 For an explicit [input rejection](HOPE-304--Function-Description.md),
 retain the submitted public values, link the error to its field and omit
@@ -188,7 +197,7 @@ once. Verify that a second browser session cannot reuse the first token.
 Test literal markup in both input and output. Finally stack the CLI and
 JSON decorators and confirm neither receives form fields or token handling.
 
-Render a complete HTML response as the baseline. Layer partial updates on
+For websites, render a complete HTML response. Layer partial updates on
 top according to the composed form lifecycle. Use the [public output
 rules](HOPE-317--Public-Data-Contracts.md) for all generated results,
 including nested objects, before emitting any HTML or embedded data.

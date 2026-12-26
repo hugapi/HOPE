@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -19,6 +19,21 @@ Expose [diagnostics](HOPE-318--Application-Diagnostics.md) and
 output first. Reuse the Rust resolver, checks and location information.
 Support navigation to a binding, hover text for a generated field and
 suggestions for valid reset targets. Show when information is inferred.
+
+For `greeting(name)`, show the missing annotation and explain the
+[named raw-text launch](HOPE-331--Progressive-Complexity.md). A hover
+must not declare `str`, add an annotation or register a route. Change
+the unsaved signature to `greeting(name: int)` and verify the control
+description follows the explicit type. Undo restores the original facts.
+
+Navigate separately to a concrete example and to the declaration of a
+[general rule](HOPE-332--First-Class-Invariants.md). Show where the rule
+is enforced and where coverage is unknown. If a field rename invalidates
+either, point to the stale reference. Tighten a shared minimum and show
+the affected zero example and every binding that uses the rule. Keep
+the zero expectation intact for review. Never regenerate an
+expected answer, run a rule, generate cases or shrink a failure on edit,
+hover or save. Test these operations with import and invocation markers.
 
 Accept unsaved text as a versioned overlay on a project root. Never write
 it to disk for inspection. Drop responses for older versions, invalidate

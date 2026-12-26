@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -18,18 +18,29 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 desktop, mobile and browser applications and hug studio. Semantic HTML
 remains first-class for websites, docs and progressive enhancement.
 
-## Check one promise through every selected adapter
+## Start with one answer
+
+An ordinary Python assertion is enough to check a price. A developer who
+wants to try a function needs no fixture, generator or test dependency.
+Follow [Progressive Complexity](HOPE-331--Progressive-Complexity.md) when
+the question changes from "Is the answer right?" to "Can a user get
+that answer through this interface?"
 
 `hug test calculate_shipping` runs explicitly authored doctests and
 [example assertions](HOPE-327--First-Class-Examples.md). Input-only cases
 are inert. A fixture can refer to an existing example and choose adapters
 instead of copying its inputs. Keep its independent expectation. Reject
 ambiguous conversion before execution. Keep malformed wire cases explicit.
-`hug test calculate_shipping --interfaces` additionally exercises the
-declared disposable test fixture through Python, CLI, HTTP, browser, native
-desktop and documentation. Require opt-in to executing each fixture, with isolated
-resources and reset between adapters. Do not infer permission from a return
-type, a zero-argument signature or a discoverable route. Refuse missing
+Neither command discovery nor an ordinary example test generates inputs.
+
+## Check one promise through selected adapters
+
+`hug test calculate_shipping --interfaces` exercises only the adapters
+selected by a disposable fixture. Python, CLI, HTTP, browser, native
+desktop and documentation are independent choices. Before importing
+trusted code, review which actions run, what they may change and how
+disposable resources reset between adapters. Do not infer permission
+from a return type, zero arguments or a discoverable route. Refuse missing
 fixtures with an explanation. Never send generated requests to a live app.
 
 The [native default](HOPE-326--Native-and-Web-Interfaces.md) applies to
@@ -45,8 +56,8 @@ forms with one expected answer.
 }
 ```
 
-Use actual offscreen desktop widgets and the browser's own form controls.
-Check that each renderer gives the user a working path to the erroneous
+Use actual offscreen desktop widgets and exercise the selected browser
+renderer through its accessible controls. Give the user a path to the erroneous
 field. The browser may focus an error summary and link to the field.
 The desktop may focus the field directly. Match the correction code and
 field separately from the visible message. Require no desktop dependency
@@ -63,6 +74,13 @@ the quality of spoken feedback or a physical desktop experience.
 | Submit, then receive a stale validation error | Keep the successful result and focus |
 | Add a private record field | No change in any public representation |
 
+When the application explicitly binds a nonnegative weight rule, add
+a negative input case. Report conversion failure, rule rejection before
+the handler and an exception inside the handler separately. None can
+stand in for another. Compare direct Python with each selected adapter
+and report where enforcement actually lives. A broken result guarantee
+must fail after one invocation, without repeating the operation.
+
 Use explicit input and expected-result pairs, never arbitrary translation
 of Python expressions into network requests. Compare parsed scalar values
 and separately assert wire format, exit code, status, accessible controls
@@ -70,9 +88,37 @@ and diagnostics. Report each adapter's result, skipped checks and a minimal
 reproduction. A missing required adapter cannot silently pass. Exit 1 for a
 failed assertion and 2 for invalid configuration or no applicable cases.
 
-Run curated CLI transcripts in CI. Compare actual APIs with schema-generated
-cases and independent expected answers. Check browser roles, labels, keyboard
-navigation and focus with scripts on and off. Docs builds never run examples.
+## Generate cases only for a selected rule
+
+For [First-Class Invariants](HOPE-332--First-Class-Invariants.md), report
+the rule separately from adapter agreement. All adapters can return the
+same wrong price. A schema can constrain a generated request but cannot
+supply the expected price. Enable generation explicitly for a named rule,
+selected adapters and bounded inputs. Review the target, authority and
+effect limits before execution. A reviewed example authorizes no extra
+calls. A generated sample can find a counterexample. Passing a finite
+sample does not prove a rule for its whole domain.
+
+For a stateful rule, test two independent runs from a known empty store.
+Submit one valid post and assert that exactly one row was added. Start
+again with invalid input and assert that the store stays empty. Reset
+between trials, never between the steps of one transition. Count every
+replay and shrinking attempt against the budget. Each needs the same
+authorization and a fresh equivalent starting state. Never replay an
+external effect. If reset fails,
+stop before another call, report incomplete checks and keep the original
+failure. Prove with a call counter that ordinary tests, a missing reset
+and an exhausted budget trigger no extra invocations.
+
+Report the smallest safe counterexample found, rule identity, checked
+phase, attempts and whether replay succeeded. Keep credentials and
+private state out of the report. Offer a reviewed [example](HOPE-327--First-Class-Examples.md)
+only when the developer supplies its expected outcome.
+
+Run curated CLI transcripts in CI. Compare APIs with explicitly selected
+schema-generated cases and independent expected answers. Check browser
+roles, labels, keyboard navigation and focus. Exercise progressive HTML
+with scripts on and off. Docs builds never run examples.
 Use fault injection around a write and model admission, cancellation and
 worker replacement. A request must never run in two generations.
 [Research and candidate tools](Research-Development-Practices.md#8-turn-the-examples-into-a-test-suite)

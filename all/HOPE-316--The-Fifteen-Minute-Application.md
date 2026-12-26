@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -19,6 +19,21 @@ as a repeatable design exercise. The original used WebBot, WebElements,
 GuiBuilder and Google App Engine with prerequisites and registration already
 in place. Keep setup visible in the new results. The targets below are
 hypotheses, not measurements.
+
+## Make the first post useful on its own
+
+Apply [Progressive Complexity](HOPE-331--Progressive-Complexity.md) to
+the trial. Start with a Python function that accepts a message and returns
+it for preview. Try it as a local form. Add an email input and the two
+validation rules. Then decide to store the post and name the private
+field. Verify one saved post after restart before adding a reader.
+
+Open the reader independently, put it beside the form and try manual
+refresh. Connect a successful save to the list. Add polling only when a
+second user needs updates. Stop and record useful behavior at each step.
+Reverse the last two changes separately. Existing rows, the form and its
+validation must survive. No scaffold, visual editor or deployment is a
+prerequisite for any local step.
 
 ## Reference design
 
@@ -55,10 +70,9 @@ def create_post(
     posts.add(Post(email, text, datetime.now(timezone.utc)))
 
 
-def recent_posts(cursor: str | None = None, limit: int = 20):
+def recent_posts(cursor: str | None = None, limit: int = 20) -> hug.Page[Post]:
     """Read public messages, newest first."""
-    page = posts.recent(cursor=cursor, limit=limit)
-    return hug.Page(page.items, next_cursor=page.next_cursor)
+    return posts.recent(cursor=cursor, limit=limit)
 
 
 @hug.page("/")
@@ -86,8 +100,9 @@ The public form input `email` populates the private stored field `_email`.
 serialized page items, even without the table. The table also fixes its
 two display columns. Serialize aware timestamps as ISO 8601 strings.
 
-Run `hug dev board.py`. The optional enhancement for polling ships with
-the renderer. The author writes no JavaScript. Try `hug ui create_post`
+Run `hug ui board.py` or `hug web board.py`. Use the HTML website via
+`hug dev board.py` for the script-free checks. The author writes no
+JavaScript. Try `hug ui create_post`
 and `hug run recent_posts` separately in the same directory. Use fictional
 addresses and disposable local data. This exercise leaves public moderation,
 retention policy and production access decisions to the application owner.
@@ -102,15 +117,33 @@ retention policy and production access decisions to the application owner.
    an empty focused message box and no required error after reset. Refresh
    the page and verify there is still one post.
 3. Add 20 more records with a fixture. Walk the pages. Verify 20 plus one
-   and no email in the public responses. Restart and verify persistence.
+   and no email in the public history. Restart and verify persistence.
 4. With enhancement enabled, start a draft in browser B. Post from A.
    On the newest page B sees the change after the next successful poll
    without losing its draft. On an older page keep its place. Repeat
    with manual refresh when scripts are disabled.
 5. Fail a read after saving. Retry the list only. Confirm one write.
    Revoke access in a protected variant and check direct component requests.
-6. Make a later change. Replace the message input with a multiline editor
-   and change the page size to ten. Retest validation, focus and paging.
+6. Return to the 21-row fixture from step 3. Replace the message input with
+   a multiline editor and retest validation and focus. Then change the page
+   size to ten and verify pages of ten, ten and one. Undo only the page
+   size change. Keep the editor and all rows.
+
+## A later edit with consequences
+
+Keep the first board append-only. In a separate synthetic log exercise,
+invite the participant to correct a typo in one saved message. Ask which
+actor may edit which log, and whether the change can alter the creation
+time. Use [First-Class Invariants](HOPE-332--First-Class-Invariants.md)
+to turn their answers into checks against the store.
+
+Seed two logs with overlapping entry numbers. Open one entry twice.
+Correct the text in the first view and lose its refresh. Retry the read
+alone and verify a single committed correction. The original identifier,
+timestamp, counts, private email and every unrelated entry must match the
+before snapshot. Submit the second draft against the old revision. Compare
+the full state with the post-correction snapshot and require no change.
+Time this exercise separately from first use.
 
 ## Review before timing
 

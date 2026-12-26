@@ -8,15 +8,17 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 ## Start with software that already works
 
 A developer who found a useful Python package should be able to explore
 it, understand one function, try it and use it in an application. This is
 a foundational Hug capability. The library stays independently useful.
-No wrapper file, source changes, project migration, AI or mandatory type
-stub package should be required.
+For a supported call this needs no wrapper file, source changes, project
+migration, AI or type stub package. If a function requires an object the
+interface cannot construct, explain what is missing. Show how a small
+Python wrapper can express the developer's choice of representation.
 
 ```sh
 hug ui calendar
@@ -62,7 +64,16 @@ Bound traversal, linked modules and resources.
 
 ## Explain every suggested control
 
-Use Python annotations and literal defaults first. Inspect matching
+Start with the [ordinary local function](HOPE-331--Progressive-Complexity.md).
+For an unregistered `greeting(name)`, `hug ui greeting` or `hug web greeting`
+selects a temporary form that passes raw text for the simple required
+parameter with no default. Preserve `007` literally.
+This says nothing about which values an installed library expects.
+Keep the library browser's explicit origin and trust steps even if a
+function has the same name.
+
+Use Python annotations first. Treat a literal default as evidence of
+one value, never a declaration of the accepted input domain. Inspect matching
 sibling stubs, optionally including typeshed, for additional evidence.
 Show conflicts and alternatives for overloads. A stub never proves a
 runtime object exists. Keep compiled callables usable through deliberately
@@ -76,6 +87,13 @@ a permitted range. Separate declarations, suggestions, explicit developer
 choices and unknowns. Let developers correct a suggestion without editing
 the library. A suggestion cannot silently become validation, authorization,
 data exposure or permission to save or publish.
+
+Do not probe a function with guessed inputs to improve a suggestion.
+A documented example or observed exception cannot establish a
+[business invariant](HOPE-332--First-Class-Invariants.md). Keep any
+developer-authored tests in the consuming project, independently of
+the library. Trust to inspect a signature or submit one call grants
+no permission to generate or replay other calls.
 
 ## One reviewed call at a time
 
@@ -103,7 +121,10 @@ application runs without the editor.
    year. Run a colorsys conversion and display its three returned values.
    Verify a compiled math.sqrt, including a domain failure.
 2. Inspect a legacy unannotated normalize function. Explain suggested
-   inputs, correct one, and use it without modifying its source.
+   inputs, correct one, and use it without modifying its source. Count
+   zero calls during inference and exactly one on submission. Contrast
+   this with `statistics.mean`, where choosing how to supply the iterable
+   belongs to the developer. Never guess a list by splitting text.
 3. Install a nested fixture with an import marker, aliases, re-exports,
    a matching and conflicting stub, private names and unsupported inputs.
    Verify zero imports during browsing, typo handling and previews.

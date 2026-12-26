@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -40,6 +40,17 @@ on stdout and progress on stderr. Return 0 for success, 1 for errors and
 Do not invoke arbitrary page builders, validators or actions to complete a
 static report. Import itself can execute trusted code. Mark computed facts
 unknown until their phase. A skipped check is never evidence of safety.
+
+An absent annotation on `greeting(name)` is a supported case for an
+[explicit local form](HOPE-305--Python-Type-Mapping.md#where-inference-stops).
+It passes strict checking. An unresolved annotation that could change
+binding still needs a diagnostic.
+
+For [invariants](HOPE-332--First-Class-Invariants.md), test a misspelled
+input and a literal lower bound above the upper bound. Point to the
+conflicting declarations. A dynamic check stays unresolved when its
+behavior depends on code. Give a predicate a marker side effect and
+verify neither source nor runtime checks call it to sample behavior.
 
 Compile one request-body decoder per route. Fan decoded fields out to the
 binders. Reject two competing consumers or conflicting sources before a

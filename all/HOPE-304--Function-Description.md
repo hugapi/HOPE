@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -56,6 +56,17 @@ The [runner](HOPE-302--Native-Tooling-and-Python-Execution.md) owns
 Python objects. Renderers consume safe display metadata. Do not expose
 transport library symbols through the core.
 
+## What the plan knows
+
+For `greeting(name)`, record an absent annotation on the function and raw
+text on the selected local form. Adding `name: str` changes the evidence
+even if the control stays the same. Keep [declared invariants](HOPE-332--First-Class-Invariants.md)
+separate from conversion. Reference each shared rule by identity and
+declaration location. Record its inputs, phase, affected operations,
+enforcement owner and public explanation. Show which parts each
+interface can represent. Refuse a binding when required enforcement
+is unavailable.
+
 ## Binding rules
 
 1. The adapter maps external names to Python names. Apply only explicitly declared aliases.
@@ -69,7 +80,9 @@ transport library symbols through the core.
    Reject unknown keys at startup. An explicit zero, empty string or null is
    supplied input. Null requires a nullable type. A nullable type alone does
    not make a parameter optional.
-3. Convert and validate external values using [HOPE 5](HOPE-5--Type-Annotation.md).
+3. Convert external values using [the shared type mappings](HOPE-305--Python-Type-Mapping.md).
+   Check declared input rules on the converted values, including selected
+   defaults. Run a cross-field check only once its inputs are valid.
    For the initial adapters support strings, decimal integers, floats and
    booleans with explicit true/false spellings. Allow explicit converters.
    Fail registration with the parameter and interface name when a mapping
@@ -79,7 +92,9 @@ transport library symbols through the core.
    lifecycle and release acquired resources on success or failure
    ([HOPE 3](HOPE-3--Dependency-Injection.md)).
 5. Invoke once after successful binding. Await asynchronous results in the
-   adapter. Only successful values enter result conversion.
+   adapter. Check declared result rules before reporting success. A failed
+   output check is an application failure. Withhold the result and success
+   events. Never assume this undoes an earlier write.
    Unexpected exceptions follow the app's exception
    policy. Do not retry implicitly ([HOPE 9](HOPE-9--Built-in-Retries-and-Timeouts.md)).
 
@@ -87,7 +102,10 @@ transport library symbols through the core.
 
 A successful conversion can still leave a domain rule unmet. Before any
 side effect, a handler may explicitly raise
-`hug.InputError("weight", "Enter a weight greater than zero.")`.
+`hug.InputError("speed", "Express delivery is unavailable today.")`.
+Use this for a fact learned by the handler. Keep the finite, nonnegative
+weight check in binding when declared. Zero passes that check.
+
 Only the exact exception, a known public input path and a printable,
 nonblank message of at most 512 characters qualify. Keep ordinary
 exceptions private. Never derive public text from a traceback.
@@ -116,6 +134,8 @@ A field error carries a public name, stable code and human-readable correction.
 CLI prints it to stderr and exits 2. JSON returns HTTP 400 with a list of field, code and message triples
 under `errors`. HTML shows the correction beside the field. Keep raw input and
 tracebacks out of public diagnostics. Direct Python calls retain normal argument binding and defaults.
+Enforcement on direct calls requires an explicit application decision.
+A temporary binding never wraps a function for its other callers.
 
 ## Output plans
 

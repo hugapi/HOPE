@@ -8,22 +8,18 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
-
-## Renderer decision
-
-[HOPE 330](HOPE-330--Flutter-Application-Rendering.md) selects Flutter for
-desktop, mobile and browser applications and hug studio. Semantic HTML
-remains first-class for websites, docs and progressive enhancement.
 
 ## A page can use a tool without taking it apart
 
 A shipping estimate can start as a [standalone form](HOPE-307--Browser-UI.md).
-When a shop adds a help page, it should be able to put that same calculator
-beside the instructions. A page author supplies placement and behavior.
-The function still owns its parameters, validation and result.
+Adding a second independent tool needs no page. Let
+[discovery](HOPE-329--Adaptive-Application-Discovery-and-Layout.md) offer both.
+The first reason to author this page is to put the calculator beside the
+shop's instructions at a chosen address. The function still owns its
+parameters, validation and result.
 
 ```python
 import hug
@@ -34,6 +30,7 @@ from file import calculate_shipping
 def help_page():
     return hug.column(
         hug.heading("Shipping"),
+        hug.text("Weigh the package after wrapping it."),
         hug.form(calculate_shipping, button="Get an estimate"),
     )
 ```
@@ -41,6 +38,13 @@ def help_page():
 This returns a description of a page. Building the description never calculates
 a quote. The standalone form and embedded form must accept the same arguments
 and report the same errors. Neither creates a public JSON API.
+
+Apply [Progressive Complexity](HOPE-331--Progressive-Complexity.md) one
+placement at a time. Override the button here, change the function's default
+and verify both forms pick up the new default. Remove the button override
+and recover the current inferred label. Removing this page leaves the
+original tool usable. No step requires copying its fields or adopting a
+site, a store or a project template.
 
 ## Smallest useful vocabulary
 
@@ -62,7 +66,9 @@ Adapters can supply custom components without extending the function binder.
 Give each interactive instance a key local to its parent. Use the callable's
 name when unique. Require distinct explicit `key=` values for repeats or
 dynamic collections. Never key by list position. When the same form appears
-twice, give its controls unique HTML IDs and isolate its errors and values.
+twice, isolate its errors and values. Give each control a distinct identity
+in the [application renderer](HOPE-330--Flutter-Application-Rendering.md)
+and a unique ID in HTML.
 Reject duplicate keys and links to components outside this page before rendering.
 
 Build the tree for the current user. On submission rebuild the same authorized
@@ -144,6 +150,15 @@ An ordinary partial makes the mapping visible even when the page uses
 two different identifiers. Matching public parameter names implicitly
 would make renaming a field change which records a submission can target.
 Static tools leave arbitrary partial expressions opaque.
+
+Exercise [First-Class Invariants](HOPE-332--First-Class-Invariants.md)
+with two workshop logs containing the same local entry number. Add a
+correction form to one selected entry. Its placement key identifies a
+control. The authorized log and record identify the entry. Sorting the
+history or inserting a newer entry cannot retarget the draft. Changing
+the log or selection requires a fresh binding. Submit the old form and
+verify neither entry changes. Merely displaying a table never adds an
+edit action or exposes its private identifiers.
 
 ## Links inside a page
 

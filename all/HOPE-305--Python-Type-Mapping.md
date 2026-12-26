@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -121,14 +121,22 @@ omission still use the default.
 
 ## Where inference stops
 
-For a missing annotation, accept a supported scalar default as a hint and
-label it inferred. Otherwise explain the missing information before launch.
+Following [Progressive Complexity](HOPE-331--Progressive-Complexity.md),
+start with a function that declares no types.
 
-```text
-file.py · calculate_shipping · weight
-I need a type to build this field.
-For a number, try weight: float. For text, try weight: str.
+```python
+def greeting(name):
+    return f"Hello {name}"
 ```
+
+Select it with `hug ui greeting` or `hug web greeting`. Pass `007` as
+the three characters entered. Preserve spaces and the empty string. The
+control takes raw text for this required public parameter with no
+annotation or default. Show the Python type as unknown. Keep private
+inputs, injected values, computed defaults and unresolved annotations
+outside this convention. A supported scalar default can supply a
+separately labeled hint. Never guess a type from a parameter name or
+sample input.
 
 Start with concrete supported annotations and a small parser for their
 string equivalents. Do not evaluate arbitrary annotation expressions during
@@ -150,6 +158,13 @@ transfer. Keep the byte value separate from serializable form drafts.
 Reject adapters that cannot honor the declaration before invocation.
 
 ## Validation and presentation metadata
+
+A `float` permits negative values. After the author adds the
+[shipping invariant](HOPE-332--First-Class-Invariants.md), require finite
+weight greater than or equal to zero. Accept zero. Reject a negative
+value, infinity and NaN before the calculation. Keep a conversion error
+for malformed text. Test a signed temperature alongside the calculator
+to catch a minimum accidentally applied to every float.
 
 For the [board experiment](HOPE-316--The-Fifteen-Minute-Application.md)
 try `Annotated[str, hug.Email()]` and `Annotated[str, hug.NonEmpty()]`.

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -134,3 +134,14 @@ token counts, line counts and runtime [performance](HOPE-315--Performance.md).
 Use the results to change defaults that people repeatedly misunderstand.
 
 Before introducing new vocabulary, try ordinary Python first. Apply [public data contracts](HOPE-317--Public-Data-Contracts.md) and review [interface changes](HOPE-319--Reviewable-Interface-Changes.md). Ask a reviewer to explain a default change and repair a stale reference unaided, then repeat with a new change the next day.
+
+## Review a rule change
+
+Use [Progressive Complexity](HOPE-331--Progressive-Complexity.md) to
+ask what the last edit bought and whether reverting it restores the
+previous behavior. Use [First-Class Invariants](HOPE-332--First-Class-Invariants.md)
+to trace one business decision across its consumers. Change the approval
+threshold once. Ask reviewers to predict the outcome at the old and new
+boundaries, name who can still approve and identify the check that
+prevents a forbidden write. Count any copies a reviewer must reconcile
+by hand. A button disappearing provides no evidence of enforcement.

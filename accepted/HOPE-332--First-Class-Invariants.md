@@ -1,0 +1,1 @@
+../all/HOPE-332--First-Class-Invariants.md

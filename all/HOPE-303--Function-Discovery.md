@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -19,8 +19,12 @@ A developer remembers `calculate_shipping`. They should be able to run
 lives in `file.py`. Renaming the file should leave that command working.
 
 All [local tools](HOPE-306--Local-Tools.md) share one resolver. Its output
-is a source location and a name. Only after choosing a single target does
-an execution command load Python code.
+for a named function is a source location and a name. Only a trusted
+launch loads the selected module. Both `hug ui greeting` and
+`hug web greeting` can select a public `def greeting(name)` by name.
+Record the missing annotation separately
+from the [local text control](HOPE-305--Python-Type-Mapping.md#where-inference-stops).
+An explicitly unsupported annotation still needs an adapter.
 
 ## What counts as a target?
 
@@ -29,7 +33,7 @@ an execution command load Python code.
 | `calculate_shipping` | Find a unique public top-level function below the working directory. |
 | `file.py:calculate_shipping` | Look only in this file. This works even if a full scan would fail. |
 | `reports.shipping.calculate_shipping` | Match a local module path relative to the working directory, including package initializers. |
-| `file.py` or `.` with `ui` | Offer a local terminal picker for that file or tree. Select one function before starting the server. |
+| `file.py` or `.` with `ui` or `web` | Open the [adaptive application](HOPE-329--Adaptive-Application-Discovery-and-Layout.md). Honor authored pages and browse unfamiliar modules without importing the tree. |
 
 Resolve explicit paths first. Never silently fall back from a missing path to
 another module. A bare name uses exact Python spelling. A CLI alias like

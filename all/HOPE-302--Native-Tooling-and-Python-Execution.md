@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -82,8 +82,14 @@ and preserves argument boundaries, exit status, streams and interrupts.
 ## Work paid once and work paid on every call
 
 Precompute option names, required flags, converters, routes and static
-form fragments at registration. Never cache a user's values, session token
-or access decision in a shared fragment. Warm requests should perform zero
+form fragments at registration. Compile supported declarative input
+[invariants](HOPE-332--First-Class-Invariants.md) once with the plan.
+Evaluate them against each submission after conversion, before dispatch.
+Test a reload that changes an inclusive bound. The new generation must
+use the new bound without probing a Python predicate at startup.
+
+Never cache a user's values, session token or access decision in a
+shared fragment. Warm requests should perform zero
 source reads, signature inspections or route rebuilds. Count those events
 in tests. Keep one ordinary invocation path for both tiny and large apps.
 

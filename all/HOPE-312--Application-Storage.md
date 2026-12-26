@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 24-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -43,6 +43,11 @@ the resolved location in local development. Open the database lazily.
 Describing an app, generating documentation or previewing a form must
 never create a database. Keep data files outside public asset directories.
 For tests substitute `store.memory()` and bind the same record type.
+Following [Progressive Complexity](HOPE-331--Progressive-Complexity.md),
+let an application keep its own Python repository. Adding a durable
+adapter must not require rewriting the form, adding routes or moving
+business rules into a model hierarchy. Swapping test adapters never
+copies or deletes durable data.
 
 ## Two operations to prove first
 
@@ -59,6 +64,30 @@ Use explicit encodings for supported scalar types and timezone-aware
 timestamps. Reject unsupported types and incompatible schema changes with
 a migration diagnostic before writing. Never recreate a populated table as
 a side effect of editing a dataclass. Do not deserialize arbitrary objects.
+
+## When an append-only log needs corrections
+
+Adding entries and correcting entries are different decisions. Keep
+append-only collections useful without an edit protocol. When the author
+allows correcting workshop notes, apply
+[First-Class Invariants](HOPE-332--First-Class-Invariants.md) to the
+proposed change and current stored state. The application chooses which
+fields can change and who can change them.
+
+In one atomic operation, resolve the authorized log and entry, check its
+expected revision and the applicable rules, change only permitted fields
+and verify exactly one intended row changed before commit. An application
+can use an existing transaction or conditional update. An adapter lacking
+the necessary guarantee must refuse the edit and explain why. Never recover a
+missing match by inserting a replacement.
+
+Seed two logs with overlapping entry numbers and identical timestamps.
+Correct one note. Compare both logs after reopen. Preserve the entry's
+identity, original timestamp, ordering, counts and every unrelated record.
+Race two corrections based on one revision. Only one can commit. Repeat
+with a missing record, revoked permission, an ignored update, a failing
+transition check after the proposed update and a rolled-back commit.
+Each refusal leaves the authoritative state unchanged.
 
 ## What belongs to the application
 

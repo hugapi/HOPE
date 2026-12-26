@@ -8,6 +8,8 @@ with a plain Python function and `hug ui calculate_shipping`.
 
 ## Where to start
 
+- [Progressive Complexity](all/HOPE-331--Progressive-Complexity.md) follows an untyped greeting through independent next steps.
+- [First-Class Invariants](all/HOPE-332--First-Class-Invariants.md) traces a single rule from declaration to checked behavior.
 - [Human-Reviewable Software](all/HOPE-301--Human-Reviewable-Software.md) explains the design principle.
 - [Public Data Contracts](all/HOPE-317--Public-Data-Contracts.md) defines public names, private fields and authorization.
 - [The Fifteen-Minute Application](all/HOPE-316--The-Fifteen-Minute-Application.md) tests the design against a working message board.

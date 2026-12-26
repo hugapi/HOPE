@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 25-Dec-2026 |
+| Updated: | 26-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -131,6 +131,12 @@ Share this rule with JSON and streaming routes. Reject ambiguous
 patterns, asset conflicts and repeated input across sources before
 dispatch. Keep type conversion consistent with query fields. Report
 path fields separately from query and body fields in OpenAPI.
+
+A page author who requires positive book IDs can declare that
+[invariant](HOPE-332--First-Class-Invariants.md) once on the input.
+Check that `/books/0` then fails before a page read. A plain integer
+capture alone allows zero. Changing a template or linking to the page
+must never change that decision.
 
 Carry the concrete address through paging, form actions, redirects and
 error recovery. A form opened on one resource must never silently
