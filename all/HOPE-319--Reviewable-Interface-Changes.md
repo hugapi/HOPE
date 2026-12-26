@@ -39,6 +39,21 @@ Sort unordered data, preserve meaningful order and ignore line-only moves.
 Report incompatible versions. Mark opaque values unknown. Separate inferred
 possibilities from runtime registrations and flag mismatched evidence.
 
+Review changes to known input rules even when the underlying Python type
+stays the same. For example, removing `hug.NonEmpty()` from the board
+writer lets a blank message reach storage. Distinguish plain text,
+`hug.NonEmpty()` and `hug.Email()` in source evidence, including known
+record fields. Treat missing validation evidence for those inputs as
+unknown. Compare structured declarations without interpreting help text
+or invoking validators.
+
+For a standalone `hug.File` input, report changes to the byte limit
+separately from the optional MIME hint. The byte limit applies during
+binding. The hint guides selection and cannot establish content type.
+Require review of either change without opening any files described by a
+snapshot. Exercise changes in both directions and compare them with
+actual form submissions.
+
 A provider count cannot identify a policy. A
 [one-for-one replacement](https://github.com/hugapi/hug/blob/0898ef1b/tests/test_review_diff.py)
 changed a real response from 403 to 200 with byte-identical snapshots.
