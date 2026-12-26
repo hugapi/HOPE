@@ -22,12 +22,21 @@ records the answers once. Each interface presents them in its own vocabulary.
 
 | Python parameter | Browser | Command line | JSON body |
 | --- | --- | --- | --- |
-| `weight: float` | Required number, arbitrary step | Positional decimal | Finite number |
+| `weight: float` | Required decimal, no fixed increment | Positional decimal | Finite number |
 | `count: int` | Whole-number field | Base-ten integer | Integer |
 | `name: str` | Text field | One string | String |
 | `international: bool = False` | Unchecked checkbox | `--international` | Boolean |
 | `notify: bool = True` | Checked checkbox | `--no-notify` | Boolean |
 | `*, priority: bool` | Required yes/no choice | `--priority true` or `--priority false` | Required boolean |
+
+A number field must preserve the submitted text until the shared binder
+can validate it. Use a text control with a decimal or numeric keyboard
+hint. Some browser number controls can silently turn `1,25` into `125`
+or `1k2` into `12`. A different valid number is a worse outcome than a
+correction. For these examples retain the draft, identify the field and
+skip the handler. Show how to enter a decimal point. Check real typing
+with and without scripts, including correction and a successful retry.
+Keep JSON numbers and Python annotations unchanged.
 
 For discovered functions, required positional parameters use signature order.
 Defaulted parameters and keyword-only arguments use named options. Turn
