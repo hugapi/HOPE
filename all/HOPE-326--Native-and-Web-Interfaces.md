@@ -23,16 +23,23 @@ Try the same untouched Python function in both environments.
 
 ```sh
 hug ui calculate_shipping
-hug ui --web calculate_shipping
-hug design .
-hug design --web .
+hug web calculate_shipping
+hug design calculate_shipping
+hug design --web calculate_shipping
 ```
 
-**Native is the default for both commands.** `--native` makes the choice
-explicit. Use `--web` for the browser. The web-only options `--no-open`
-and `hug ui --preview` select web even without `--web`. Reject a conflicting
-explicit `--native` before importing a project. A native launch never
-opens a web server as a fallback.
+Use the same four commands with an application file such as `board.py`.
+The studio host and the application renderer are independent choices.
+Both use the same source, access rules, validation and actions. A native
+launch never opens a web server as a fallback.
+
+`hug web --no-open` prints the local URL without opening a browser.
+`hug web --preview` uses source and sample inputs for an inert function
+preview. Keep `hug ui --web` as an alternate browser spelling. Existing
+`hug ui --preview`, `hug ui --no-open` and `hug design --no-open`
+continue to select the browser. Reject an explicit `--native` in
+combination with these browser options before importing the project.
+Decorators and the meaning of explicit registrations stay unchanged.
 
 Install `hug[native]` for desktop applications or `hug[native,studio]`
 for the editor. Keep the base wheel independent of Qt for CLI, web and
@@ -44,8 +51,8 @@ cannot change the interface.
 A trusted Python file declaring component pages opens its application.
 Keep ordinary Python files available as function choosers. A qualified
 target such as `file.py:calculate_shipping` always selects a function.
-Use `--page /review` to start a desktop window at an exact fixed page.
-A protected start needs `--sign-in` and its own provider. Never forward
+Use `--page /review` with `hug ui` or `hug web` to open an exact fixed page.
+A protected desktop start needs `--sign-in` and its own provider. Never forward
 the session to a different provider or fall back to the home page.
 
 ## Shared behavior

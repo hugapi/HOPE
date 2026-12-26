@@ -51,7 +51,7 @@ milestone, before committing to a release matrix.
    project documentation and CLI completion run entirely in Rust. No Python
    startup, imports or background index service. Unknown syntax produces a
    location and explanation. Never import a file to complete a static scan.
-2. `hug ui calculate_shipping` uses the same resolution. After one target
+2. `hug web calculate_shipping` uses the same resolution. After one target
    is selected, start the project's interpreter with the worker bootstrap.
    Prefer explicit interpreter selection, then the active virtual environment,
    then the interpreter associated with the installation. Show the resolved

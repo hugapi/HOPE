@@ -66,7 +66,11 @@ for source planning, review, execution and recovery.
 ## First session
 
 The default is the native editor. Use `hug design --web` for the
-browser editor. Both share this workflow.
+browser editor. Choose the application renderer separately for each
+trusted run. Either editor can launch `hug ui` for desktop or `hug web`
+for a local browser. Show the chosen renderer and destination in review.
+Never substitute a broader development server for a failed page launch.
+Both editors share this workflow.
 
 1. Resolve the local target using [function discovery](HOPE-303--Function-Discovery.md).
    Open an inert preview with a searchable component list, a tree and a

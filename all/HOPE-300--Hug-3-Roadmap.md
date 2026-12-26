@@ -94,7 +94,7 @@ A native window opens with a weight field, an International checkbox and a
 Calculate Shipping button. Enter 10 and submit to see 12.5. Check the box
 and submit again to see 45. No source changes, configuration or scaffold.
 
-For a browser, run `hug ui --web calculate_shipping` with the base
+For a browser, run `hug web calculate_shipping` with the base
 installation. [Both applications and hug studio](HOPE-326--Native-and-Web-Interfaces.md)
 open natively by default.
 

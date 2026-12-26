@@ -14,10 +14,23 @@ Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe t
 
 ## Give a function a usable screen
 
-Run `hug ui --web calculate_shipping` against the [plain function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes).
+Run `hug web calculate_shipping` against the [plain function](HOPE-300--Hug-3-Roadmap.md#the-first-five-minutes).
 Use [discovery](HOPE-303--Function-Discovery.md) to select one function.
 Serve GET and POST at `/` for the lifetime of this command. Open the form
 only when the server is ready. Stop the server on Ctrl+C.
+
+Use `hug web board.py` for a trusted page application. Serve its pages and
+mounted assets on loopback. Start at `/` unless the developer names an
+exact registered fixed page with `--page /review`. Missing destinations
+fail before launch. Keep all page access checks. Selecting a start page
+does not restrict navigation or expose unrelated API routes. Use
+`hug serve` for a temporary JSON endpoint. Neither command publishes a site.
+
+A read-only page can render without creating a form session. Keep
+authorization on every read. A full visit that replaces a form with
+read-only content retires that form. Preserve the outcome of a write
+already in progress. Explain capacity failures to new browser visitors
+without exposing protected content or offering to replay a submission.
 
 ```text
 Calculate Shipping
@@ -103,7 +116,7 @@ partial responses with another form bound to the same action.
 A browser can send small binary files without a script or base64 field.
 Start with one required [typed file](HOPE-305--Python-Type-Mapping.md)
 and ordinary scalar siblings on an unregistered function launched with
-`hug ui`. Show the byte limit and explain that submitting sends the entire
+`hug web`. Show the byte limit and explain that submitting sends the entire
 file, including metadata and its name. Selection alone sends nothing.
 
 Use a native multipart form. Bound the entire request and independently
