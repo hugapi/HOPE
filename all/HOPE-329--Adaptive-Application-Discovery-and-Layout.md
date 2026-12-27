@@ -16,6 +16,10 @@
 desktop, mobile and browser applications and hug studio. Semantic HTML
 remains first-class for websites, docs and progressive enhancement.
 
+Use the reviewed section order and membership from the same Rust model on
+Flutter desktop and web. Preserve drafts when filtering the navigation list
+and resizing. Never construct live forms for hidden or excluded names.
+
 ## Open the application
 
 This foundational requirement comes from the first private beta walkthrough.

@@ -25,6 +25,11 @@ their evidence gates. See the [complete index](HOPE-0--HOPE-index.md).
 desktop, mobile and browser applications and hug studio. Semantic HTML
 remains first-class for websites, docs and progressive enhancement.
 
+Flutter is the permanent application and studio renderer. Switch the four
+default commands after the packaged workflows pass. Keep semantic websites
+and a separately verified rollback. Retire Qt dependencies and
+implementations.
+
 ## Foundational commitments
 
 **[Progressive Complexity](HOPE-331--Progressive-Complexity.md)** starts

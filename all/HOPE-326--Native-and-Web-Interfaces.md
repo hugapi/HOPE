@@ -50,8 +50,9 @@ continue to select the browser. Reject an explicit `--native` in
 combination with these browser options before importing the project.
 Decorators and the meaning of explicit registrations stay unchanged.
 
-During migration the Qt host uses `hug[native]` for desktop applications
-or `hug[native,studio]` for the editor. Follow the
+The release uses Flutter for applications and studio. Select semantic
+HTML explicitly with `hug web --html`. Retire Qt after parity checks.
+Follow the
 [Flutter packaging decision](HOPE-330--Flutter-Application-Rendering.md)
 for replacement hosts. CLI and server use must not pull in a desktop
 toolkit. Missing desktop dependencies or a missing display should

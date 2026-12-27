@@ -34,8 +34,10 @@ a phone layout or accept a device permission to reach this point.
 
 ## Commands and boundaries
 
-Keep `hug ui` and `hug web` for applications and `hug design` and
-`hug design --web` for studio. The editor host never selects an application's
+Use Flutter for all four defaults. `hug ui` and `hug design` open
+native desktop windows. `hug web` and `hug design --web` open browser
+applications. Choose `hug web --html` explicitly for a semantic page.
+Keep API serving and publication separate from all five launches. The editor host never selects an application's
 authority or deployment. During migration, expose Flutter explicitly with
 `--flutter` on each command. Keep working paths until their replacements
 pass acceptance. Reject unsupported actions visibly without switching hosts,
@@ -64,6 +66,31 @@ downgrading access checks or invoking a second handler.
 - Keep studio edits reviewable under [HOPE 325](HOPE-325--Application-Authoring.md).
   Use the same inspection, exact diff, save, stale check, undo and recovery
   on all hosts. Keep application releases independent of studio.
+
+## One permanent application toolkit
+
+Retire Qt, PySide6, host-specific extras, and the temporary renderer switch
+after migrating behavior tests. Preserve a previous working installation for
+rollback independently. A clean application install must open both hosts
+without Qt, a Flutter SDK, a Dart compiler or studio. Verify studio against
+the same contract. A headless core installation must remain useful without
+any desktop bundle. Reject missing or incompatible packages before import.
+
+Share a semantic description across renderers. A tool has a stable identity,
+public fields, display options, a submission contract and presentation state.
+Use the same reviewed Rust plan for eligibility, order, sections and layout.
+Only create controls as needed in a large index. Test that filtering away a
+tool and resizing the window preserve a draft and the last confirmed result.
+An inert preview never acquires a live controller, file grant or authority.
+Keep toolkit-specific widget objects and generated runners out of Python
+applications.
+
+Allow an author to connect a visible history row to an edit form. Require
+explicit field mapping and an observed revision. The trusted writer must
+authorize the requested change and conditionally update the record. A
+locked identity in a widget is a convenience. Simulate a forged selection,
+two concurrent editors and a failed refresh after commit. Show a conflict
+without retrying the write. Repeat on two independently useful journals.
 
 ## Which side enforces a rule?
 

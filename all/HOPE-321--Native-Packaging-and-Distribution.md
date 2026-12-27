@@ -12,6 +12,13 @@
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
+## [Flutter application platform](HOPE-330--Flutter-Application-Rendering.md)
+
+Package prebuilt Flutter clients separately from the headless Rust and
+Python core. Test a matching pair, missing client and incompatible revision
+without importing project code. Verify both application hosts without Qt or
+a development SDK.
+
 ## One installation, native startup
 
 The first deliverable is a compiler-free install in a clean virtual
