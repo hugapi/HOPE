@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -200,3 +200,10 @@ The inline link can point to an existing fixed composed or template
 page. The source page discloses its destination. Access is checked at
 the destination. A site-wide navigation menu applies to composed pages
 only. Keep templates in charge of their own surrounding markup.
+
+## Review website styling
+
+Offer scoped CSS for an HTML site or component. Show the matching scope and
+external resource references before applying it. Keep untrusted previews
+inert. Verify the semantic reading order and working form without CSS.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

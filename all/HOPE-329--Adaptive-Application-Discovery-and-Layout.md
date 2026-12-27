@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 ## Renderer decision
 
@@ -120,3 +120,13 @@ without erasing prior choices.
    the named launch and check for `Hello 007`. Add `name: str` and
    reopen. The newly eligible form can join automatic layout without
    creating an endpoint or calling any of the three functions.
+
+## Choose automatic or curated membership
+
+At each design scope, retain automatic discovery with explicit exclusions
+or select a curated set. Show omitted items for restoration in studio.
+Support a deliberately empty set, including a content-only module. Never
+treat an empty curated set as automatic. Add a public tool and prove that
+only eligible automatic scopes admit it. Verify independent named access
+under existing rules.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

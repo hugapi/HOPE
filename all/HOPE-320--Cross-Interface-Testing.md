@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -124,3 +124,11 @@ worker replacement. A request must never run in two generations.
 [Research and candidate tools](Research-Development-Practices.md#8-turn-the-examples-into-a-test-suite)
 include trycmd, Schemathesis, Playwright and Loom. None is a mandatory
 dependency for running a user's application.
+
+## Exercise both starting points
+
+Replay the same fictional activity journey from a module and from a blank
+canvas. Check preserved inputs, invocation counts and public results across
+target changes. Record simulated dimensions separately from real device
+tests.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

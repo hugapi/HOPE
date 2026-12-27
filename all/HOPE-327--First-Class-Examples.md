@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 ## Write the example where the decision lives
 
@@ -162,3 +162,10 @@ reset between adapters and the stub-to-implementation workflow.
 Confirm that recording a reduced input neither reruns the handler nor
 changes the rule. Correct the implementation and rerun the selected
 regression. Generating further cases still requires explicit selection.
+
+## Compare synthetic states
+
+Use reviewed public examples to compare result views without submitting.
+Keep simulated loading, denial, failure and offline states labeled. A
+synthetic card is neither a captured record nor a test verdict.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

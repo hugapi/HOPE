@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 ## One application, two first-class interfaces
 
@@ -122,3 +122,11 @@ For [library targets](HOPE-328--Using-Existing-Python-Libraries.md) and
 check all four hosts against the same import-free catalog. Review the
 selected callable and input evidence before trusted use. Preserve authored
 access boundaries and leave dependencies read-only.
+
+## Choose the output independently
+
+Exercise each editor host against each application host. Switching preview
+targets retains the draft and trust boundaries. Starting a real run
+requires explicit context and must never launch another renderer on
+failure.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

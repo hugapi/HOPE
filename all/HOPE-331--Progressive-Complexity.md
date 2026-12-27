@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 26-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 ## Earn the next concept
 
@@ -93,3 +93,10 @@ then add a second function. Keep the greeting reachable by name. Add
 and tenth changes on the [board](HOPE-316--The-Fifteen-Minute-Application.md)
 as well as time to first success. Record unsupported steps beside measured
 results. Acceptance here describes the design, independent of beta coverage.
+
+## Stop after a visual change
+
+A label, spacer, image or result view can be the entire change. Count how
+many declarations it takes and verify reset restores the inherited layout.
+Repeat from a sketch with no business logic yet.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

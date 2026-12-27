@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -107,3 +107,11 @@ edit from a saved correction whose history failed to load. In the latter
 case label the next action “Refresh history”. Activate it by keyboard and
 verify the reader runs alone. Neither a disabled control nor a warning
 color enforces the rule.
+
+## Style the same screen at several sizes
+
+Expose shared tokens and component states in the inspector. Compare focus,
+disabled and error states at enlarged text sizes. Test a decorative image,
+a meaningful alternative and a flexible gap that collapses before controls
+clip. Preserve logical keyboard order after reflow.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -189,3 +189,11 @@ Use a literal title or a required keyword-only string per placement. Keep
 the definition and unrelated uses untouched when changing that argument.
 A source preview renders a sketch and never reads data. Preserve opaque
 behavior for unsupported helpers and display-only editors.
+
+## Compose before creating a page
+
+Allow presentation groups around inferred tools without a new route. A
+second placement can display the same authorized snapshot differently. Test
+that moving the result across a spacer preserves its identity and that
+duplicating a view causes no read.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

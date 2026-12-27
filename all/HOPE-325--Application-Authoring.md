@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 This is the shared application contract for [hug studio](HOPE-313--Visual-Interface-Authoring.md).
 It follows [Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md).
@@ -184,3 +184,12 @@ failed read separately. Retry only the read. If exploring a shorter
 failing sequence, require reviewed isolation and reset for each replay.
 Redact the reproducer and confirm the expectation independently before
 saving an example.
+
+## Run what was designed
+
+Support design and reviewed Run throughout the hierarchy. Resolve the
+smallest valid enclosing context for a selection, show the exact target and
+retain provider and route bindings. Verify a field on a protected route
+under denial and a section used twice. An unresolved instance cannot fall
+back to a public function.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

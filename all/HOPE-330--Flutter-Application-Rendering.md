@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 ## One application across device sizes
 
@@ -126,3 +126,11 @@ latency. Check a website separately with JavaScript off. A narrow browser
 or simulated widget test cannot certify phone installation, offline execution,
 platform accessibility or application-store readiness. Record the evidence
 for each host and runtime separately.
+
+## Resolve target-specific presentation
+
+Use one shared resolution contract for studio previews and installed apps.
+Test wide table and narrow card placements on Flutter desktop and web with
+the same snapshot. Resizing must leave input state and pending work intact.
+Keep CSS specific to semantic HTML.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

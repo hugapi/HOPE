@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -143,3 +143,11 @@ the entire display. Retire stale rows, suppress the previous result and
 ask the user to verify the outcome. A newer confirmed read takes precedence
 over a buffered table in an older response. No client can revoke content
 already delivered to a browser.
+
+## Trace a visual connection
+
+Show the source event, recipient, inputs and effects before saving a
+connection. Changing a table to cards must preserve a success edge. Test
+exactly one write, a failed refresh and a successful read retry. Selecting
+a card may prefill a draft without committing it.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

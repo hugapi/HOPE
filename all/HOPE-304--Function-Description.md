@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -144,3 +144,11 @@ for each declared result shape. Apply them recursively before serialization.
 Validate dynamic shapes when they arrive. Keep the execution API internal.
 Export the [review description](HOPE-319--Reviewable-Interface-Changes.md)
 without interpreter handles or private defaults.
+
+## Describe a placement
+
+Keep definition identity, authorized input and output shape, placement
+identity and effective presentation distinct. Explain each inherited value
+and each unavailable mapping. Reusing a definition twice must not conflate
+drafts or grant another field.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

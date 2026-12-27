@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -217,3 +217,13 @@ hints, unsupported representations and unchecked behavior distinctly.
 An opaque predicate stays inert on open. Offer navigation to its source
 without translating it into a second validation rule. A broken output
 promise must never put the user into a loop correcting valid input.
+
+## Design the running scope
+
+Open directly on the composed or inferred canvas. Synchronize selection
+across the tree, property inspector and pinned previews. Support keyboard
+placement, result galleries and an explicit choice between editing one
+instance and all uses. A blank canvas accepts content before a function
+exists. Verify that both hosts can edit the same module without creating a
+page.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Can someone who knows Python build a useful tool over lunch, then change it tomorrow
 without asking an AI or searching for a tutorial? Start with a smaller test. After
@@ -32,6 +32,12 @@ implementations.
 
 ## Foundational commitments
 
+**[Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md)** makes code and studio
+equal starting points. Deliver the activity module from both directions.
+Compare a table and phone cards, exclude a public tool, run the selection
+and reopen independently. Carry this through discovery, composition,
+rendering and the editor release gates.
+
 **[Progressive Complexity](HOPE-331--Progressive-Complexity.md)** starts
 before shipping. Try an untyped greeting by name. Every new concept must
 earn its place through a useful next change that leaves simpler paths open.
@@ -42,7 +48,7 @@ negative weight and a broken quote independently. Verify a correction
 against a concurrent writer before claiming support for state rules.
 
 **[Human-reviewable software](HOPE-301--Human-Reviewable-Software.md)**
-guides how we review both decisions. Keep application decisions in plain
+guides how we review these decisions. Keep application decisions in plain
 sight. Review permissions, data flow and side effects from the application
 diff. Make every inference explainable. Apply this test to every HOPE.
 

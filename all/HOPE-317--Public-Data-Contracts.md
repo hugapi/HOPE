@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -138,3 +138,12 @@ field. Search the raw response, HTML source, partial updates, generated
 examples, CLI and designer preview. Verify persistence retained the value
 and all generated public surfaces omitted it. Test a public salary with a
 narrow directory and a denied payroll request separately.
+
+## Switch views without expanding disclosure
+
+Project allowed data before dispatch to any result renderer. Test a private
+member through table, cards, JSON, selection bindings, accessible names and
+sample capture. A hidden public column remains subject to the same
+disclosure contract. Omission from navigation provides no authorization
+check.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).

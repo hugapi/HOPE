@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -110,3 +110,11 @@ and changes that declaration. Flag the difference. Even an unchanged
 declaration cannot establish policy equivalence. Keep direct access and
 revocation tests. Older evidence with a positive provider count and no
 actor declaration remains unresolved in strict comparison.
+
+## Review affected placements
+
+Show the inherited value, proposed override and affected placements on each
+target. Separate visibility changes from endpoint and permission changes. A
+removed result field must identify affected mappings and block unsafe
+rebinding.
+See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
