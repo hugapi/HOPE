@@ -149,3 +149,22 @@ A second storage proposal would split that guarantee across two contracts.
 
 The proposed [record relationships](../drafts/HOPE-9999--Record-Relationships.md)
 exercise adds a reviewed integer link and a retire-and-restore policy.
+
+## One value or separate records
+
+A nested dataclass or bounded list can be part of one stored value.
+For example, a checklist and its steps can share a single identifier,
+revision and transaction. Loading the checklist returns detached values.
+Editing a step requires saving the parent against its observed revision.
+The included steps acquire no separate read, write or lookup permissions.
+A shared station with its own lifecycle instead needs an explicit
+relationship. Its owner must decide who can look it up.
+
+Accept this progression when the same dataclass survives a memory and
+SQLite round trip, including generated fields and a repeated child.
+Reject malformed or excessive values before committing. A stale parent
+correction must leave every child intact. Loading and backup verification
+must not replay constructors, factories or application predicates. Include
+the child shape in schema checks. Refuse an unsupported child conversion
+without modifying the original. Keep private storage separate from the
+public projection used for forms, tables and exports.
