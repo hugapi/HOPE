@@ -210,3 +210,14 @@ Related contracts include [visual editing](HOPE-313--Visual-Interface-Authoring.
 [adaptive discovery](HOPE-329--Adaptive-Application-Discovery-and-Layout.md),
 [rendering](HOPE-330--Flutter-Application-Rendering.md) and
 [public data](HOPE-317--Public-Data-Contracts.md).
+
+## Workshop review
+
+Use the same record form in the saved application and the inert inspector.
+Show generated columns without turning them into inputs. An existing-record
+picker must open without real data or a plausible preselected ID. Exercise
+the same public records as a table on desktop and cards at phone width.
+Check target-specific label, spacing and display-only visibility changes
+without triggering a lookup, resetting an input or changing a permission.
+A destructive action needs visible warning text before its approval step.
+Repeat the edit after a schema change and flag stale mappings explicitly.

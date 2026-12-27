@@ -151,3 +151,18 @@ connection. Changing a table to cards must preserve a success edge. Test
 exactly one write, a failed refresh and a successful read retry. Selecting
 a card may prefill a draft without committing it.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## Two clients and a paused view
+
+Test an explicit dependency between a writer and a parameterless reader.
+Opening an inferred tool by name never permits calling unrelated functions.
+Require one read after a confirmed change, no read after rejection, and no
+automatic repeat of a write after interruption. A refresh failure offers
+only a read retry. An invalidation instead marks existing data stale, blocks
+actions based on those rows and waits for an explicit refresh. A clock tick,
+window resize or theme change is never a submission.
+
+Check a second client after returning from the background. Preserve drafts
+within a valid session. On revocation clear protected data and pending
+approvals. Exercise these transitions separately from device distribution in
+the [private application draft](../drafts/HOPE-9999--Shared-Private-Applications.md).

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -118,3 +118,34 @@ contains exactly the one remaining original post. Reopen SQLite and verify
 all 22 persist. Simulate a failed commit and verify no success event and
 no partial row. Verify that inspecting the file leaves an empty directory
 free of database files.
+
+## Changes an existing collection can survive
+
+Review persistence evolution here because a field addition, ownership
+change or rollback must preserve the same identities as a correction.
+A second storage proposal would split that guarantee across two contracts.
+
+- Plan before applying. Report affected fields and record count. Accept
+  a nullable addition, a checked constant default or expanded choices.
+  Never invoke a factory to invent a historical value. Refuse a rename,
+  narrowing or deletion in place. Keep an explicit conversion into a
+  separate verified copy available to application code.
+- Recheck under a write lock. Require a new private backup for a populated
+  file before migration. Preserve IDs, revisions and operation receipts.
+  Reapply constraints and require explicit consent for application predicates.
+  Reject stale writers and roll back on the first bad row. Reopen both the
+  result and a separate restored backup. An export for display may omit
+  information and cannot stand in for a recoverable backup.
+- For related work require an explicit synchronous transaction on one
+  store. Reads inside it see pending writes. Each caught operation failure
+  must leave no partial mutation. An escaping error rolls back the group.
+  Never hold the transaction open during interactive input or across tasks.
+  Keep external effects outside this boundary.
+- For field ordering apply audience and filters first, sort instants by
+  elapsed time, break ties by stable ID and keep nulls last. Carry no
+  sort values in a cursor. Revalidate the boundary and restart after an
+  edit or deletion. A bounded page may still require a scan. Document
+  its cost separately from the insertion-order fast path.
+
+The proposed [record relationships](../drafts/HOPE-9999--Record-Relationships.md)
+exercise adds a reviewed integer link and a retire-and-restore policy.

@@ -19,3 +19,15 @@ with a plain Python function and `hug ui calculate_shipping`.
 
 Accepted HOPEs record design decisions. Examples describe intended behavior
 and performance budgets are targets until measured.
+
+## Personal application drafts
+
+Three proposed extensions are open for review. Each uses the temporary
+number from HOPE 1 and has its own acceptance tests.
+
+- [Record Relationships](drafts/HOPE-9999--Record-Relationships.md) separates embedded values from selectable identities.
+- [Time in Applications](drafts/HOPE-9999--Time-in-Applications.md) separates wall time, elapsed time and reminder delivery.
+- [Shared Private Applications](drafts/HOPE-9999--Shared-Private-Applications.md) describes the steps from one local app to two authorized devices.
+
+The existing [Application Storage](all/HOPE-312--Application-Storage.md)
+proposal covers persistence evolution and recovery.

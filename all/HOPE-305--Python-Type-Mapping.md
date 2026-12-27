@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -181,3 +181,17 @@ known syntax but must never execute metadata constructors. The board's
 in JSON and CLI output. The table consumes the same two attributes.
 
 Apply [public field selection](HOPE-317--Public-Data-Contracts.md) to every record in a page. A type annotation never overrides private names.
+
+## A record through its lifecycle
+
+Try a nested task with a required project, an optional note and a generated
+timestamp. Include an ordered list of line items. Preserve row identity
+during edits and report errors by row and field. A public stored
+`init=False` value may appear in an authorized result while having no
+input. Never run a factory, property getter or post-init hook to discover
+or preview it. Validate the actual returned value independently.
+
+An embedded dataclass alone cannot authorize a lookup. See the
+[relationship draft](../drafts/HOPE-9999--Record-Relationships.md).
+A date picker alone cannot identify an instant. See the
+[time draft](../drafts/HOPE-9999--Time-in-Applications.md).

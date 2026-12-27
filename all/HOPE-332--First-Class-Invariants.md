@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 26-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 27-Dec-2026 |
 
 ## One rule across many cases
 
@@ -111,3 +111,17 @@ an explicit diff before saving a regression. Never copy a failing result
 as the expectation. Report checked cases, skipped obligations and unknowns
 separately. Passing sampled cases establishes no proof. Any future proof
 claim must state assumptions, scope and unchecked boundaries.
+
+## Workshop acceptance
+
+Preview the condition that an alarm needs a positive duration and a
+finished job needs a note. Resubmit malformed data directly to bypass the
+control. Check the rule before a write. Try a correction based on a stale
+revision and verify an unchanged database. Exercise a transaction spanning
+a project and its first task, including a failing second insertion.
+
+A result guarantee receives only the approved inputs and a separate public
+result projection. On failure withhold the result and explain that changes
+may already have committed. Test a saved row followed by a broken receipt
+and a failing dependent reader. Neither authorizes another write. Keep a
+direct Python call ordinary unless the author explicitly opts into checks.
