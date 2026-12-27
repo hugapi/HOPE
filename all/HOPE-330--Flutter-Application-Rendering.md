@@ -134,3 +134,7 @@ Test wide table and narrow card placements on Flutter desktop and web with
 the same snapshot. Resizing must leave input state and pending work intact.
 Keep CSS specific to semantic HTML.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Preserve pending and conflicted drafts across layout changes. Device storage and connection policy require separate verification.

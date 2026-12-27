@@ -132,3 +132,7 @@ canvas. Check preserved inputs, invocation counts and public results across
 target changes. Record simulated dimensions separately from real device
 tests.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Use disposable clients, separate verified subjects and injected lost replies. Report emulation separately from hosted AWS and physical phone runs.

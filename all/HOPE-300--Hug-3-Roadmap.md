@@ -32,6 +32,8 @@ implementations.
 
 ## Foundational commitments
 
+**[Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)** starts with SQLite and an emulated AWS adapter. Require explicit membership, durable replay and independent device evidence before wider rollout.
+
 **[Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md)** makes code and studio
 equal starting points. Deliver the activity module from both directions.
 Compare a table and phone cards, exclude a public tool, run the selection

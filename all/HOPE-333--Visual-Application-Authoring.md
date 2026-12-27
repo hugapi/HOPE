@@ -221,3 +221,7 @@ Check target-specific label, spacing and display-only visibility changes
 without triggering a lookup, resetting an input or changing a permission.
 A destructive action needs visible warning text before its approval step.
 Repeat the edit after a schema change and flag stale mappings explicitly.
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Show the provider, scope, effects and unknown policy without connecting. Compare synthetic pending, confirmed, conflict and failed states with distinct event, recording and sync times.

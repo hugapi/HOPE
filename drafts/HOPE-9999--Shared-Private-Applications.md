@@ -72,3 +72,5 @@ Report the following trials separately. Passing one does not satisfy the next.
 
 See [Reactive Interfaces](../all/HOPE-310--Reactive-Interfaces.md) and
 [Public Data Contracts](../all/HOPE-317--Public-Data-Contracts.md).
+
+The accepted [Portable Persistence and Synchronization](../all/HOPE-334--Portable-Persistence-and-Synchronization.md) defines the boundary for optional replicas. A private application can still use one authority without offline storage.

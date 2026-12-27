@@ -125,3 +125,7 @@ result projection. On failure withhold the result and explain that changes
 may already have committed. Test a saved row followed by a broken receipt
 and a failing dependent reader. Neither authorizes another write. Keep a
 direct Python call ordinary unless the author explicitly opts into checks.
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Test lost acknowledgements and stale concurrent corrections across providers. A failed condition must leave unrelated rows and revisions unchanged.

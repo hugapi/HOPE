@@ -168,3 +168,7 @@ must not replay constructors, factories or application predicates. Include
 the child shape in schema checks. Refuse an unsupported child conversion
 without modifying the original. Keep private storage separate from the
 public projection used for forms, tables and exports.
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Keep collection operations portable within a declared subset. Moving an existing file requires reviewed migration of identity, revisions, schema and receipts.

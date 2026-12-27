@@ -147,3 +147,7 @@ sample capture. A hidden public column remains subject to the same
 disclosure contract. Omission from navigation provides no authorization
 check.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Authenticate each transfer. A field available locally may still be excluded from replication. Check membership again on replay.

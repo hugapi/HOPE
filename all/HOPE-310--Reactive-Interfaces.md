@@ -166,3 +166,7 @@ Check a second client after returning from the background. Preserve drafts
 within a valid session. On revocation clear protected data and pending
 approvals. Exercise these transitions separately from device distribution in
 the [private application draft](../drafts/HOPE-9999--Shared-Private-Applications.md).
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+Refresh once after confirmation. Keep a failed refresh independently retryable without repeating a committed writer.

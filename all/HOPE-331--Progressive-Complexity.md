@@ -100,3 +100,7 @@ A label, spacer, image or result view can be the entire change. Count how
 many declarations it takes and verify reset restores the inherited layout.
 Repeat from a sketch with no business logic yet.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
+
+A local journal needs no account. Add sharing and then offline delivery independently, showing the changed durability guarantee each time.

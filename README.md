@@ -8,6 +8,7 @@ with a plain Python function and `hug ui calculate_shipping`.
 
 ## Where to start
 
+- [Portable Persistence and Synchronization](all/HOPE-334--Portable-Persistence-and-Synchronization.md) follows a journal from local storage to shared use.
 - [Visual Application Authoring](all/HOPE-333--Visual-Application-Authoring.md) starts from a blank canvas or existing code and keeps both editable.
 - [Progressive Complexity](all/HOPE-331--Progressive-Complexity.md) follows an untyped greeting through independent next steps.
 - [First-Class Invariants](all/HOPE-332--First-Class-Invariants.md) traces a single rule from declaration to checked behavior.
