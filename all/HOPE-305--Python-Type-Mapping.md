@@ -192,6 +192,10 @@ input. Never run a factory, property getter or post-init hook to discover
 or preview it. Validate the actual returned value independently.
 
 An embedded dataclass alone cannot authorize a lookup. See the
-[relationship draft](../drafts/HOPE-9999--Record-Relationships.md).
+[relationship decision](HOPE-335--First-Class-Data-Modeling-and-Relationships.md).
 A date picker alone cannot identify an instant. See the
 [time draft](../drafts/HOPE-9999--Time-in-Applications.md).
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Preserve annotated integer links and nullable references. A type name alone cannot choose a collection.

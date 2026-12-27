@@ -136,3 +136,7 @@ See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Use disposable clients, separate verified subjects and injected lost replies. Report emulation separately from hosted AWS and physical phone runs.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Test equal labels, opposite reconnect orders, stale writes and orphan prevention on disposable stores.

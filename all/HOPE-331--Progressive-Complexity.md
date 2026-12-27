@@ -104,3 +104,7 @@ See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 A local journal needs no account. Add sharing and then offline delivery independently, showing the changed durability guarantee each time.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Start locally. Add a link without requiring synchronization or a new class hierarchy.

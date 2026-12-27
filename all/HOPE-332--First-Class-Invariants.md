@@ -129,3 +129,7 @@ direct Python call ordinary unless the author explicitly opts into checks.
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Test lost acknowledgements and stale concurrent corrections across providers. A failed condition must leave unrelated rows and revisions unchanged.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Treat link validity, uniqueness and archive transitions as authoritative commit rules.

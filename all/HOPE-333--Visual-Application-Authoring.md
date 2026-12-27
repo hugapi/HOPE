@@ -225,3 +225,7 @@ Repeat the edit after a schema change and flag stale mappings explicitly.
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Show the provider, scope, effects and unknown policy without connecting. Compare synthetic pending, confirmed, conflict and failed states with distinct event, recording and sync times.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Expose link provenance, embedded values and unresolved access in both inert editors. Require review before changing storage.

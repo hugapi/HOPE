@@ -101,3 +101,7 @@ package rollback must not silently downgrade durable state.
    account isolation. Later subscriptions must resume from an authorized
    position. Reminders need separate consent, time-zone handling, deduplication
    and cancellation after correction or revocation.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Preserve offline identities across retries. Verify dependent records against their original parent and scope in the conditional write.

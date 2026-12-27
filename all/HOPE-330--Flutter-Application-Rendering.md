@@ -138,3 +138,7 @@ See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Preserve pending and conflicted drafts across layout changes. Device storage and connection policy require separate verification.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Show duplicate labels with distinguishing IDs and preserve selection by identity after a refresh.

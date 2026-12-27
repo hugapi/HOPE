@@ -170,3 +170,7 @@ the [private application draft](../drafts/HOPE-9999--Shared-Private-Applications
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Refresh once after confirmation. Keep a failed refresh independently retryable without repeating a committed writer.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+A related label refresh must preserve selected identity. A failed lookup must never repeat a committed write.

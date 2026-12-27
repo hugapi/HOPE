@@ -147,7 +147,7 @@ A second storage proposal would split that guarantee across two contracts.
   edit or deletion. A bounded page may still require a scan. Document
   its cost separately from the insertion-order fast path.
 
-The proposed [record relationships](../drafts/HOPE-9999--Record-Relationships.md)
+The [record relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 exercise adds a reviewed integer link and a retire-and-restore policy.
 
 ## One value or separate records
@@ -172,3 +172,7 @@ public projection used for forms, tables and exports.
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Keep collection operations portable within a declared subset. Moving an existing file requires reviewed migration of identity, revisions, schema and receipts.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Check references and uniqueness inside the commit. Preserve existing IDs, receipt history and dependent links in a migration.

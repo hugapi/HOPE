@@ -8,6 +8,7 @@ with a plain Python function and `hug ui calculate_shipping`.
 
 ## Where to start
 
+- [First-Class Data Modeling and Relationships](all/HOPE-335--First-Class-Data-Modeling-and-Relationships.md) distinguishes embedded values and live links.
 - [Portable Persistence and Synchronization](all/HOPE-334--Portable-Persistence-and-Synchronization.md) follows a journal from local storage to shared use.
 - [Visual Application Authoring](all/HOPE-333--Visual-Application-Authoring.md) starts from a blank canvas or existing code and keeps both editable.
 - [Progressive Complexity](all/HOPE-331--Progressive-Complexity.md) follows an untyped greeting through independent next steps.
@@ -23,10 +24,9 @@ and performance budgets are targets until measured.
 
 ## Personal application drafts
 
-Three proposed extensions are open for review. Each uses the temporary
+Two proposed extensions are open for review. Each uses the temporary
 number from HOPE 1 and has its own acceptance tests.
 
-- [Record Relationships](drafts/HOPE-9999--Record-Relationships.md) separates embedded values from selectable identities.
 - [Time in Applications](drafts/HOPE-9999--Time-in-Applications.md) separates wall time, elapsed time and reminder delivery.
 - [Shared Private Applications](drafts/HOPE-9999--Shared-Private-Applications.md) describes the steps from one local app to two authorized devices.
 

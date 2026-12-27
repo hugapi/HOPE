@@ -151,3 +151,7 @@ See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
 ## [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md)
 
 Authenticate each transfer. A field available locally may still be excluded from replication. Check membership again on replay.
+
+## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
+
+Authorize each related projection. A visible ID grants no disclosure of related fields.

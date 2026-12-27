@@ -14,6 +14,7 @@
 Start with the **[Hug 3 roadmap](HOPE-300--Hug-3-Roadmap.md)**, then read
 [Human-Reviewable Software](HOPE-301--Human-Reviewable-Software.md), [Progressive Complexity](HOPE-331--Progressive-Complexity.md),
 [First-Class Invariants](HOPE-332--First-Class-Invariants.md),
+[First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md),
 [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md),
 [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md)
 and [Public Data Contracts](HOPE-317--Public-Data-Contracts.md).
@@ -69,6 +70,7 @@ remain available alongside their Hug 3 decisions.
 | 332 | [First-Class Invariants](HOPE-332--First-Class-Invariants.md) | Standards Track | Accepted |
 | 333 | [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md) | Informational | Accepted |
 | 334 | [Portable Persistence and Synchronization](HOPE-334--Portable-Persistence-and-Synchronization.md) | Informational | Accepted |
+| 335 | [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md) | Informational | Accepted |
 
 ## Earlier decisions, guidance and process
 
