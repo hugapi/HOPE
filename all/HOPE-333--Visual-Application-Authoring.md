@@ -229,3 +229,11 @@ Show the provider, scope, effects and unknown policy without connecting. Compare
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Expose link provenance, embedded values and unresolved access in both inert editors. Require review before changing storage.
+
+## Collection uniqueness
+
+Present [Unique](HOPE-332--First-Class-Invariants.md#unique-text-at-commit)
+with its source alias, field, scope, comparison, null and archive behavior.
+Differentiate synthetic collisions, pending writes and authoritative rejection.
+Keep inspection storage-free. Source review cannot silently apply a migration.
+Retain rejected text and focus the addressed field when available.

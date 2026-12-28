@@ -105,3 +105,13 @@ package rollback must not silently downgrade durable state.
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Preserve offline identities across retries. Verify dependent records against their original parent and scope in the conditional write.
+
+## Collection uniqueness
+
+For [Unique](HOPE-332--First-Class-Invariants.md#unique-text-at-commit), bind
+the rule to the collection schema. Membership, revision, keys, links, record
+and receipt participate in one conditional commit. Repeat checks on contention.
+A disconnected write is pending. Persist a rejected draft and a field-only
+reason. A lost reply replays the original decision after authorization.
+Reject dependents of a failed creation even if its name matches a winner.
+A corrected draft needs a new operation, and dependent changes need review.

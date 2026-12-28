@@ -133,3 +133,38 @@ Test lost acknowledgements and stale concurrent corrections across providers. A 
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Treat link validity, uniqueness and archive transitions as authoritative commit rules.
+
+## Unique text at commit
+
+```python
+@dataclass
+class Activity:
+    name: Annotated[str, hug.Unique()]
+```
+
+A reusable alias such as `ActivityName = Annotated[str, hug.Unique(case_sensitive=False)]`
+carries the same declaration. Construction, assignment and ordinary function
+calls remain Python. Discovery describes the declaration without executing it.
+A text control or schema cannot establish availability. Only a successful
+write to a participating store reserves a key.
+
+Use exact Unicode code points by default. With case_sensitive=False, normalize
+to NFC, apply Unicode casefold and normalize to NFC again. Preserve the original
+text, whitespace and spelling. Empty text counts. Absent values (None on an
+optional field) do not reserve a key. Pin the comparison algorithm and Unicode
+version for folded schemas. Changing equality requires migration review.
+
+Scope each field independently to its collection and, in synchronized storage,
+its authorized household. A self-update excludes only its own identity after
+the revision check. A committed rename releases the old value. Archive keeps
+the reservation. Only an explicitly supported final deletion could release it
+after the relationship and replay policies allow that deletion. A tombstone
+retains the reservation. Never recycle record IDs.
+
+Check the proposed value against committed peers atomically with the write,
+including direct adds, updates and synchronization. Revalidate on conditional
+write retry. An availability hint does not reserve a key. Check authorization
+before reporting a collision. Address only the submitted field with a safe
+correction. Reveal no matching row, owner, value or count. Preserve drafts and
+avoid automatic retries with altered data. See [storage](HOPE-312--Application-Storage.md)
+and [sync](HOPE-334--Portable-Persistence-and-Synchronization.md).

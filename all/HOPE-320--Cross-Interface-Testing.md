@@ -140,3 +140,12 @@ Use disposable clients, separate verified subjects and injected lost replies. Re
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Test equal labels, opposite reconnect orders, stale writes and orphan prevention on disposable stores.
+
+## Collection uniqueness
+
+Exercise [Unique](HOPE-332--First-Class-Invariants.md#unique-text-at-commit)
+on SQLite and emulated DynamoDB. Compare Reading, Reading and reading in
+both modes, Unicode equivalence, nullable values, concurrent creation, rename,
+archive, isolation and migration of existing duplicates. Reconnect two clients
+with one lost response. Require one winner per key, retained losing drafts
+and no dependent link to the winner. Separate emulator and live evidence.

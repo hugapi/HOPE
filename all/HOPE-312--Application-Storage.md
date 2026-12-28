@@ -176,3 +176,12 @@ Keep collection operations portable within a declared subset. Moving an existing
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Check references and uniqueness inside the commit. Preserve existing IDs, receipt history and dependent links in a migration.
+
+## Collection uniqueness
+
+For [Unique](HOPE-332--First-Class-Invariants.md#unique-text-at-commit),
+serialize checking and committing even across separate SQLite handles.
+Opting in on existing text requires a reviewed migration, a duplicate scan
+under the proposed comparison, a backup for files and a repeat of the scan
+under the write lock. Preserve IDs and revisions. Refuse duplicate rows
+without merging, dropping or renaming them. Reject unsupported rule changes.

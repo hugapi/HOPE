@@ -171,3 +171,12 @@ an existing local store. Merging existing households needs separate consent.
   preview. Review explicit changes, including the smallest diff, validation,
   recovery and undo. Close studio and reopen independent apps. Verify the
   same relationships, one write and one refresh.
+
+## Collection uniqueness
+
+A [Unique](HOPE-332--First-Class-Invariants.md#unique-text-at-commit)
+text annotation is a field key, independent of generated identity. A model
+inherits it from the dataclass. Reserve explicit model tuples for unique
+reference keys and association pairs. Two individually unique fields impose
+two constraints, never an implicit unique pair. A picker label alone implies
+neither rule. Preserve same-label links where uniqueness is absent.

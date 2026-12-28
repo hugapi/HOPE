@@ -199,3 +199,9 @@ A date picker alone cannot identify an instant. See the
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Preserve annotated integer links and nullable references. A type name alone cannot choose a collection.
+
+## Collection uniqueness
+
+Resolve literal [Unique](HOPE-332--First-Class-Invariants.md#unique-text-at-commit)
+on text or a reusable Annotated alias without querying a collection. Keep
+computed options opaque. Preserve ordinary text controls and Python values.
