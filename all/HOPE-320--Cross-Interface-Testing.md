@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -149,3 +149,7 @@ both modes, Unicode equivalence, nullable values, concurrent creation, rename,
 archive, isolation and migration of existing duplicates. Reconnect two clients
 with one lost response. Require one winner per key, retained losing drafts
 and no dependent link to the winner. Separate emulator and live evidence.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Drive installed applications through a pseudo-terminal. Check exact dispatch traces across keys, pointer input, resize, denial, interrupted saves and read retries.

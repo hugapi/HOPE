@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 27-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## Start anywhere, keep going in either direction
 
@@ -237,3 +237,7 @@ with its source alias, field, scope, comparison, null and archive behavior.
 Differentiate synthetic collisions, pending writes and authoritative rejection.
 Keep inspection storage-free. Source review cannot silently apply a migration.
 Retain rejected text and focus the addressed field when available.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Edit terminal presentation and shortcuts as sparse target overrides. Compare 80×24 and 40×16, reset to inheritance, and verify reviewed launch and independent reopen in both hosts.

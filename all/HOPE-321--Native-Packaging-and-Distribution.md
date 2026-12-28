@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -54,3 +54,7 @@ Verify upgrades in a disposable environment, failed imports without worker
 leaks and clean removal of installed commands. Keep source builds for
 contributors. See [distribution research](Research-Development-Practices.md#4-resolve-the-distribution-risk-early)
 and the [runtime](HOPE-302--Native-Tooling-and-Python-Execution.md).
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Test terminal-only installation and compatibility independently of desktop binaries and display services.

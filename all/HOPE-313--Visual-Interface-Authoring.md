@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -227,3 +227,7 @@ instance and all uses. A blank canvas accepts content before a function
 exists. Verify that both hosts can edit the same module without creating a
 page.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Compare inert terminal and graphical previews side by side. Expose focus order and truncation before a reviewed Run.

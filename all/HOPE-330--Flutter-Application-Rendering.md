@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## One application across device sizes
 
@@ -142,3 +142,7 @@ Preserve pending and conflicted drafts across layout changes. Device storage and
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Show duplicate labels with distinguishing IDs and preserve selection by identity after a refresh.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Flutter remains the graphical renderer. Share application semantics with an independent interactive terminal renderer. A terminal launch must not open a graphical client.

@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 27-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## Start with a dataclass
 
@@ -180,3 +180,7 @@ inherits it from the dataclass. Reserve explicit model tuples for unique
 reference keys and association pairs. Two individually unique fields impose
 two constraints, never an implicit unique pair. A picker label alone implies
 neither rule. Preserve same-label links where uniqueness is absent.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+A terminal picker shows a public label and stable discriminator. Row edits bind the observed revision and identity independently of sort order or label changes.

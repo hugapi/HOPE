@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -174,3 +174,7 @@ Refresh once after confirmation. Keep a failed refresh independently retryable w
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 A related label refresh must preserve selected identity. A failed lookup must never repeat a committed write.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+A terminal redraw is local. A successful action refreshes each linked reader once. A failed refresh can retry only that read.

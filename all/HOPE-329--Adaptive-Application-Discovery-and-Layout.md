@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## Renderer decision
 
@@ -130,3 +130,7 @@ treat an empty curated set as automatic. Add a public tool and prove that
 only eligible automatic scopes admit it. Verify independent named access
 under existing rules.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Resolve visible membership before terminal layout. Reflow in cells without changing active readers or invoking a hidden action.

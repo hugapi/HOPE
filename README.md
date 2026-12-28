@@ -2,11 +2,13 @@
 
 **[Hug 3.0.0 roadmap](all/HOPE-300--Hug-3-Roadmap.md)** · [Complete HOPE index](all/HOPE-0--HOPE-index.md) · [Accepted proposals](accepted/)
 
-Hug 3 brings ordinary Python functions to the command line, native desktop, the browser
+Hug 3 brings ordinary Python functions to the command line, interactive terminals, native desktop, the browser
 and HTTP. The framework is designed in Rust. The first experience starts
 with a plain Python function and `hug ui calculate_shipping`.
 
 ## Where to start
+
+- [First-Class Terminal Applications](all/HOPE-336--First-Class-Terminal-Applications.md) brings shared apps to keyboard and pointer terminals.
 
 - [First-Class Data Modeling and Relationships](all/HOPE-335--First-Class-Data-Modeling-and-Relationships.md) distinguishes embedded values and live links.
 - [Portable Persistence and Synchronization](all/HOPE-334--Portable-Persistence-and-Synchronization.md) follows a journal from local storage to shared use.

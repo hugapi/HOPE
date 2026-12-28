@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 24-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Can someone who knows Python build a useful tool over lunch, then change it tomorrow
 without asking an AI or searching for a tutorial? Start with a smaller test. After
@@ -311,3 +311,7 @@ without inheriting historical outputs.
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Prioritize ordinary linked records alongside HOPE 334. Verify disconnected creation and replay before deployment.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Deliver hug tui alongside graphical apps. Track installed Household Clock parity and independent terminal packaging separately.

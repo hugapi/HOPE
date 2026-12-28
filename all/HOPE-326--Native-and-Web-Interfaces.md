@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 25-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## One application, two first-class interfaces
 
@@ -130,3 +130,7 @@ targets retains the draft and trust boundaries. Starting a real run
 requires explicit context and must never launch another renderer on
 failure.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Include terminal interaction in cross-renderer acceptance. Keep shell automation and semantic websites independent.

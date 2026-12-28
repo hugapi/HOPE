@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -115,3 +115,7 @@ disabled and error states at enlarged text sizes. Test a decorative image,
 a meaningful alternative and a flexible gap that collapses before controls
 clip. Preserve logical keyboard order after reflow.
 See [Visual Application Authoring](HOPE-333--Visual-Application-Authoring.md).
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Supply cell-aware spacing, focus, contrast and monochrome alternatives. Preserve meaning without relying on color or glyph width.

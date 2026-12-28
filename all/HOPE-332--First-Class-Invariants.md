@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 26-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## One rule across many cases
 
@@ -168,3 +168,7 @@ before reporting a collision. Address only the submitted field with a safe
 correction. Reveal no matching row, owner, value or count. Preserve drafts and
 avoid automatic retries with altered data. See [storage](HOPE-312--Application-Storage.md)
 and [sync](HOPE-334--Portable-Persistence-and-Synchronization.md).
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+The terminal shows hints and field errors while authoritative validation remains at the shared boundary. Preserve rejected drafts without replaying effects.

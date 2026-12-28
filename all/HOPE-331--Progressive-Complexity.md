@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 26-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## Earn the next concept
 
@@ -108,3 +108,7 @@ A local journal needs no account. Add sharing and then offline delivery independ
 ## [First-Class Data Modeling and Relationships](HOPE-335--First-Class-Data-Modeling-and-Relationships.md)
 
 Start locally. Add a link without requiring synchronization or a new class hierarchy.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+A plain function can gain an interactive terminal interface with one command. No terminal-specific annotation or second implementation is required.

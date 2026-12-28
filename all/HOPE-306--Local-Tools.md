@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Standards Track |
 | Created: | 24-Dec-2026 |
-| Updated: | 26-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 Part of the [Hug 3.0.0 roadmap](HOPE-300--Hug-3-Roadmap.md). Examples describe the intended interface.
 
@@ -192,3 +192,7 @@ routable and an unexpected field leaves the invocation count unchanged.
 
 Use explicit examples for assertions as suggested by [HOPE 7](HOPE-7--Automatic-Testing.md).
 Do not run arbitrary user commands to generate help or sample output.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+Offer hug tui as an explicit interactive local target. Check the terminal before importing a project and restore it on every exit.

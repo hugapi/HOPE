@@ -8,7 +8,7 @@
 | Status: | Accepted |
 | Type: | Informational |
 | Created: | 27-Dec-2026 |
-| Updated: | 27-Dec-2026 |
+| Updated: | 28-Dec-2026 |
 
 ## Start with a journal
 
@@ -115,3 +115,7 @@ A disconnected write is pending. Persist a rejected draft and a field-only
 reason. A lost reply replays the original decision after authorization.
 Reject dependents of a failed creation even if its name matches a winner.
 A corrected draft needs a new operation, and dependent changes need review.
+
+## [First-Class Terminal Applications](HOPE-336--First-Class-Terminal-Applications.md)
+
+A terminal can use the same authorized journal. Distinguish a stale snapshot, pending write and lost acknowledgement. Terminal reconnect never implies retry permission.
